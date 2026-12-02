@@ -524,7 +524,7 @@ def t_ontology(c: Ctx):
                 "plane_names": r["planeNames"], "colour": k, "toggle": t, "shot": c.shot(pg, "ontology3d_planes")}
     check("hierarchy planes (every term on the plane of its depth), curved links by kind, plane names, colour by module / kind, LINKS toggles", planes_and_controls)
 
-    # release v1 (js/common.js VL.releaseScope): the terms whose scope note says they are populated from VLOnto 2.0 are
+    # release v2 (js/common.js VL.releaseScope): the terms whose scope note says they are populated from VLOnto 3.0 are
     # left out of the playground (the ontology page and its pyLODE reference keep them)
     V2_TERMS = {"vlo:Court", "vlo:JudicialDocument", "vlo:CourtDecision", "vlo:Judgment", "vlo:CourtRuling", "vlo:Precedent", "vlo:CourtLevel",
                 "vlo:InstanceLevel", "vlo:CaseCategory", "vlo:CourtLevelScheme", "vlo:InstanceLevelScheme", "vlo:CaseCategoryScheme"}
@@ -543,9 +543,9 @@ def t_ontology(c: Ctx):
             bad.append(f"not left out: {sorted(V2_TERMS - hidden)}")
         if set(sc.get("hiddenProperties") or []) != V2_PROPS:
             bad.append(f"properties left out {sc.get('hiddenProperties')}")
-        if sc.get("laterModules") != {"judiciary": 2} or "judiciary" in r["chips"]:
+        if sc.get("laterModules") != {"judiciary": 3} or "judiciary" in r["chips"]:
             bad.append(f"modules: later {sc.get('laterModules')}, chips {r['chips']}")
-        if r["note"] != "Tư pháp (tòa án) · Judiciary: from v2":
+        if r["note"] != "Tư pháp (tòa án) · Judiciary: from v3":
             bad.append(f"module note {r['note']!r}")
         if r["drawn"]:
             bad.append(f"drawn: {r['drawn']}")
@@ -558,7 +558,7 @@ def t_ontology(c: Ctx):
             raise RuntimeError("; ".join(bad))
         return {"left_out": sorted(hidden), "properties": len(V2_PROPS), "nodes": sc.get("nodes"), "links": sc.get("links"),
                 "chips": len(r["chips"]), "note": r["note"]}
-    check("release v1: terms populated from v2 (judiciary module, vlo:Court) left out; the module note", release_scope)
+    check("release v2: terms populated from v3 (judiciary module, vlo:Court) left out; the module note", release_scope)
 
     def construct():
         pg.keyboard.press("Escape")
@@ -891,7 +891,7 @@ def t_sparql(c: Ctx, examples):
     check("syntax error message with line and column", error)
 
     def construct_scope():
-        # release v1: a CONSTRUCT over the ontology shows no term populated from v2 (js/common.js VL.scopeQuads)
+        # release v2: a CONSTRUCT over the ontology shows no term populated from v3 (js/common.js VL.scopeQuads)
         q = "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nCONSTRUCT { ?c rdfs:subClassOf ?d } WHERE { ?c rdfs:subClassOf ?d }"
         lq = pg.evaluate("(q) => window.VLApp.run(q, 'ontology')", q)
         pg.wait_for_function("window.__VLONTO_METRICS.constructDrawn && window.__VLONTO_METRICS.constructDrawn.nodes > 0", timeout=T_(60000))
@@ -901,7 +901,7 @@ def t_sparql(c: Ctx, examples):
         if lq.get("error") or not lq.get("hiddenLater") or court or "not shown" not in status:
             raise RuntimeError(f"CONSTRUCT scope: hidden {lq.get('hiddenLater')}, court nodes {court[:6]}, status {status[:200]!r}, error {lq.get('error')}")
         return {"triples": lq.get("count"), "not_shown": lq.get("hiddenLater"), "nodes_drawn": len(ids)}
-    check("release v1: CONSTRUCT results leave out the terms populated from v2", construct_scope)
+    check("release v2: CONSTRUCT results leave out the terms populated from v3", construct_scope)
 
     def csv():
         # example s1's 27 rows hold on the core subset; the scope check before this one leaves the ontology selected
@@ -947,7 +947,7 @@ def t_dashboard(c: Ctx, stats):
     res = {"test": "dashboard", "checks": []}
     ctx, pg, log = c.open("dashboard.html")
     # texts follow the language mode (html[data-lang]: en, vi, envi = the default, which shows pairs as "vi · en")
-    V2_NOTE = ("Court decisions join in v2.", "Bản án và quyết định của tòa án sẽ có trong v2.")
+    V2_NOTE = ("Court decisions join in v3.", "Bản án và quyết định của tòa án sẽ có trong v3.")
     page_lang = lambda p: p.evaluate("document.documentElement.getAttribute('data-lang') || 'en'")  # noqa: E731
 
     def check(name, fn):
@@ -979,7 +979,7 @@ def t_dashboard(c: Ctx, stats):
     check("unfiltered KPIs and chart totals equal the KG totals", totals)
 
     def no_courts():
-        # release v1: no court chart, KPI or citing source, whether or not the data files still carry court fields
+        # release v2: no court chart, KPI or citing source, whether or not the data files still carry court fields
         d = pg.evaluate("""() => ({ charts: Array.from(document.querySelectorAll('.chart')).map(e => e.id),
             tabs: Array.from(document.querySelectorAll('#tabs-docs [data-src], #tabs-arts [data-src]')).map(b => b.getAttribute('data-src')),
             kpis: Array.from(document.querySelectorAll('#kpis-all .kpi .k, #kpis-sel .kpi .k')).map(e => e.textContent),
@@ -988,12 +988,12 @@ def t_dashboard(c: Ctx, stats):
             text: document.querySelector('main').textContent.toLowerCase() })""")
         bad = [x for x in d["charts"] if x.startswith("c-dec")] + [x for x in d["tabs"] if "court" in x] + [k for k in d["kpis"] if "court" in k.lower()]
         words = [w for w in ("anle", "cbba", "toaan", "precedent", "court level", "applied provision") if w in d["text"]]
-        # the v2 note follows the language mode: English, Vietnamese, or the pair "Vietnamese · English" (EN–VI, the default)
-        if bad or words or not any(s in d["note"] for s in V2_NOTE) or len(d["charts"]) != 10 or set(d["release"]) != {"VLOnto v1"}:
+        # the v3 note follows the language mode: English, Vietnamese, or the pair "Vietnamese · English" (EN–VI, the default)
+        if bad or words or not any(s in d["note"] for s in V2_NOTE) or len(d["charts"]) != 10 or set(d["release"]) != {"VLOnto v2"}:
             raise RuntimeError(f"court content or release label: bad {bad}, words {words}, note {d['note']!r}, charts {len(d['charts'])}, "
                                f"release {d['release']}")
         return {"charts": len(d["charts"]), "tabs": d["tabs"], "kpis": d["kpis"], "note": d["note"], "release": d["release"]}
-    check("release v1: no court chart, KPI or citing source; the v2 note; the release named VLOnto v1", no_courts)
+    check("release v2: no court chart, KPI or citing source; the v3 note; the release named VLOnto v2", no_courts)
 
     def year_note():
         # a year range leaves undated records out and says so; reset brings the undated buckets back
@@ -1104,8 +1104,8 @@ def t_simple(c: Ctx, root: Path):
         sources: Array.from(document.querySelectorAll('#sources tr td:first-child a')).map(a => a.textContent),
         v2: (document.querySelector('.v2-note') || {}).textContent || '', bib: (document.getElementById('bibtex') || {}).textContent || '' })""")
     four = ["thuvienphapluat-vn-vbpl", "thuvienphapluat-vn-hdpl", "thuvienphapluat-vn-tnpl", "thuvienphapluat-vn-htpl"]
-    # the v2 note follows the language mode: English, Vietnamese, or "Vietnamese · English" (EN–VI, the default)
-    V2_NOTE = ("Court decisions join in v2.", "Bản án và quyết định của tòa án sẽ có trong v2.")
+    # the v3 note follows the language mode: English, Vietnamese, or "Vietnamese · English" (EN–VI, the default)
+    V2_NOTE = ("Court decisions join in v3.", "Bản án và quyết định của tòa án sẽ có trong v3.")
     out.append({"test": "about", "checks": [
         {"name": "navigation (3D Ontology = index.html first, 9 pages incl. traces.html + Paper) and tool cards link to existing pages",
          "pass": len(internal) == 9 and internal[0] == "index.html" and internal[-1] == "about.html" and "traces.html" in internal
@@ -1114,11 +1114,11 @@ def t_simple(c: Ctx, root: Path):
         {"name": "about.html renders the paper card with BibTeX and Copy; the logo links to index.html",
          "pass": card["title"].startswith("Vietnamese Legal Ontology") and card["copy"] and card["bib"].startswith("@misc{bui2026vietnamese") and card["brand"] == "index.html",
          "details": card},
-        {"name": "release v1: named VLOnto v1 (version 1.0.0), four source datasets, no court KPI, the v2 note",
-         "pass": set(rel["release"]) == {"VLOnto v1"} and set(rel["version"]) == {"1.0.0"}
-                 and rel["note"].startswith(("VLOnto v1 (this release)", "VLOnto v1 (bản phát hành này)"))
-                 and "VLOnto v1" in rel["footer"] and rel["sources"] == four and not [k for k in rel["kpis"] if "court" in k.lower()]
-                 and any(s in rel["v2"] for s in V2_NOTE) and "version = {1.0.0}" in rel["bib"],
+        {"name": "release v2: named VLOnto v2 (version 2.0.0), four source datasets, no court KPI, the v3 note",
+         "pass": set(rel["release"]) == {"VLOnto v2"} and set(rel["version"]) == {"2.0.0"}
+                 and rel["note"].startswith(("VLOnto v2 (this release)", "VLOnto v2 (bản phát hành này)"))
+                 and "VLOnto v2" in rel["footer"] and rel["sources"] == four and not [k for k in rel["kpis"] if "court" in k.lower()]
+                 and any(s in rel["v2"] for s in V2_NOTE) and "version = {2.0.0}" in rel["bib"],
          "details": rel}], "log": log})
     ctx.close()
     # the old playground address forwards to index.html, keeping the #hash (deep link to a class). Opened from about.html

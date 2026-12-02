@@ -2,8 +2,8 @@
 #  SHACL: t:bad-change (no evidence, two acting documents), t:bad-article (no inDocument, bad number),
 #         t:bad-term (has a definition), t:bad-doc (two document types) to be reported;
 #  OWL-RL: t:bad-doc typed both vlo:Law and vlo:Decree (disjoint) to be reported as an inconsistency.
-@prefix vlo:  <https://tmquan.github.io/VLOnto/ontology#> .
-@prefix t:    <https://tmquan.github.io/VLOnto/id/test/> .
+@prefix vlo:  <https://tmquan.github.io/ViLeOn/ontology#> .
+@prefix t:    <https://tmquan.github.io/ViLeOn/id/test/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

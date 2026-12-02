@@ -22,7 +22,7 @@ Chuỗi xử lý: **Markdown** → `pandoc -t typst` → *Typst* → PDF. Văn b
 ## Mã nguồn
 
 ```sparql
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?vb ?tieuDe WHERE {
   ?vb a vlo:LegalDocument ; vlo:title ?tieuDe .   # “Luật Đất đai”@vi
 }
@@ -30,7 +30,7 @@ SELECT ?vb ?tieuDe WHERE {
 
 > Trích dẫn: Văn bản có hiệu lực pháp lý cao hơn được ưu tiên áp dụng.
 
-Xem thêm trang dự án tại <https://tmquan.github.io/VLOnto/>.
+Xem thêm trang dự án tại <https://tmquan.github.io/ViLeOn/>.
 
 ---
 

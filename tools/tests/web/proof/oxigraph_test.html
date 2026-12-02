@@ -40,12 +40,12 @@
   var t0 = performance.now();
   var M = window.__VLONTO_METRICS = { protocol: location.protocol };
   window.__VLONTO_READY = false;
-  var BASE = 'https://tmquan.github.io/VLOnto/id/';
-  var Q1 = 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+  var BASE = 'https://tmquan.github.io/ViLeOn/id/';
+  var Q1 = 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
            'SELECT ?doc ?so ?title ?year WHERE {\n' +
            '  ?doc a vlo:LegalDocument ;\n       vlo:documentNumber ?so ;\n       vlo:title ?title ;\n       vlo:year ?year .\n' +
            '  FILTER(LANG(?title) = "vi")\n} ORDER BY ?year ?so';
-  var Q2 = 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+  var Q2 = 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
            'SELECT ?type (COUNT(?doc) AS ?n) WHERE { ?doc vlo:documentType ?type } GROUP BY ?type ORDER BY DESC(?n) ?type';
   document.getElementById('query').textContent = Q1;
   window.oxigraphReady.then(function (ox) {

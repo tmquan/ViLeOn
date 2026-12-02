@@ -58,7 +58,7 @@
 
   = Mã nguồn
   ```sparql
-  PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+  PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
   SELECT ?vb ?tieuDe ?nam WHERE {
     ?vb a vlo:LegalDocument ;
         vlo:title ?tieuDe ;            # “Luật Đất đai”@vi

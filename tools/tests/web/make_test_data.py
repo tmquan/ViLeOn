@@ -46,8 +46,8 @@ graph = {"nodes": nodes, "links": links,
          "note": "Dữ liệu mẫu tổng hợp cho kiểm thử kỹ thuật - không phải dữ liệu pháp lý."}
 (out / "proof/data_src/test_graph.json").write_text(json.dumps(graph, ensure_ascii=False, indent=0), encoding="utf-8")
 
-TTL = """@prefix vlo: <https://tmquan.github.io/VLOnto/ontology#> .
-@prefix id: <https://tmquan.github.io/VLOnto/id/> .
+TTL = """@prefix vlo: <https://tmquan.github.io/ViLeOn/ontology#> .
+@prefix id: <https://tmquan.github.io/ViLeOn/id/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 # Sample fixture for the toolchain proof (titles/numbers only; no legal-status claims).
 """
