@@ -22,6 +22,11 @@ VALIDITY_AS_OF = "2026-11-08"
 # Identifier base since 2.0.0 (repository tmquan/ViLeOn); releases 0.1.0 and 1.0.0 used https://tmquan.github.io/VLOnto/.
 ONTOLOGY_IRI = "https://tmquan.github.io/ViLeOn/ontology"
 ONTOLOGY_VERSION_IRI = f"{ONTOLOGY_IRI}/{VERSION}"
+# What release 2.0.0 is: export_rdf.release_note() appends this sentence to the rdfs:comment of the build activity (full
+# dump and core subset). It names the earlier release and the earlier identifier base on purpose; a release with new
+# content replaces it or sets it to "".
+REISSUE_NOTE = ("Content as release 1.0.0 (built 2026-11-12); identifiers moved from https://tmquan.github.io/VLOnto/ "
+                "to https://tmquan.github.io/ViLeOn/.")
 
 
 def _flag(name, default):

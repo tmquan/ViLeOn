@@ -346,10 +346,12 @@ EDGESETS = {  # table -> (property, source dataset, method column or fixed metho
 
 
 def release_note():
+    tail = (" " + C.REISSUE_NOTE) if C.REISSUE_NOTE else ""
     if C.INCLUDE_COURTS:
-        return f"Release {C.RELEASE} ({C.VERSION}) built from {len(C.SOURCES)} source datasets, court data included."
+        return f"Release {C.RELEASE} ({C.VERSION}) built from {len(C.SOURCES)} source datasets, court data included." + tail
     return (f"Release {C.RELEASE} ({C.VERSION}) built from the {len(C.SOURCES)} thuvienphapluat.vn datasets "
-            f"({', '.join(C.SOURCES)}); court decisions and precedents ({', '.join(C.DEFERRED_SOURCES)}) are planned for v3.")
+            f"({', '.join(C.SOURCES)}); court decisions and precedents ({', '.join(C.DEFERRED_SOURCES)}) are planned for v3."
+            + tail)
 
 
 def lit_py(s, lang=None, dt=None):
