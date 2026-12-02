@@ -1,4 +1,4 @@
-# VLOnto playbook: make targets around scripts/build_pdf.sh, from the repository root:
+# ViLeOn playbook: make targets around scripts/build_pdf.sh, from the repository root:
 #   make -C playbook facts      gather data/facts.json from the knowledge-graph build
 #   make -C playbook pdf        Markdown, SVG figures, playbook.typ, PDF, website hand-off
 #   make -C playbook check      pdf_check (two byte-identical rebuilds) and text_collisions

@@ -1,4 +1,4 @@
-# VLOnto web/doc build environment ($V/envs/web, Python 3.12) - top-level requirements.
+# ViLeOn web/doc build environment ($V/envs/web, Python 3.12) - top-level requirements.
 # The resolved, hash-pinned set lives in requirements-web.lock:
 #   uv pip compile requirements-web.in --python $V/envs/web/bin/python --generate-hashes -o requirements-web.lock
 pypandoc-binary==1.17

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* theme before first paint: ?theme=, else stored choice, else system (css/site.css, js/common.js) */(function(d,w){var t=null,m=/[?&]theme=(light|dark)(?:&|$)/.exec(w.location.search);if(m)t=m[1];else{try{t=w.localStorage.getItem('vlonto.theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}}d.setAttribute('data-theme',t);d.style.colorScheme=t})(document.documentElement,window);</script>
 <script src="js/i18n.js"></script>
-<title data-i18n="about.page.title">About · VLOnto, Vietnamese Legal Ontology and Knowledge Graph</title>
-<meta name="description" data-i18n-content="about.page.description" content="VLOnto is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&As, terminology and news.">
+<title data-i18n="about.page.title">About · ViLeOn, Vietnamese Legal Ontology and Knowledge Graph</title>
+<meta name="description" data-i18n-content="about.page.description" content="ViLeOn is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&As, terminology and news.">
 <!-- social preview (Open Graph, Twitter cards): written by scripts/site/build_site.py; edit the title and description instead -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="VLOnto">
-<meta property="og:title" content="About · VLOnto, Vietnamese Legal Ontology and Knowledge Graph">
-<meta property="og:description" content="VLOnto is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&amp;As, terminology and news.">
+<meta property="og:site_name" content="ViLeOn">
+<meta property="og:title" content="About · ViLeOn, Vietnamese Legal Ontology and Knowledge Graph">
+<meta property="og:description" content="ViLeOn is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&amp;As, terminology and news.">
 <meta property="og:url" content="https://tmquan.github.io/ViLeOn/about.html">
-<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
+<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta property="og:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About · VLOnto, Vietnamese Legal Ontology and Knowledge Graph">
-<meta name="twitter:description" content="VLOnto is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&amp;As, terminology and news.">
-<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta name="twitter:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta name="twitter:title" content="About · ViLeOn, Vietnamese Legal Ontology and Knowledge Graph">
+<meta name="twitter:description" content="ViLeOn is an ontology and knowledge graph of Vietnamese law built from four public datasets: legal documents, validity and change relations, citations, legal Q&amp;As, terminology and news.">
+<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta name="twitter:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <!-- /social preview -->
 <link rel="stylesheet" href="css/fonts-web.css">
 <link rel="stylesheet" href="css/site.css">
@@ -38,9 +38,9 @@
     <div class="inner">
       <div>
         <p class="eyebrow hero-eyebrow" style="color:#9fb4ff" data-i18n="about.eyebrow">Vietnamese Legal Ontology</p>
-        <h1>VLOnto</h1>
+        <h1>ViLeOn</h1>
         <p class="vi-title" data-i18n="about.tagline">An ontology and knowledge graph of Vietnamese law</p>
-        <p data-i18n="about.intro">VLOnto describes Vietnamese legal documents and their articles, the bodies that issue them, their validity and the
+        <p data-i18n="about.intro">ViLeOn describes Vietnamese legal documents and their articles, the bodies that issue them, their validity and the
           dated events that replace, amend or repeal them, legal-basis and citation links,
           legal questions and answers, terminology and news. The knowledge graph instantiates the ontology from four public
           datasets and links every record back to its source.</p>
@@ -79,6 +79,7 @@
   <div class="page">
     <section class="block" id="paper" aria-labelledby="h-paper">
       <h2 id="h-paper" data-i18n="about.paper.h">Paper</h2>
+      <p class="lead-sm" data-i18n="about.paper.name">ViLeOn was called VLOnto up to release 1.0.0; the paper uses that name.</p>
       <div class="card paper-card" data-vl-paper="card"></div>
     </section>
 
@@ -96,13 +97,13 @@
 
     <section class="block" aria-labelledby="h-sources">
       <h2 id="h-sources" data-i18n="about.sources.h">Built from four public datasets</h2>
-      <p class="lead-sm" id="sources-text" data-vl-text>All four datasets are published on Hugging Face by TMQuan. VLOnto keeps metadata, structure, short
+      <p class="lead-sm" id="sources-text" data-vl-text>All four datasets are published on Hugging Face by TMQuan. ViLeOn keeps metadata, structure, short
         labels and the links it derives; it does not republish document bodies, Q&amp;A or news text, glossary definitions
         or person names; the only exception is the title of each question on the
         <a href="traces.html">3D Traces</a> page. Each record links to its source for the text.</p>
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th data-i18n="about.th.dataset">Dataset</th><th data-i18n="about.th.content">Content used by VLOnto</th><th class="col-opt" data-i18n="about.th.licence">Licence</th></tr></thead>
+          <thead><tr><th data-i18n="about.th.dataset">Dataset</th><th data-i18n="about.th.content">Content used by ViLeOn</th><th class="col-opt" data-i18n="about.th.licence">Licence</th></tr></thead>
           <tbody id="sources"></tbody>
         </table>
       </div>
@@ -119,20 +120,20 @@
     <section class="block" id="cite" aria-labelledby="h-cite">
       <h2 id="h-cite" data-i18n="about.cite.h">How to cite</h2>
       <p class="lead-sm" id="cite-lead" data-vl-text>For the approach, cite the paper (<a href="#paper">BibTeX above</a>: Bui &amp; Tran Minh (2026),
-        arXiv:2611.11426). For the data and files of this release, cite <span data-vl-release>VLOnto v2</span>:</p>
+        arXiv:2611.11426). For the data and files of this release, cite <span data-vl-release>ViLeOn v2</span>:</p>
       <div class="grid grid-2">
         <div class="card">
           <h3 data-i18n="about.cite.text.h">Text</h3>
-          <p id="cite-text" data-vl-text>tmquan (2026). <em lang="en">VLOnto: Vietnamese Legal Ontology and Knowledge Graph</em>, version <span id="cite-version" data-vl-version>2.0.0</span>.
+          <p id="cite-text" data-vl-text>tmquan (2026). <em lang="en">ViLeOn: Vietnamese Legal Ontology and Knowledge Graph</em>, version <span id="cite-version" data-vl-version>2.0.0</span>.
             Code: <a href="https://github.com/tmquan/ViLeOn" target="_blank" rel="noopener">github.com/tmquan/ViLeOn</a>;
             website: <a href="https://tmquan.github.io/ViLeOn/" target="_blank" rel="noopener">tmquan.github.io/ViLeOn</a>.</p>
           <p class="muted" data-i18n="about.cite.credit">Please also credit the four source datasets (see the attribution below).</p>
         </div>
         <div class="card">
           <h3 data-i18n="about.cite.bibtex.h">BibTeX</h3>
-<pre class="code" id="bibtex">@misc{vlonto2026,
+<pre class="code" id="bibtex">@misc{vileon2026,
   author  = {tmquan},
-  title   = {{VLOnto}: Vietnamese Legal
+  title   = {{ViLeOn}: Vietnamese Legal
              Ontology and Knowledge Graph},
   year    = {2026},
   version = {<span data-vl-version>2.0.0</span>},
@@ -148,9 +149,9 @@
       <blockquote class="attr" id="attr-en" lang="en"></blockquote>
       <blockquote class="attr" id="attr-vi" lang="vi"></blockquote>
       <div class="grid grid-3" style="margin-top:16px">
-        <div class="card"><h3 data-i18n="about.lic.onto.h">Ontology</h3><p id="lic-onto" data-vl-text><code>vlonto.ttl</code>, the SHACL shapes and the documentation are released under
+        <div class="card"><h3 data-i18n="about.lic.onto.h">Ontology</h3><p id="lic-onto" data-vl-text><code>vileon.ttl</code>, the SHACL shapes and the documentation are released under
           <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>.</p></div>
-        <div class="card"><h3 data-i18n="about.lic.kg.h">Knowledge graph</h3><p id="lic-kg" data-vl-text>VLOnto’s own contributions (resolution, structure, derived links, validity)
+        <div class="card"><h3 data-i18n="about.lic.kg.h">Knowledge graph</h3><p id="lic-kg" data-vl-text>ViLeOn’s own contributions (resolution, structure, derived links, validity)
           are CC BY 4.0. Records derived from <code>hdpl</code>, <code>tnpl</code> and <code>htpl</code> hold only identifiers,
           links, dates, categories, short labels and derived links, and remain subject to the source terms.</p></div>
         <div class="card"><h3 data-i18n="about.lic.sw.h">Software and fonts</h3><p id="lic-sw" data-vl-text>three.js, 3d-force-graph, three-spritetext (MIT), ECharts (Apache-2.0),
@@ -161,11 +162,11 @@
     <section class="block" aria-labelledby="h-disc">
       <h2 id="h-disc" data-i18n="about.disc.h">Not legal advice</h2>
       <div class="disclaimer-box">
-        <p id="disc-text" data-vl-text><strong>VLOnto is not an official legal text and is not legal advice.</strong> Relations between documents and
+        <p id="disc-text" data-vl-text><strong>ViLeOn is not an official legal text and is not legal advice.</strong> Relations between documents and
           the validity of documents are extracted automatically and may be wrong; validity is derived as of
           <span id="asof">2026-11-08</span> and is unknown for <span id="unknown-n">28,660</span> documents. Read the document at
           its official source before relying on it, and consult a qualified lawyer for legal questions.</p>
-        <p class="disc-vi" lang="vi" style="margin-bottom:0">VLOnto không phải văn bản pháp luật chính thức và không phải tư vấn pháp lý.</p>
+        <p class="disc-vi" lang="vi" style="margin-bottom:0">ViLeOn không phải văn bản pháp luật chính thức và không phải tư vấn pháp lý.</p>
       </div>
     </section>
   </div>

@@ -6,7 +6,7 @@ with a margin above and below, and downsamples it (Lanczos) for crisp lines. The
 teaser_class_pr3.png (4800 x 2148, light theme, colour by class, Labour Code 45/2019/QH14 selected) from the teaser
 CI run 43336356396 (scripts/site/teaser), the same render as the paper's Fig. 1.
 
-usage: python scripts/site/social_image.py <capture.png> site/img/vlonto-network-3d-social.png
+usage: python scripts/site/social_image.py <capture.png> site/img/vileon-network-3d-social.png
 needs: Pillow, numpy
 """
 import sys

@@ -1,7 +1,7 @@
 52: 1    | {%- elif res.n_rows == 1 -%}1 row{%- else -%}{{ num(res.n_rows) }} rows{%- endif -%}
 60: 1.    | ## 1. Scope, audience and disclaimer
-62: 3    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
-62: 2.2    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
+62: 3    | ViLeOn is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
+62: 2.2    | ViLeOn is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
 65: 3.    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
 65: 3    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
 65: 4.2    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
@@ -29,9 +29,9 @@
 90: 9    | 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard{{ ", the question tr
 92: 12    | All scripts, fonts and data are inside the folder; the pages load no external resources. The site is checked w
 94: 2.2    | ### 2.2 Get the code and the data
-96: 3    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
-96: 5    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
-96: 5.1    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+96: 3    | ViLeOn is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+96: 5    | ViLeOn is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+96: 5.1    | ViLeOn is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
 113: 10.4    | Sizes are those of {% if reissue %}the files of this release{% else %}the reference build of {{ cfg.build_date
 113: 9    | Sizes are those of {% if reissue %}the files of this release{% else %}the reference build of {{ cfg.build_date
 115: 2.3    | ### 2.3 Install the query libraries
@@ -50,8 +50,8 @@
 194: 300    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
 194: 9    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
 196: 4.    | ## 4. The ontology
-198: 2    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
-198: 6    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
+198: 2    | ViLeOn is an OWL 2 ontology in Turtle (`ontology/vileon.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
+198: 6    | ViLeOn is an OWL 2 ontology in Turtle (`ontology/vileon.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
 200: 4.1    | ### 4.1 Modules
 202: 3    | Each term belongs to one of {{ o.modules | length }} thematic modules (annotation `vlo:module`); the 3D ontolo
 210: 4.2    | ### 4.2 Key classes
@@ -59,7 +59,7 @@
 225: 3    | **Judiciary terms (v3).** The judiciary module keeps its {{ jterms | length }} terms in the ontology, among th
 228: 4.3    | ### 4.3 Key properties
 238: 4.4    | ### 4.4 Alignments
-240: 6    | VLOnto reuses established vocabularies through sub-class and sub-property axioms rather than redefining them: 
+240: 6    | ViLeOn reuses established vocabularies through sub-class and sub-property axioms rather than redefining them: 
 250: 4.5    | ### 4.5 IRI scheme
 258: 3    | ["part, chapter, section, appendix", Md("`vlid:document/<doc_id>/chuong-iii/muc-3`"), "structure path"],
 269: 4.6    | ### 4.6 Versioning
@@ -71,8 +71,8 @@
 287: 3    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
 293: 5.3    | ### 5.3 Steps and expected output
 296: 0    | [Md("`build`"), Md("`build/kg/*.parquet`, `build/kg_local/`"), num(st.documents) ~ " documents, " ~ num(st.art
-297: 0    | [Md("`export`"), Md("`build/rdf/vlonto-kg.nt.gz`"), num(f.export.triples_total) ~ " triples, " ~ size(f.export
-298: 1    | [Md("`core`"), Md("`build/rdf/vlonto-core.ttl`"), num(core.triples) ~ " triples, " ~ num(core.documents) ~ " d
+297: 0    | [Md("`export`"), Md("`build/rdf/vileon-kg.nt.gz`"), num(f.export.triples_total) ~ " triples, " ~ size(f.export
+298: 1    | [Md("`core`"), Md("`build/rdf/vileon-core.ttl`"), num(core.triples) ~ " triples, " ~ num(core.documents) ~ " d
 299: 0    | [Md("`validate`"), Md("`build/reports/validation.json`, `build/oxigraph/`"), (val.referential_integrity.checks
 300: 20    | [Md("`site`"), Md("`build/site_data/*.json`, `js/*.js`"), (f.manifest.files | length) ~ " bundles and twins, a
 306: 6.2    | Wall times are those of the reference build ({{ platform_name }}, {{ ref_date }}); `-` means the step reports 
@@ -110,10 +110,10 @@
 444: 14    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
 450: 7.6    | ### 7.6 Terms of a legal area
 456: 7.7    | ### 7.7 The playground examples
-464: 8.    | ## 8. Using VLOnto with the Vietnamese legal assistant agent
-466: 8.1    | ### 8.1 Where VLOnto fits
+464: 8.    | ## 8. Using ViLeOn with the Vietnamese legal assistant agent
+466: 8.1    | ### 8.1 Where ViLeOn fits
 468: 3.5    | The companion guide *Building a Vietnamese Legal Assistant Agent with NVIDIA NeMo Helix and Nemotron 3.5* buil
-470: 7    | The validity data of that service and the change events of VLOnto come from the same validity map (rules v7). 
+470: 7    | The validity data of that service and the change events of ViLeOn come from the same validity map (rules v7). 
 472: 1.    | 1. **Validity as published, typed data.** Each change event has its kind, effective date, evidence sentence an
 473: 2.    | 2. **The citation network around an article.** What an article cites, which documents cite it, and the legal b
 474: 3.    | 3. **Usage signals.** How many published Q&As cite an article, and which other articles they cite together wit
@@ -166,10 +166,10 @@
 610: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
 610: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
 610: 16    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
-616: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-616: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-616: 5.3,    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-616: 6.2    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 256    | The ontology files, `rdf/vileon-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 256    | The ontology files, `rdf/vileon-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 5.3,    | The ontology files, `rdf/vileon-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 6.2    | The ontology files, `rdf/vileon-core.ttl` and the data dictionary on the website's downloads page are these fi
 618: 11.    | ## 11. Maintenance runbook
 620: 11.1    | ### 11.1 New revisions of the source datasets
 622: 1.    | 1. Update the revision of each changed dataset in `vlonto/vlonto/config.py` (`SOURCES`) and in the vn-legal pr
@@ -184,8 +184,8 @@
 634: 1.    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
 634: 31    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
 635: 2.    | 2. Judge a fresh sample of relations and record the precision with the rule version.
-636: 3.    | 3. Set `VALIDITY_AS_OF` in `vlonto/vlonto/config.py` and rebuild VLOnto: every change event records the rule v
-637: 4.    | 4. Rebuild the retrieval service of the agent from the same map, so that the agent and VLOnto agree.
+636: 3.    | 3. Set `VALIDITY_AS_OF` in `vlonto/vlonto/config.py` and rebuild ViLeOn: every change event records the rule v
+637: 4.    | 4. Rebuild the retrieval service of the agent from the same map, so that the agent and ViLeOn agree.
 639: 11.3    | ### 11.3 Releasing
 641: 1.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
 641: 4.6.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
@@ -203,8 +203,8 @@
 663: 12.3    | ### 12.3 Roadmap
 665: 1.    | 1. Close the validity gap: add official validity sources and consolidated texts as evidence, and measure recal
 666: 2.    | 2. Measure precision with larger, stratified samples and with legal review, starting with Q&A article labels a
-667: 3.    | 3. VLOnto v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
-667: 3:    | 3. VLOnto v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
+667: 3.    | 3. ViLeOn v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
+667: 3:    | 3. ViLeOn v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
 668: 4.    | 4. Resolve joint issuers that have no curated code.
 669: 5.    | 5. Publish the agent tools as an MCP server package and evaluate them in the agent's test set.
 670: 6.    | 6. Serve the RDF with content negotiation and a public SPARQL endpoint.

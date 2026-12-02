@@ -7,8 +7,8 @@
   "tmquan/thuvienphapluat-vn-tnpl": "f94d1e24852f233e85330c6d5093f43adbddde29"
  },
  "method": {
-  "links": "Q&A -> article links are the VLOnto 0.1.0 KG edges_qa_article (34,869 rows, 22,523 Q&As), rebuilt from the source datasets with the pipeline's clean, chunk, fix_docnums and eval_retrieval gold stages (v1 labels, as used by the KG).",
-  "areas": "The 27 hdpl areas; id = hdpl category slug; Vietnamese label from hdpl 'area'; English label from VLOnto's legal-area scheme (vlonto config AREA_LABELS).",
+  "links": "Q&A -> article links are the ViLeOn 0.1.0 KG edges_qa_article (34,869 rows, 22,523 Q&As), rebuilt from the source datasets with the pipeline's clean, chunk, fix_docnums and eval_retrieval gold stages (v1 labels, as used by the KG).",
+  "areas": "The 27 hdpl areas; id = hdpl category slug; Vietnamese label from hdpl 'area'; English label from ViLeOn's legal-area scheme (vlonto config AREA_LABELS).",
   "ranking": "Per area, articles ranked by the number of distinct answers in the area that cite them; ties: more answers overall, then the newer law (issue date), then article id. Top 20 per area.",
   "representative": "One answer per article from the same area: titles without person names first, then answers that quote the article word for word (match >= 0.5), then answers not already used for a higher-ranked article, then the most recent published date.",
   "match": "Word 5-gram containment of the cited provision's text in the answer text (paper, Section 4 and Table 6): share of the provision's 5-grams found in the answer. Provision = the most specific cited unit found in the parsed article (point > clause > article). verified = match >= 0.5. match_4gram is given for reference.",

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Test the VLOnto website: site_check (every page x http/file x desktop/mobile) + Playwright interaction tests,
+# Test the ViLeOn website: site_check (every page x http/file x desktop/mobile) + Playwright interaction tests,
 # then merge both into build/site_tests/site_test_report.md|json.  Usage: bash scripts/site/check.sh  (repo root)
 set -uo pipefail
 # workspace root: the directory that holds repo/, build/, envs/ (default: the parent of the repo)

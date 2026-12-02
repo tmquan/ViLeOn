@@ -103,7 +103,7 @@ def main(argv=None):
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "site_test_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    L = ["# VLOnto website - test report", "",
+    L = ["# ViLeOn website - test report", "",
          f"- generated: {rep['generated']}  ", f"- browser: {rep['browser']} (`tools/chrome.sh`, SwiftShader WebGL)  ",
          f"- result: **{'PASS' if rep['ok'] else 'FAIL'}** - site_check {'PASS' if sc_ok else 'FAIL'} "
          f"({sc_failed} of {sc_runs} runs failed over themes {', '.join(t for t, _ in scs)}, {sc_lint} lint failures); "

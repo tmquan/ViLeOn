@@ -2,7 +2,7 @@
 from pyoxigraph import RdfFormat, Store
 
 store = Store()  # in memory
-store.load(path="rdf/vlonto-core.ttl", format=RdfFormat.TURTLE)
+store.load(path="rdf/vileon-core.ttl", format=RdfFormat.TURTLE)
 print(f"{len(store):,} triples")
 
 QUERY = """

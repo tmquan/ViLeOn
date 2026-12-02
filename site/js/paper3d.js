@@ -1,4 +1,4 @@
-/* VLOnto - the paper style of the 3D views (the figures of arXiv:2611.11426, Fig. 1 and Fig. 6), shared by
+/* ViLeOn - the paper style of the 3D views (the figures of arXiv:2611.11426, Fig. 1 and Fig. 6), shared by
    js/ontology3d.js, js/network3d.js and js/sparql-page.js:
    * VL.paperTheme(el)   colours of the current theme from css/site.css ("paper style" tokens), read from <html> or from
                          an element with data-style="paper"

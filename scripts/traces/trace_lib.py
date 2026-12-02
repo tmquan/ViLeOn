@@ -1,4 +1,4 @@
-"""Question traces for the VLOnto site: one area at a time, the 20 most-asked articles, one representative answer each,
+"""Question traces for the ViLeOn site: one area at a time, the 20 most-asked articles, one representative answer each,
 traced like Fig. 1 / Fig. 6 of arXiv:2611.11426 (question, answer, cited sources, point -> clause -> article -> section ->
 chapter -> work, the law's vbpl record, terms the question mentions with their defining clauses, the area, and other
 answers in the same area that cite the same law).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""vendor_build.py - reproducible vendoring of web libraries and fonts for VLOnto (run via tools/fetch_vendor.sh).
+"""vendor_build.py - reproducible vendoring of web libraries and fonts for ViLeOn (run via tools/fetch_vendor.sh).
 
 Outputs (paths relative to the repo):
   site/vendor/three/three.iife.min.js                  esbuild IIFE -> window.THREE (+ OrbitControls, TrackballControls,

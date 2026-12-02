@@ -9,7 +9,7 @@
 # packages of tools/requirements-web.lock (hash-checked), the pinned chrome-headless-shell (sha256) run through
 # tools/chrome.sh. Details: docs/ci_preview.md, scripts/site/ci_setup.sh, scripts/site/ci_check.sh.
 # A second job, reproduce-pdf, is the job of the same name in pages.yml: it rebuilds the playbook PDF from the committed
-# Typst sources with the pinned Linux Typst release and compares it byte for byte with site/downloads/VLOnto-playbook.pdf,
+# Typst sources with the pinned Linux Typst release and compares it byte for byte with site/downloads/ViLeOn-playbook.pdf,
 # so a PDF built elsewhere (for example on macOS) is known to match before main publishes it.
 # Actions are pinned to the commit SHAs of the tags named in the comments.
 name: preview-site-check
@@ -89,16 +89,16 @@ jobs:
       - name: Install the pinned Typst release (sha256-checked)
         run: bash tools/fetch_typst.sh "$RUNNER_TEMP/typst"
       - name: Rebuild the playbook PDF from the committed Typst sources
-        run: TY="$RUNNER_TEMP/typst/typst" bash scripts/build_pdf.sh --pdf-only --out "$RUNNER_TEMP/VLOnto-playbook.pdf"
+        run: TY="$RUNNER_TEMP/typst/typst" bash scripts/build_pdf.sh --pdf-only --out "$RUNNER_TEMP/ViLeOn-playbook.pdf"
       - name: Compare with the committed PDF
         run: |
-          sha256sum "$RUNNER_TEMP/VLOnto-playbook.pdf" site/downloads/VLOnto-playbook.pdf
-          cmp "$RUNNER_TEMP/VLOnto-playbook.pdf" site/downloads/VLOnto-playbook.pdf
+          sha256sum "$RUNNER_TEMP/ViLeOn-playbook.pdf" site/downloads/ViLeOn-playbook.pdf
+          cmp "$RUNNER_TEMP/ViLeOn-playbook.pdf" site/downloads/ViLeOn-playbook.pdf
       - name: Upload the rebuilt PDF when it differs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reproduce-pdf-${{ github.run_id }}
-          path: ${{ runner.temp }}/VLOnto-playbook.pdf
+          path: ${{ runner.temp }}/ViLeOn-playbook.pdf
           retention-days: 14
           if-no-files-found: warn

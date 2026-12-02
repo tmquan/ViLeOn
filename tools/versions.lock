@@ -1,4 +1,4 @@
-# VLOnto toolchain pins (pinned 2026-11-11 on the build node, Ubuntu 26.04, glibc 2.43, x86_64).
+# ViLeOn toolchain pins (pinned 2026-11-11 on the build node, Ubuntu 26.04, glibc 2.43, x86_64).
 # Shell-sourceable KEY=VALUE file, read by tools/setup_tools.sh, tools/chrome.sh and tools/fetch_vendor.sh.
 # Sha256 values were computed on download; setup_tools.sh refuses any file whose sha256 differs.
 # Companion locks: requirements-web.lock (uv, --require-hashes), chrome-deps.conda.lock (@EXPLICIT + md5),

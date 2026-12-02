@@ -1,4 +1,4 @@
-/* VLOnto - playbook page. Renders window.VLONTO.playbook_html (data/playbook_html.js, written by the Playbook track)
+/* ViLeOn - playbook page. Renders window.VLONTO.playbook_html (data/playbook_html.js, written by the Playbook track)
    with the site styles and a generated table of contents. The data script is loaded only when data/site_files.js
    lists it, so the page never requests a missing file; otherwise a "not built yet" placeholder is shown. The playbook text
    stays English in every mode (lang="en"); the page's own texts follow the language mode (js/i18n-pages.js, pb.*) and are
@@ -13,8 +13,8 @@
   /* sizes in the mode's number format (VL.fmt: 1.4 MB in EN, 1,4 MB in VI) */
   function sizeOf(f) { return f.bytes > 1048576 ? VL.fmt(Math.round(f.bytes / 104857.6) / 10) + ' MB' : VL.fmt(Math.max(1, Math.round(f.bytes / 1024))) + ' KB'; }
   function renderActions() {
-    var pdf = VL.fileListed('downloads/VLOnto-playbook.pdf'), md = VL.fileListed('downloads/playbook.md'), h = '';
-    if (pdf) h += '<a class="btn btn-primary" href="downloads/VLOnto-playbook.pdf" download>' + VL.ICON.download + '<span>' + VL.UH('pb.pdf', { size: sizeOf(pdf) }) + '</span></a>';
+    var pdf = VL.fileListed('downloads/ViLeOn-playbook.pdf'), md = VL.fileListed('downloads/playbook.md'), h = '';
+    if (pdf) h += '<a class="btn btn-primary" href="downloads/ViLeOn-playbook.pdf" download>' + VL.ICON.download + '<span>' + VL.UH('pb.pdf', { size: sizeOf(pdf) }) + '</span></a>';
     if (md) h += '<a class="btn" href="downloads/playbook.md" download>' + VL.ICON.download + '<span>' + VL.UH('pb.markdown', { size: sizeOf(md) }) + '</span></a>';
     actions.innerHTML = h;
     M.playbookPdf = !!pdf;
@@ -101,7 +101,7 @@
     function a(href, key) { return '<a href="' + href + '">' + VL.esc(VL.U(key)) + '</a>'; }
     body.innerHTML = '<div class="card placeholder"><h2>' + VL.UH('pb.notBuilt.h') + '</h2>' +
       '<p>' + VL.UH('pb.notBuilt.text', null, { html: { js: '<span class="mono">data/playbook_html.js</span>',
-        pdf: '<span class="mono">downloads/VLOnto-playbook.pdf</span>', script: '<span class="mono">scripts/site/build_site.py</span>' } }) + '</p>' +
+        pdf: '<span class="mono">downloads/ViLeOn-playbook.pdf</span>', script: '<span class="mono">scripts/site/build_site.py</span>' } }) + '</p>' +
       '<p style="margin-bottom:0">' + VL.UH('pb.notBuilt.meanwhile', null, { html: { onto: a('ontology.html', 'pb.link.ontology'),
         dash: a('dashboard.html', 'pb.link.dashboard'), dl: a('downloads.html', 'pb.link.downloads') } }) + '</p></div>';
     M.playbook = { present: false };

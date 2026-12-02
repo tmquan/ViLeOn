@@ -1,7 +1,7 @@
-/* VLOnto website - shared runtime (classic script; works from file:// and http://). Needs js/i18n.js (loaded in <head>).
+/* ViLeOn website - shared runtime (classic script; works from file:// and http://). Needs js/i18n.js (loaded in <head>).
    Header/nav and footer injection (texts from js/i18n.js: one language per mode, the EN · VI · EN–VI switch next to the
    theme toggle), the module palette used by every view and legend, labels of the validity and
-   change-kind concepts (from vlonto.ttl), formatting, an accessible search combobox, lazy <script> loading,
+   change-kind concepts (from vileon.ttl), formatting, an accessible search combobox, lazy <script> loading,
    downloads (Blob URLs) and the page-ready flag used by tests (window.__VLONTO_READY / __VLONTO_METRICS). */
 (function () {
   'use strict';
@@ -13,17 +13,17 @@
   window.__VLONTO_READY = false;
 
   /* The release. VL.VERSION is the machine-readable version (stats.version of the v2 build); the site names the release
-     only through VL.releaseLabel() ('VLOnto v2' for every 2.x.y). Static pages carry <span data-vl-release> and
+     only through VL.releaseLabel() ('ViLeOn v2' for every 2.x.y). Static pages carry <span data-vl-release> and
      <span data-vl-version> placeholders that VL.chrome() fills in; scripts/site/build_site.py reads VL.VERSION from here. */
   VL.VERSION = '2.0.0';
-  VL.releaseLabel = function () { return 'VLOnto v' + VL.VERSION.split('.')[0]; };
+  VL.releaseLabel = function () { return 'ViLeOn v' + VL.VERSION.split('.')[0]; };
   /* ------------------------------------------------------------------ release scope
      The ontology defines every term, but a release's knowledge graph has data for only some of them. A term whose scope
-     note says that it is populated from a later release ("Populated from VLOnto 3.0 ...", "... which are populated from
-     VLOnto 3.0 ...") is left out of the views of this release (3D playground, its query overlay, the CONSTRUCT view);
+     note says that it is populated from a later release ("Populated from ViLeOn 3.0 ...", "... which are populated from
+     ViLeOn 3.0 ...") is left out of the views of this release (3D playground, its query overlay, the CONSTRUCT view);
      the ontology page and its pyLODE reference keep it, with that note. release: major version (default: this site's). */
   VL.laterRelease = function (note, release) {
-    var m = /populated from VLOnto (\d+)/i.exec(String(note || ''));
+    var m = /populated from ViLeOn (\d+)/i.exec(String(note || ''));
     var r = release != null ? release : +VL.VERSION.split('.')[0];
     return m && +m[1] > r ? +m[1] : 0;
   };
@@ -127,7 +127,7 @@
     { href: 'about.html', label: 'About', key: 'chrome.nav.about' }
   ];
 
-  /* One module palette for every view, legend and chart (11 VLOnto modules + aligned external terms). */
+  /* One module palette for every view, legend and chart (11 ViLeOn modules + aligned external terms). */
   VL.MODULES = [
     { id: 'documents', en: 'documents', vi: 'văn bản', color: '#4F8EF7' },
     { id: 'provisions', en: 'provisions', vi: 'điều khoản', color: '#2EC4B6' },
@@ -148,7 +148,7 @@
   VL.moduleColor = function (id) { return (VL.MODULE[id] || VL.MODULE.provenance).color; };
   VL.moduleVar = function (id) { return (VL.MODULE[id] || VL.MODULE.provenance).v; };
 
-  /* ValidityStatus and ChangeKind concepts (skos:prefLabel en/vi from vlonto.ttl); activeVi / passiveVi = the rdfs:label
+  /* ValidityStatus and ChangeKind concepts (skos:prefLabel en/vi from vileon.ttl); activeVi / passiveVi = the rdfs:label
      @vi of the change properties (vlo:replaces 'thay thế', vlo:replacedBy 'được thay thế bởi', ...). */
   VL.VALIDITY = {
     in_force: { en: 'in force', vi: 'còn hiệu lực', color: '#22C55E', inForce: true },
@@ -671,9 +671,9 @@
   VL.meta = function () { return window.VLONTO.site_meta || {}; };
   VL.attribution = function (lang) {
     var m = VL.meta();
-    var fb = 'VLOnto is derived from four datasets published on Hugging Face by TMQuan (source thuvienphapluat.vn). ' +
+    var fb = 'ViLeOn is derived from four datasets published on Hugging Face by TMQuan (source thuvienphapluat.vn). ' +
       'Extracted relations are produced automatically and may be wrong. ' +
-      'VLOnto is not an official legal text and is not legal advice.';
+      'ViLeOn is not an official legal text and is not legal advice.';
     return VL.nfc(lang === 'vi' ? (m.attribution_vi || fb) : (m.attribution_en || fb));
   };
 
@@ -750,7 +750,7 @@
     if (hdr) {
       hdr.outerHTML = '<header class="vl-header" id="vl-top">' +
         '<a class="vl-brand" href="index.html">' + LOGO +
-        '<span><span class="name">VLOnto</span><br><span class="tag"></span></span></a>' +
+        '<span><span class="name">ViLeOn</span><br><span class="tag"></span></span></a>' +
         '<nav class="vl-nav" id="vl-nav">' + nav + '</nav>' +
         '<div class="vl-tools"><button class="vl-menu-btn" type="button" aria-expanded="false" aria-controls="vl-nav">' + VL.ICON.menu +
         '<span class="vl-menu-label">Menu</span></button></div></header>';

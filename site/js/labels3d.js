@@ -1,4 +1,4 @@
-/* VLOnto - text labels for the 3D views: THREE.Sprite with a canvas texture drawn here, sizeAttenuation off and an exact
+/* ViLeOn - text labels for the 3D views: THREE.Sprite with a canvas texture drawn here, sizeAttenuation off and an exact
    on-screen size in CSS pixels. (three-spritetext adds its padding to the sprite scale in absolute world units, which
    breaks constant-pixel labels, so it is not used for labels.)
    Figure look (site v1.3, the paper's Figs. 1, 6 and 12): call-outs in Libertinus Sans without a box - the text with a

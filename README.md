@@ -1,17 +1,17 @@
-# VLOnto: Vietnamese Legal Ontology and Knowledge Graph
+# ViLeOn: Vietnamese Legal Ontology and Knowledge Graph
 
 *Ontology và đồ thị tri thức pháp luật Việt Nam*
 
 [3D Ontology Playground](https://tmquan.github.io/ViLeOn/) · [3D Legal Network](https://tmquan.github.io/ViLeOn/network-3d.html) ·
-[3D Traces](https://tmquan.github.io/ViLeOn/traces.html) · [SPARQL Playground](https://tmquan.github.io/ViLeOn/sparql.html) · [Dashboard](https://tmquan.github.io/ViLeOn/dashboard.html) · [Playbook (PDF)](https://tmquan.github.io/ViLeOn/downloads/VLOnto-playbook.pdf)
+[3D Traces](https://tmquan.github.io/ViLeOn/traces.html) · [SPARQL Playground](https://tmquan.github.io/ViLeOn/sparql.html) · [Dashboard](https://tmquan.github.io/ViLeOn/dashboard.html) · [Playbook (PDF)](https://tmquan.github.io/ViLeOn/downloads/ViLeOn-playbook.pdf)
 
 **Paper:** [Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it](https://arxiv.org/abs/2611.11426)
 (Khac-Hoai Nam Bui, Quan Tran Minh; arXiv:2611.11426, 2026). The approach is described in the paper; the numbers below
-are computed from the VLOnto 2.0.0 release (v2) in this repository and can differ from the paper's.
+are computed from the ViLeOn 2.0.0 release (v2) in this repository and can differ from the paper's.
 
-![3D ontology playground: VLOnto classes coloured by module, with external alignments](docs/img/ontology-3d.png)
+![3D ontology playground: ViLeOn classes coloured by module, with external alignments](docs/img/ontology-3d.png)
 
-VLOnto 2.0.0 (release v2) is an OWL 2 ontology and a knowledge graph of Vietnamese law. It links legal documents, their
+ViLeOn 2.0.0 (release v2) is an OWL 2 ontology and a knowledge graph of Vietnamese law. It links legal documents, their
 articles, the changes between documents (replacement, amendment, repeal), legal bases and citations, legal Q&As and the
 articles they cite, legal terms and legal news. Release v2 is built from the four thuvienphapluat.vn datasets on Hugging
 Face; court decisions, courts and precedents are modelled in the ontology and will be added from two court datasets in
@@ -22,8 +22,8 @@ SKOS, PROV-O, schema.org, ORG and DCTERMS.
 ontology namespace and the instance identifiers moved from `https://tmquan.github.io/VLOnto/` to
 `https://tmquan.github.io/ViLeOn/` (ontology `https://tmquan.github.io/ViLeOn/ontology#`, instances
 `https://tmquan.github.io/ViLeOn/id/`). The content is that of release 1.0.0: the same sources at the same pinned
-revisions and the same counts; only the identifiers and the release stamps changed. The name VLOnto stays. The court
-data, announced for v2 before, is now planned for v3.
+revisions and the same counts; the identifiers, the release stamps and the name changed. ViLeOn was called VLOnto up to
+release 1.0.0; the paper uses that name. The court data, announced for v2 before, is now planned for v3.
 
 | Content | Count |
 |---|---|
@@ -48,13 +48,13 @@ embedded, so nothing is fetched from the internet.
 | Page | What it shows |
 |---|---|
 | `site/index.html` | 3D ontology playground (the landing page): classes, properties, concept schemes and external alignments; search, module filters, light/dark themes; SPARQL CONSTRUCT results drawn in 3D; drawn like the paper's 3D figures (near-parallel view, transparent planes with their numbers, unframed legend with counts, a selection's chain as a smooth path from a diamond to a square) |
-| `site/about.html` | overview of VLOnto, release numbers, paper and citation, licences |
+| `site/about.html` | overview of ViLeOn, release numbers, paper and citation, licences |
 | `site/network-3d.html` | 3D legal network: every document layered by legal force, with change, legal-basis and citation links; documents coloured by type as in the paper's figures (the switch also colours by validity or by area), a selection's replacement chain drawn as a path |
 | `site/sparql.html` | SPARQL playground over the ontology and the browser subset of the graph, with bilingual example queries |
 | `site/traces.html` | question traces: for each of the 27 legal areas of the Q&A dataset, the 20 articles its answers cite most, each with one published question traced from the answer through the cited provision up to the law; the 540 traces are drawn inside the whole 3D legal network of `network-3d.html` (each traced law is its document node there, the provisions hang under it, the answers and questions lie on two planes below the lowest layer), documents coloured by type (the legend's switch colours by legal area or by kind), everything lightly transparent and the traces as thin threads until questions are chosen (one, several, or an area's 20), whose traces turn opaque with their points drawn on top while the other traces fade further; each chosen trace is a smooth path in its own colour from a diamond on the question to a square on the law, with one legend row, as in the paper's figures, with the provenance of every hop |
 | `site/dashboard.html` | dashboard with linked filters |
 | `site/ontology.html` | ontology modules and reference documentation |
-| `site/playbook.html` | the playbook; PDF in `site/downloads/VLOnto-playbook.pdf` |
+| `site/playbook.html` | the playbook; PDF in `site/downloads/ViLeOn-playbook.pdf` |
 | `site/downloads.html` | ontology files, the RDF core subset, the site data (JSON), documentation and playbook files, with sizes and SHA-256 |
 
 Every page has a language switch in the header: English (EN), Vietnamese (VI) or both (EN–VI, the default). In EN–VI
@@ -86,7 +86,7 @@ them only with `VLONTO_INCLUDE_COURTS=1`.
 
 | Path | Content |
 |---|---|
-| `ontology/` | `vlonto.ttl` (OWL), `vlonto-shapes.ttl` (SHACL), `vlonto-context.jsonld`, reference documentation `vlonto.html` |
+| `ontology/` | `vileon.ttl` (OWL), `vileon-shapes.ttl` (SHACL), `vileon-context.jsonld`, reference documentation `vileon.html` |
 | `vlonto/` | Python package and CLI that builds the knowledge graph, exports RDF, validates it and writes the site data |
 | `pipeline/` | upstream corpus pipeline (download, cleaning, article chunking, validity map, Q&A citation labels) that `vlonto` reads |
 | `site/` | the website |
@@ -106,8 +106,8 @@ them only with `VLONTO_INCLUDE_COURTS=1`.
    The tables of 2.0.0 itself were not built from the corpus again: `python -m vlonto.cli rebase --from-kg <kg tables of 1.0.0>`
    computes the IRI columns of the 1.0.0 tables again under the new identifier base, keeps every other value and writes
    the data dictionary; `export`, `core` and `site` then run on these tables.
-4. Playbook PDF from the committed Typst sources only: `TY=/path/to/typst bash scripts/build_pdf.sh --pdf-only --out VLOnto-playbook.pdf`.
-   The result is byte-identical to `site/downloads/VLOnto-playbook.pdf`; the `reproduce-pdf` job in
+4. Playbook PDF from the committed Typst sources only: `TY=/path/to/typst bash scripts/build_pdf.sh --pdf-only --out ViLeOn-playbook.pdf`.
+   The result is byte-identical to `site/downloads/ViLeOn-playbook.pdf`; the `reproduce-pdf` job in
    `.github/workflows/pages.yml` checks this on every push.
 
 The playbook (sections 5, 6 and 10) gives every command with its expected output.
@@ -115,7 +115,7 @@ The playbook (sections 5, 6 and 10) gives every command with its expected output
 ## Licences
 
 - Code: Apache License 2.0 (`LICENSE`).
-- Ontology, documentation and VLOnto's derived data: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Records derived from the
+- Ontology, documentation and ViLeOn's derived data: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Records derived from the
   `thuvienphapluat-vn-hdpl`, `-tnpl` and `-htpl` datasets contain only identifiers, links, dates, categories, term names
   and derived links, and remain subject to the terms of thuvienphapluat.vn.
 - Release v2 uses the four thuvienphapluat.vn datasets only (no court data). No document bodies or article texts, no
@@ -129,12 +129,12 @@ Attribution and third-party notices: `NOTICE.md`.
 
 ## Disclaimer
 
-VLOnto is not an official legal text and is not legal advice. Relations are extracted automatically and may be wrong;
+ViLeOn is not an official legal text and is not legal advice. Relations are extracted automatically and may be wrong;
 check the source documents before relying on them.
 
 ## Citation
 
-If you use VLOnto, please cite the paper (also in `CITATION.cff`):
+If you use ViLeOn, please cite the paper (also in `CITATION.cff`):
 
 ```bibtex
 @misc{bui2026vietnamese,

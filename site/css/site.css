@@ -1,4 +1,4 @@
-/* VLOnto website - shared design system with a light and a dark theme. Classic CSS, no build step.
+/* ViLeOn website - shared design system with a light and a dark theme. Classic CSS, no build step.
    Every colour is a custom property: :root holds the light theme, :root[data-theme="dark"] the dark one. The inline
    script at the top of every page's <head> sets data-theme before first paint (?theme= override, else the stored
    choice 'vlonto.theme', else prefers-color-scheme); js/common.js switches it live and re-reads the palettes below

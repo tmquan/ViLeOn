@@ -1,8 +1,8 @@
 #!/bin/bash
-# Build the VLOnto website in $V/repo/site (data derived from the KG tables, downloads, pyLODE copy, manifests).
+# Build the ViLeOn website in $V/repo/site (data derived from the KG tables, downloads, pyLODE copy, manifests).
 # Usage (on the build node):  bash scripts/site/build.sh            # from the repo root
 # Re-run after the KG track or the Playbook track changes its outputs. Never touches site/vendor, site/fonts or the
-# Playbook track's files (site/data/playbook_html.js, site/downloads/VLOnto-playbook.pdf, site/downloads/playbook.md).
+# Playbook track's files (site/data/playbook_html.js, site/downloads/ViLeOn-playbook.pdf, site/downloads/playbook.md).
 set -euo pipefail
 # workspace root: the directory that holds repo/, build/, envs/ (default: two levels above the repo, i.e. repo/..)
 V=${VLONTO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}

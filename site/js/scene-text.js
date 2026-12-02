@@ -1,4 +1,4 @@
-/* VLOnto - static text of the scene pages (index.html, traces.html) that needs more than the declarative data-i18n
+/* ViLeOn - static text of the scene pages (index.html, traces.html) that needs more than the declarative data-i18n
    attributes of js/i18n.js: sentences with markup inside (a <kbd>, links, the paper's title), the bilingual notes of the
    traces page and the canvas' aria-roledescription. Content-pages track (docs/i18n.md); the scenes themselves (3D
    labels, legends, panels, lists, tabs) belong to js/ontology3d.js and js/traces3d.js. Loaded after those scripts and

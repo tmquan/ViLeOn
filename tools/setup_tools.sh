@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_tools.sh - (re)create the VLOnto build toolchain from pinned versions + checksums (tools/versions.lock).
+# setup_tools.sh - (re)create the ViLeOn build toolchain from pinned versions + checksums (tools/versions.lock).
 # Linux x86_64, no root. Everything lands under ROOT (default: the parent of the repo directory, i.e. $V):
 #   ROOT/tools/uv/uv                 uv (release tarball, sha256-pinned)
 #   ROOT/tools/python/               CPython $PYTHON_VERSION (uv-managed)

@@ -44,8 +44,8 @@ jobs:
       - name: Install the pinned Typst release (sha256-checked)
         run: bash tools/fetch_typst.sh "$RUNNER_TEMP/typst"
       - name: Rebuild the playbook PDF from the committed Typst sources
-        run: TY="$RUNNER_TEMP/typst/typst" bash scripts/build_pdf.sh --pdf-only --out "$RUNNER_TEMP/VLOnto-playbook.pdf"
+        run: TY="$RUNNER_TEMP/typst/typst" bash scripts/build_pdf.sh --pdf-only --out "$RUNNER_TEMP/ViLeOn-playbook.pdf"
       - name: Compare with the committed PDF
         run: |
-          sha256sum "$RUNNER_TEMP/VLOnto-playbook.pdf" site/downloads/VLOnto-playbook.pdf
-          cmp "$RUNNER_TEMP/VLOnto-playbook.pdf" site/downloads/VLOnto-playbook.pdf
+          sha256sum "$RUNNER_TEMP/ViLeOn-playbook.pdf" site/downloads/ViLeOn-playbook.pdf
+          cmp "$RUNNER_TEMP/ViLeOn-playbook.pdf" site/downloads/ViLeOn-playbook.pdf

@@ -1,4 +1,4 @@
-/* VLOnto - SPARQL playground page: examples, editor, results table, CSV export, CONSTRUCT drawn in 3D, self-test.
+/* ViLeOn - SPARQL playground page: examples, editor, results table, CSV export, CONSTRUCT drawn in 3D, self-test.
    Text follows the language mode of js/i18n.js (docs/i18n.md; dictionary js/i18n-3d.js, keys sq.* and sqc.*): example
    titles, status lines, result titles and notes, the CONSTRUCT view's call-outs and legend, and the page's own numbers
    (VL.fmt; the full graph's size from VLONTO.stats); a mode change ('vl:lang') renders them again in place. */
@@ -168,7 +168,7 @@
   dsEl.addEventListener('change', function () { run(); });
   csvBtn.addEventListener('click', function () {
     if (!last) return;
-    VL.downloadText(S.toCSV(last), 'vlonto-sparql-results.csv', 'text/csv;charset=utf-8');
+    VL.downloadText(S.toCSV(last), 'vileon-sparql-results.csv', 'text/csv;charset=utf-8');
   });
 
   /* ------------------------------------------------------------------ CONSTRUCT -> 3D

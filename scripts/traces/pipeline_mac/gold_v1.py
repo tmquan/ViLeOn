@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the node's $R/eval/gold_all.parquet (the 'v1' Q&A -> article labels used by the VLOnto 0.1.0 KG).
+"""Reproduce the node's $R/eval/gold_all.parquet (the 'v1' Q&A -> article labels used by the ViLeOn 0.1.0 KG).
 
 Two facts recovered by matching the node's gold_report.json exactly (all 12 resolver counts, 22,523 Q&As):
   1. v1 ran explicit_mention() with the line-break bug described in data_report.md section 7.2: the look-ahead window

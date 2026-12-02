@@ -3,8 +3,8 @@ import gzip
 
 from pyoxigraph import RdfFormat, Store
 
-store = Store("vlonto-store")  # RocksDB directory, created if missing
-with gzip.open("rdf/vlonto-kg.nt.gz", "rb") as dump:
+store = Store("vileon-store")  # RocksDB directory, created if missing
+with gzip.open("rdf/vileon-kg.nt.gz", "rb") as dump:
     store.bulk_load(dump, format=RdfFormat.N_TRIPLES)
 store.optimize()
-print(f"{len(store):,} triples in vlonto-store/")
+print(f"{len(store):,} triples in vileon-store/")

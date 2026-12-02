@@ -1,4 +1,4 @@
-// window.THREE for classic <script> pages: three r187 core + the addons VLOnto pages use.
+// window.THREE for classic <script> pages: three r187 core + the addons ViLeOn pages use.
 // Addons are exposed on the same namespace (THREE.OrbitControls, ...), like the old examples/js builds.
 export * from 'three';
 export { OrbitControls } from 'three/addons/controls/OrbitControls.js';

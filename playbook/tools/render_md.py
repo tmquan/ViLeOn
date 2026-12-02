@@ -239,7 +239,7 @@ def main():
         "release": ver.get("release", ver["version"]),
         "date": ver["build_date"],
         "lang": "en",
-        "keywords": ["VLOnto", "Vietnamese law", "legal ontology", "knowledge graph", "OWL", "SKOS",
+        "keywords": ["ViLeOn", "Vietnamese law", "legal ontology", "knowledge graph", "OWL", "SKOS",
                      "ELI", "RDF", "SPARQL", "legal informatics"],
         "keyfigures": [
             {"value": num(st["documents"]), "label": "legal documents"},

@@ -1,4 +1,4 @@
-/* VLOnto - the 3D legal network's drawing, shared by network-3d.html (js/network3d.js) and traces.html (js/traces3d.js):
+/* ViLeOn - the 3D legal network's drawing, shared by network-3d.html (js/network3d.js) and traces.html (js/traces3d.js):
    one implementation of the dataset (data/legal_network.js, 40,816 documents, or data/legal_network_lite.js, 6,000), the
    documents as GPU points (soft pastel spheres with a depth fade), the links as curves (one instanced draw per link kind,
    the curve evaluated in the vertex shader), the legal-force layer planes, and the link-detail policy (segments per link

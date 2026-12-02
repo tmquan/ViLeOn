@@ -1,10 +1,10 @@
-# VLOnto toolchain (`tools/`)
+# ViLeOn toolchain (`tools/`)
 
 Pinned, tested build tools for the **Website** and **Playbook** tracks. Everything runs on the compute node
 `the build node` (Ubuntu 26.04, x86_64, no root). All commands below assume:
 
 ```bash
-V=/path/to/vlonto   # project root (= $VLONTO_ROOT, parent of the repo)
+V=/path/to/vileon   # project root (= $VLONTO_ROOT, parent of the repo)
 cd $V/repo                                                     # the future git tree of tmquan/ViLeOn
 W=$V/envs/web/bin                                              # python, node, npm, npx, pandoc, playwright
 export PATH=$W:$PATH

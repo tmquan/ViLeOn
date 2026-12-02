@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* theme before first paint: ?theme=, else stored choice, else system (css/site.css, js/common.js) */(function(d,w){var t=null,m=/[?&]theme=(light|dark)(?:&|$)/.exec(w.location.search);if(m)t=m[1];else{try{t=w.localStorage.getItem('vlonto.theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}}d.setAttribute('data-theme',t);d.style.colorScheme=t})(document.documentElement,window);</script>
 <script src="js/i18n.js"></script>
-<title data-i18n="dash.page.title">Dashboard · VLOnto</title>
-<meta name="description" data-i18n-content="dash.page.description" content="Interactive dashboard of the VLOnto knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&As, terms and news.">
+<title data-i18n="dash.page.title">Dashboard · ViLeOn</title>
+<meta name="description" data-i18n-content="dash.page.description" content="Interactive dashboard of the ViLeOn knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&As, terms and news.">
 <!-- social preview (Open Graph, Twitter cards): written by scripts/site/build_site.py; edit the title and description instead -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="VLOnto">
-<meta property="og:title" content="Dashboard · VLOnto">
-<meta property="og:description" content="Interactive dashboard of the VLOnto knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&amp;As, terms and news.">
+<meta property="og:site_name" content="ViLeOn">
+<meta property="og:title" content="Dashboard · ViLeOn">
+<meta property="og:description" content="Interactive dashboard of the ViLeOn knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&amp;As, terms and news.">
 <meta property="og:url" content="https://tmquan.github.io/ViLeOn/dashboard.html">
-<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
+<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta property="og:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dashboard · VLOnto">
-<meta name="twitter:description" content="Interactive dashboard of the VLOnto knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&amp;As, terms and news.">
-<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta name="twitter:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta name="twitter:title" content="Dashboard · ViLeOn">
+<meta name="twitter:description" content="Interactive dashboard of the ViLeOn knowledge graph of Vietnamese law: documents, validity, change relations, citations, Q&amp;As, terms and news.">
+<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta name="twitter:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <!-- /social preview -->
 <link rel="stylesheet" href="css/fonts-web.css">
 <link rel="stylesheet" href="css/site.css">
@@ -38,7 +38,7 @@
     <p class="eyebrow" data-i18n="dash.eyebrow">Dashboard</p>
     <h1 data-i18n="dash.h1">The knowledge graph in numbers</h1>
     <p class="lead" id="dash-lead" data-vl-text>Documents, validity and change relations, citations, legal Q&amp;As, terminology and news in
-      <span data-vl-release>VLOnto v2</span>. Filters apply to every chart that has the dimension; the year range uses each record's own date (issue year
+      <span data-vl-release>ViLeOn v2</span>. Filters apply to every chart that has the dimension; the year range uses each record's own date (issue year
       of a document, effective year of a change, year of a Q&amp;A). Click a bar to filter by its type or area.</p>
     <p class="v2-note" data-i18n="dash.v2">Court decisions join in v3.</p>
   </header>

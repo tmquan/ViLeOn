@@ -1,4 +1,4 @@
-// build.mjs - classic-script (IIFE) bundles for VLOnto pages that must work from file:// URLs.
+// build.mjs - classic-script (IIFE) bundles for ViLeOn pages that must work from file:// URLs.
 // Run by tools/vendor_build.py with cwd = the npm work dir (node_modules installed by `npm ci`):
 //   node build.mjs <outDir>
 // Outputs (all plain <script src> files, no ES modules, no fetch):
@@ -21,7 +21,7 @@ const outDir = path.resolve(process.argv[2] || 'out');
 const meta = { esbuild: esbuild.version, bundles: {} };
 
 // 'three' and 'three/webgpu' -> the global THREE created by three.iife.min.js.
-// (three-render-objects imports 'three/webgpu' only for its optional WebGPU renderer; VLOnto uses WebGL.)
+// (three-render-objects imports 'three/webgpu' only for its optional WebGPU renderer; ViLeOn uses WebGL.)
 const threeGlobal = {
   name: 'three-global',
   setup(build) {

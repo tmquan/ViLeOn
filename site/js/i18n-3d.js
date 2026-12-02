@@ -1,10 +1,10 @@
-/* VLOnto - dictionary of the 3D track (docs/i18n.md): network3d.js + network-3d.html, ontology3d.js (the playground's
+/* ViLeOn - dictionary of the 3D track (docs/i18n.md): network3d.js + network-3d.html, ontology3d.js (the playground's
    scene, panel, legend and query drawer), traces3d.js, trace-draw.js, sparql-page.js + sparql.html, sparql-core.js.
    paper3d.js and labels3d.js have no interface strings. Loaded on every page as the first script at the end of <body>.
    key: { en, vi, k, en_one }: k = 'ui' (one language; Vietnamese tooltip in envi), 'text' (one language; English in envi)
    or 'pair' ("vi · en" in envi); en_one = the English for { n: 1 }. Values are plain NFC text with {name} placeholders,
    the same names in en and vi. The 3D track owns this file: add or change keys here, then run
-   python3 scripts/site/i18n_check.py --root site. Legal and ontology terms follow the @vi labels of ontology/vlonto.ttl.
+   python3 scripts/site/i18n_check.py --root site. Legal and ontology terms follow the @vi labels of ontology/vileon.ttl.
    Numbers are placeholders ({n}) filled with VL.fmt by the page scripts, never written into the text. */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
   if (!VL || !VL.i18n) return;   /* js/i18n.js runs first, in <head> */
   VL.i18n.add('i18n-3d', {
     /* ---- network-3d.html (network-3d.html) */
-    'net.page.title': { en: '3D Legal Network · VLOnto', vi: 'Mạng pháp lý 3D · VLOnto', k: 'text' },
+    'net.page.title': { en: '3D Legal Network · ViLeOn', vi: 'Mạng pháp lý 3D · ViLeOn', k: 'text' },
     'net.page.description': { en: '{n} Vietnamese legal documents in 3D, layered by legal force, with change, legal-basis and citation links.', vi: '{n} văn bản pháp luật Việt Nam trong không gian 3D, xếp tầng theo hiệu lực pháp lý, với các liên kết thay đổi, căn cứ pháp lý và trích dẫn.', k: 'text' },
     'net.search.aria': { en: 'Search documents by number or title, for example 45/2019/QH14', vi: 'Tìm văn bản theo số, ký hiệu hoặc tên, ví dụ 45/2019/QH14', k: 'ui' },
     'net.search.placeholderMobile': { en: 'Number or title', vi: 'Số, ký hiệu hoặc tên', k: 'ui' },
@@ -22,9 +22,9 @@
     'cols.panel': { en: 'Resize the details panel', vi: 'Đổi độ rộng khung chi tiết', k: 'ui' },
     /* ---- figure look of the three 3D views (js/paper3d.js, site v1.3): the title line, the monospace line of the
        layout's parameters (one language; English in envi, like the paper's figures) and the legend's path rows */
-    'fig.title.network': { en: 'VLOnto v2 legal network', vi: 'Mạng pháp lý VLOnto v2', k: 'pair' },
-    'fig.title.traces': { en: 'Traced answers in the VLOnto v2 legal network', vi: 'Truy vết câu trả lời trong mạng pháp lý VLOnto v2', k: 'pair' },
-    'fig.title.onto': { en: 'VLOnto v2 ontology', vi: 'Ontology VLOnto v2', k: 'pair' },
+    'fig.title.network': { en: 'ViLeOn v2 legal network', vi: 'Mạng pháp lý ViLeOn v2', k: 'pair' },
+    'fig.title.traces': { en: 'Traced answers in the ViLeOn v2 legal network', vi: 'Truy vết câu trả lời trong mạng pháp lý ViLeOn v2', k: 'pair' },
+    'fig.title.onto': { en: 'ViLeOn v2 ontology', vi: 'Ontology ViLeOn v2', k: 'pair' },
     'fig.params.network': { en: 'x, y: {algo} layout (seed {seed}) · z: legal rank', vi: 'x, y: bố cục {algo} (seed {seed}) · z: bậc hiệu lực pháp lý', k: 'text' },
     'fig.params.traces': { en: "x, y: {algo} layout (seed {seed}); provisions under their law, Q&A at their laws' centroid · z: legal rank, Q&A planes below", vi: 'x, y: bố cục {algo} (seed {seed}); điều khoản dưới văn bản, hỏi–đáp tại tâm các văn bản · z: bậc hiệu lực, các mặt hỏi–đáp bên dưới', k: 'text' },
     'fig.params.onto': { en: 'x, y: module bands, each class under its superclass (no randomness) · z: depth in the class hierarchy', vi: 'x, y: dải theo mô-đun, mỗi lớp dưới lớp cha (không ngẫu nhiên) · z: độ sâu trong cây lớp', k: 'text' },
@@ -170,7 +170,7 @@
     'o3d.h.superclasses': { en: 'Superclasses', vi: 'Lớp cha', k: 'text' },
     'o3d.h.subclasses': { en: 'Subclasses', vi: 'Lớp con', k: 'text' },
     'o3d.h.alignedWith': { en: 'Aligned with', vi: 'Liên kết với', k: 'text' },
-    'o3d.h.alignedToIt': { en: 'VLOnto terms aligned to it', vi: 'Các khái niệm VLOnto liên kết tới khái niệm này', k: 'text' },
+    'o3d.h.alignedToIt': { en: 'ViLeOn terms aligned to it', vi: 'Các khái niệm ViLeOn liên kết tới khái niệm này', k: 'text' },
     'o3d.h.scheme': { en: 'Concept scheme', vi: 'Lược đồ khái niệm', k: 'text' },
     'o3d.h.schemeMembers': { en: 'Classes with concepts in this scheme', vi: 'Các lớp có khái niệm trong lược đồ này', k: 'text' },
     'o3d.h.outgoing': { en: 'Outgoing properties ({n})', vi: 'Thuộc tính đi ra ({n})', k: 'text' },
@@ -195,7 +195,7 @@
     'o3d.k.to': { en: 'To', vi: 'Đến', k: 'text' },
     'o3d.k.predicate': { en: 'Predicate', vi: 'Vị từ', k: 'text' },
     'o3d.expl.subClassOf': { en: 'Every instance of the first class is also an instance of the second (rdfs:subClassOf).', vi: 'Mọi thể hiện của lớp thứ nhất cũng là thể hiện của lớp thứ hai (rdfs:subClassOf).', k: 'text' },
-    'o3d.expl.alignment': { en: 'A sub-class or sub-property axiom that maps the VLOnto term to a term of an external vocabulary.', vi: 'Một tiên đề lớp con hoặc thuộc tính con ánh xạ khái niệm VLOnto tới một khái niệm của bộ từ vựng bên ngoài.', k: 'text' },
+    'o3d.expl.alignment': { en: 'A sub-class or sub-property axiom that maps the ViLeOn term to a term of an external vocabulary.', vi: 'Một tiên đề lớp con hoặc thuộc tính con ánh xạ khái niệm ViLeOn tới một khái niệm của bộ từ vựng bên ngoài.', k: 'text' },
     'o3d.expl.inScheme': { en: 'The concepts of this class are organised in the SKOS concept scheme (skos:inScheme).', vi: 'Các khái niệm của lớp này được tổ chức trong lược đồ khái niệm SKOS (skos:inScheme).', k: 'text' },
     'o3d.k.class': { en: 'Class', vi: 'Lớp', k: 'text' },
     'o3d.h.values': { en: 'Values in the result', vi: 'Giá trị trong kết quả', k: 'text' },
@@ -225,7 +225,7 @@
     'o3d.hint.title': { en: 'The ontology, level by level.', vi: 'Bản thể học theo từng tầng.', k: 'text' },
     'o3d.hint.desk': { en: 'Root classes on top, subclasses on the planes below, then concept schemes and external vocabularies. Drag to rotate, scroll to zoom; click a term or a link for details, press {key} to search.', vi: 'Lớp gốc ở trên cùng, lớp con ở các tầng bên dưới, rồi đến lược đồ khái niệm và từ vựng bên ngoài. Kéo để xoay, cuộn để thu phóng; nhấp vào một khái niệm hoặc liên kết để xem chi tiết, nhấn {key} để tìm kiếm.', k: 'text' },
     'o3d.hint.touch': { en: 'Root classes on top, subclasses on the planes below, then concept schemes and external vocabularies. Drag to rotate, pinch to zoom; tap a term or a link for details.', vi: 'Lớp gốc ở trên cùng, lớp con ở các tầng bên dưới, rồi đến lược đồ khái niệm và từ vựng bên ngoài. Kéo để xoay, chụm hai ngón để thu phóng; chạm vào một khái niệm hoặc liên kết để xem chi tiết.', k: 'text' },
-    'o3d.about.text': { en: 'Each plane is a level of the class hierarchy, computed from the ontology: root classes on top, their subclasses below, then the concept schemes and the external vocabularies VLOnto is aligned with ({vocabs}). On a plane the terms are grouped by module; node size grows with the number of knowledge-graph instances (log scale). Links are coloured by kind; the selection’s chain and neighbourhood, or a CONSTRUCT result, is the traced path. Documentation: {link}.', vi: 'Mỗi tầng là một cấp của phân cấp lớp, tính từ bản thể học: lớp gốc ở trên cùng, lớp con ở bên dưới, rồi đến các lược đồ khái niệm và các bộ từ vựng bên ngoài mà VLOnto liên kết tới ({vocabs}). Trên mỗi tầng, các khái niệm được nhóm theo mô-đun; kích thước nút tăng theo số thể hiện trong đồ thị tri thức (thang log). Liên kết được tô màu theo loại; chuỗi và lân cận của mục đang chọn, hoặc kết quả CONSTRUCT, là đường truy vết. Tài liệu: {link}.', k: 'text' },
+    'o3d.about.text': { en: 'Each plane is a level of the class hierarchy, computed from the ontology: root classes on top, their subclasses below, then the concept schemes and the external vocabularies ViLeOn is aligned with ({vocabs}). On a plane the terms are grouped by module; node size grows with the number of knowledge-graph instances (log scale). Links are coloured by kind; the selection’s chain and neighbourhood, or a CONSTRUCT result, is the traced path. Documentation: {link}.', vi: 'Mỗi tầng là một cấp của phân cấp lớp, tính từ bản thể học: lớp gốc ở trên cùng, lớp con ở bên dưới, rồi đến các lược đồ khái niệm và các bộ từ vựng bên ngoài mà ViLeOn liên kết tới ({vocabs}). Trên mỗi tầng, các khái niệm được nhóm theo mô-đun; kích thước nút tăng theo số thể hiện trong đồ thị tri thức (thang log). Liên kết được tô màu theo loại; chuỗi và lân cận của mục đang chọn, hoặc kết quả CONSTRUCT, là đường truy vết. Tài liệu: {link}.', k: 'text' },
     'o3d.q.groupConstruct': { en: 'Graph results (CONSTRUCT, drawn in 3D)', vi: 'Kết quả dạng đồ thị (CONSTRUCT, vẽ trong không gian 3D)', k: 'ui' },
     'o3d.q.groupSelect': { en: 'Table results (SELECT)', vi: 'Kết quả dạng bảng (SELECT)', k: 'ui' },
     'o3d.q.loaded': { en: 'Example loaded. Press Run (Ctrl+Enter).', vi: 'Đã nạp ví dụ. Nhấn Chạy (Ctrl+Enter).', k: 'text' },
@@ -358,8 +358,8 @@
     'tdraw.cls.area': { en: 'Area', vi: 'Lĩnh vực', k: 'pair' },
     'tdraw.cls.other_question': { en: 'Other question', vi: 'Câu hỏi khác', k: 'pair' },
     /* ---- sparql.html (sparql.html) */
-    'sq.page.title': { en: 'SPARQL Playground · VLOnto', vi: 'Truy vấn SPARQL · VLOnto', k: 'text' },
-    'sq.page.description': { en: 'Run SPARQL queries on the VLOnto knowledge graph in the browser with Oxigraph (WebAssembly), offline.', vi: 'Chạy truy vấn SPARQL trên đồ thị tri thức VLOnto ngay trong trình duyệt với Oxigraph (WebAssembly), không cần mạng.', k: 'text' },
+    'sq.page.title': { en: 'SPARQL Playground · ViLeOn', vi: 'Truy vấn SPARQL · ViLeOn', k: 'text' },
+    'sq.page.description': { en: 'Run SPARQL queries on the ViLeOn knowledge graph in the browser with Oxigraph (WebAssembly), offline.', vi: 'Chạy truy vấn SPARQL trên đồ thị tri thức ViLeOn ngay trong trình duyệt với Oxigraph (WebAssembly), không cần mạng.', k: 'text' },
     'sq.eyebrow': { en: 'SPARQL playground', vi: 'Truy vấn SPARQL', k: 'pair' },
     'sq.h1': { en: 'Query the knowledge graph in your browser', vi: 'Truy vấn đồ thị tri thức ngay trong trình duyệt', k: 'text' },
     'sq.lead': { en: 'Oxigraph runs as WebAssembly inside this page, so queries work offline and nothing leaves your computer. The default dataset is the core subset of the knowledge graph: the ontology plus every document of legal-force rank 0–2 (Constitution, codes, laws, National Assembly resolutions, ordinances and Standing Committee resolutions) with their change events, legal-basis links and citations among themselves.', vi: 'Oxigraph chạy dưới dạng WebAssembly ngay trong trang này, nên truy vấn hoạt động không cần mạng và không dữ liệu nào rời khỏi máy của bạn. Bộ dữ liệu mặc định là tập lõi của đồ thị tri thức: bản thể học cùng mọi văn bản có thứ bậc hiệu lực 0–2 (Hiến pháp, bộ luật, luật, nghị quyết của Quốc hội, pháp lệnh và nghị quyết của Ủy ban Thường vụ Quốc hội) với các sự kiện thay đổi, liên kết căn cứ pháp lý và trích dẫn giữa chúng.', k: 'text' },
@@ -422,8 +422,8 @@
     'sq.different': { en: 'different', vi: 'khác', k: 'text' },
     'sq.selftest.status': { en: '{p} of {n} examples return the expected number of rows on the core subset ({t} triples).', vi: '{p}/{n} ví dụ trả về đúng số dòng kỳ vọng trên tập lõi ({t} bộ ba).', k: 'text' },
     /* ---- js/sparql-core.js (sparql.html) */
-    'sqc.ds.core': { en: 'Core subset · vlonto-core.ttl', vi: 'Tập lõi · vlonto-core.ttl', k: 'text' },
-    'sqc.ds.ontology': { en: 'Ontology only · vlonto.ttl', vi: 'Chỉ bản thể học · vlonto.ttl', k: 'text' },
+    'sqc.ds.core': { en: 'Core subset · vileon-core.ttl', vi: 'Tập lõi · vileon-core.ttl', k: 'text' },
+    'sqc.ds.ontology': { en: 'Ontology only · vileon.ttl', vi: 'Chỉ bản thể học · vileon.ttl', k: 'text' },
     'sqc.ds.both': { en: 'Ontology + core subset', vi: 'Bản thể học + tập lõi', k: 'text' },
     'sqc.syntax': { en: 'Syntax error at line {line}, column {col}: {msg}', vi: 'Lỗi cú pháp tại dòng {line}, cột {col}: {msg}', k: 'text' },
     'sqc.noForm': { en: 'expected a SELECT, CONSTRUCT, ASK or DESCRIBE query', vi: 'cần một truy vấn SELECT, CONSTRUCT, ASK hoặc DESCRIBE', k: 'text' },

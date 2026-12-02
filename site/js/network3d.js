@@ -1,4 +1,4 @@
-/* VLOnto - 3D Legal Network (raw three.js: GPU points + line segments, precomputed coordinates, no live layout).
+/* ViLeOn - 3D Legal Network (raw three.js: GPU points + line segments, precomputed coordinates, no live layout).
    data/legal_network_lite.js (6,000 documents) or data/legal_network.js (40,816) are loaded on demand with <script>
    tags; per-document details (dates, source status, URL, change evidence) come from data/doc_links.js and the
    data/doc_details_NN.js shards (scripts/site/derive_site_data.py). Height = legal-force rank (Constitution on top).
@@ -1148,7 +1148,7 @@
   });
   VL.$('#btn-png').addEventListener('click', function () {
     renderer.render(scene, camera);
-    renderer.domElement.toBlob(function (b) { VL.downloadBlob(b, 'vlonto-legal-network-3d.png'); VL.toast(VL.U('net.toast.png')); }, 'image/png');
+    renderer.domElement.toBlob(function (b) { VL.downloadBlob(b, 'vileon-legal-network-3d.png'); VL.toast(VL.U('net.toast.png')); }, 'image/png');
   });
   function resetView() { clearSelection(); fitAll(800); }
   host.addEventListener('keydown', function (e) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Website hand-off of the playbook.
 
-    $V/envs/web/bin/python playbook/tools/make_html.py --pdf $V/build/playbook/VLOnto-playbook.pdf \
+    $V/envs/web/bin/python playbook/tools/make_html.py --pdf $V/build/playbook/ViLeOn-playbook.pdf \
         [--preview DIR]
 
 1. pandoc playbook/playbook.md -> HTML fragment (pandoc heading ids, tables, code without
@@ -145,7 +145,7 @@ def main():
         raise SystemExit("json2js failed")
     dl = REPO / "site" / "downloads"
     dl.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(a.pdf, dl / "VLOnto-playbook.pdf")
+    shutil.copyfile(a.pdf, dl / "ViLeOn-playbook.pdf")
     shutil.copyfile(PB / "playbook.md", dl / "playbook.md")
     if a.preview:
         pv = Path(a.preview)
@@ -154,9 +154,9 @@ def main():
             shutil.copytree(REPO / "site" / "fonts", pv / "fonts")
         page = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
                 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-                "<title>VLOnto playbook (preview)</title>"
+                "<title>ViLeOn playbook (preview)</title>"
                 "<link rel=\"stylesheet\" href=\"fonts/fonts.css\">"
-                f"<style>{PREVIEW_CSS}</style></head>\n<body><main>\n<h1>VLOnto playbook</h1>\n"
+                f"<style>{PREVIEW_CSS}</style></head>\n<body><main>\n<h1>ViLeOn playbook</h1>\n"
                 + frag + "\n</main></body></html>\n")
         (pv / "index.html").write_text(page, encoding="utf-8")
     sha = hashlib.sha256(js.read_bytes()).hexdigest()

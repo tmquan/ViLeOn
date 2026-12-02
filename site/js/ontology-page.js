@@ -1,4 +1,4 @@
-/* VLOnto - ontology page: figures, module overview, alignments, concept schemes, downloads and the pyLODE iframe.
+/* ViLeOn - ontology page: figures, module overview, alignments, concept schemes, downloads and the pyLODE iframe.
    The page follows the language mode (js/i18n-pages.js, ontp.*); the pyLODE reference stays English in every mode (in VI
    a one-line note says so, css/site.css). Everything built here is rebuilt in place on 'vl:lang'. */
 (function () {
@@ -41,9 +41,9 @@
       release: '<span data-vl-release>' + esc(VL.releaseLabel()) + '</span>', version: '<span id="ver">' + esc(VERSION) + '</span>' } });
 
     VL.$('#dl-buttons').innerHTML = [
-      ['downloads/ontology/vlonto.ttl', 'vlonto.ttl', 'ontp.dl.owl'],
-      ['downloads/ontology/vlonto-shapes.ttl', 'vlonto-shapes.ttl', 'ontp.dl.shacl'],
-      ['downloads/ontology/vlonto-context.jsonld', 'vlonto-context.jsonld', 'ontp.dl.jsonld']
+      ['downloads/ontology/vileon.ttl', 'vileon.ttl', 'ontp.dl.owl'],
+      ['downloads/ontology/vileon-shapes.ttl', 'vileon-shapes.ttl', 'ontp.dl.shacl'],
+      ['downloads/ontology/vileon-context.jsonld', 'vileon-context.jsonld', 'ontp.dl.jsonld']
     ].map(function (d) {
       return '<a class="btn" href="' + d[0] + '" download>' + VL.ICON.download + '<span>' + VL.UH(d[2]) + ' · <span class="mono">' + esc(d[1]) + '</span>' +
         esc(size(d[0])) + '</span></a>';
@@ -93,8 +93,8 @@
         return '<tr><td>' + name + '</td><td class="num">' + VL.fmt(s.instances) + '</td><td class="col-desc"' + langAttr(d.l) + '>' + esc(d.t) + '</td></tr>';
       }).join('') + '</tbody>';
 
-    VL.$('#ref-lead').innerHTML = VL.UH('ontp.ref.lead', null, { html: { ttl: '<span class="mono">vlonto.ttl</span>',
-      link: '<a href="ontology/vlonto.html" target="_blank" rel="noopener">' + esc(VL.U('ontp.ref.open')) + '</a>' } });
+    VL.$('#ref-lead').innerHTML = VL.UH('ontp.ref.lead', null, { html: { ttl: '<span class="mono">vileon.ttl</span>',
+      link: '<a href="ontology/vileon.html" target="_blank" rel="noopener">' + esc(VL.U('ontp.ref.open')) + '</a>' } });
     VL.$('#doc-frame').setAttribute('title', VL.U('ontp.ref.frame'));
     VL.$('#onto-lead').setAttribute('data-vl-text', 'ok');
     VL.$('#ref-lead').setAttribute('data-vl-text', 'ok');

@@ -1,4 +1,4 @@
-/* VLOnto question traces - SVG drawing of one trace (classic script, no DOM access: the same code runs in the page and
+/* ViLeOn question traces - SVG drawing of one trace (classic script, no DOM access: the same code runs in the page and
    in the offline preview, scripts/site/trace_preview.py).
 
    The geometry is computed at build time by scripts/site/trace_layout.py: projected node positions (graph units), links,

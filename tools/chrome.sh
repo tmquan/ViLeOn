@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# chrome.sh - the pinned chrome-headless-shell (Chrome for Testing, see versions.lock) configured for VLOnto:
+# chrome.sh - the pinned chrome-headless-shell (Chrome for Testing, see versions.lock) configured for ViLeOn:
 #   * LD_LIBRARY_PATH = ROOT/tools/chrome/lib only: the 8 conda-forge libraries the node lacks
 #     (system glib, dbus, fontconfig, libstdc++ are still used)
 #   * FONTCONFIG_FILE = generated config that exposes ONLY the vendored fonts in <repo>/typst/fonts

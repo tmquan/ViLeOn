@@ -1,4 +1,4 @@
-// pandoc template of the VLOnto playbook:
+// pandoc template of the ViLeOn playbook:
 //   pandoc playbook.md -t typst -s --template template.typ --metadata-file data/meta.json
 // The body pandoc writes calls helpers defined here, so this stays a template (an included
 // file could not see them). pandoc substitutes dollar-delimited names everywhere in this file.

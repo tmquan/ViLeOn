@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Collect every number, table and example output used by the VLOnto playbook.
+"""Collect every number, table and example output used by the ViLeOn playbook.
 
 Run on the build node with the knowledge-graph environment (polars, duckdb, rdflib, pyoxigraph):
 
-    V=<VLOnto root> R=<vn-legal root> $V/envs/kg/bin/python playbook/tools/gather_facts.py \
+    V=<ViLeOn root> R=<vn-legal root> $V/envs/kg/bin/python playbook/tools/gather_facts.py \
         --data-report $V/build/playbook/inputs/data_report.md \
         --guide $V/build/playbook/inputs/vn_legal_agent_guide.md
 
@@ -252,7 +252,7 @@ def gather_reports():
 def gather_ontology():
     from rdflib import BNode, Graph, Literal, URIRef
     from rdflib.namespace import OWL, RDF, RDFS, SKOS, DCTERMS
-    path = REPO / "ontology" / "vlonto.ttl"
+    path = REPO / "ontology" / "vileon.ttl"
     PROV[rel(path)] = sha256(path)
     g = Graph()
     g.parse(path, format="turtle")
@@ -348,7 +348,7 @@ def gather_ontology():
         "description_en": lit(onto, DCTERMS.description, "en"),
         "triples": len(g), "iri": str(onto), "namespace": VLO, "instance_base": C.ID,
     }
-    shapes_path = REPO / "ontology" / "vlonto-shapes.ttl"
+    shapes_path = REPO / "ontology" / "vileon-shapes.ttl"
     PROV[rel(shapes_path)] = sha256(shapes_path)
     sg = Graph()
     sg.parse(shapes_path, format="turtle")
@@ -375,7 +375,7 @@ RECIPES = [
 ]
 EXAMPLES = ["quickstart_duckdb.py", "quickstart_polars.py", "quickstart_sparql.py",
             "load_full_dump.py", "agent_demo.py"]
-SOURCE_ONLY = ["vlonto_tools.py"]  # imported (and so run) by agent_demo.py
+SOURCE_ONLY = ["vileon_tools.py"]  # imported (and so run) by agent_demo.py
 
 
 def run_sql(con, sql):
@@ -410,7 +410,7 @@ def gather_recipes(full_store):
     from pyoxigraph import RdfFormat, Store
     con = duckdb.connect()
     core = Store()
-    core.load(path=str(RDF / "vlonto-core.ttl"), format=RdfFormat.TURTLE)
+    core.load(path=str(RDF / "vileon-core.ttl"), format=RdfFormat.TURTLE)
     out = []
     for r in RECIPES:
         sql_path = PB / "recipes" / f"{r['base']}.sql"
@@ -444,11 +444,11 @@ def gather_examples(reuse_store):
         path = PB / "examples" / name
         code = read_text(path)
         cache = WORK / f"{name}.out"
-        if name == "load_full_dump.py" and reuse_store and (WORK / "vlonto-store").exists() and cache.exists():
+        if name == "load_full_dump.py" and reuse_store and (WORK / "vileon-store").exists() and cache.exists():
             stdout = cache.read_text(encoding="utf-8")
         else:
             if name == "load_full_dump.py":
-                shutil.rmtree(WORK / "vlonto-store", ignore_errors=True)
+                shutil.rmtree(WORK / "vileon-store", ignore_errors=True)
             t0 = time.time()
             rc, stdout, stderr = run([sys.executable, str(path)], cwd=WORK, env=env, timeout=1800)
             TIMINGS[name] = round(time.time() - t0, 1)
@@ -535,9 +535,9 @@ def gather_pins():
             kg_env[p] = md.version(p)
         except md.PackageNotFoundError:   # not needed by the build (e.g. huggingface-hub: snapshots already on disk)
             pass
-    # pyLODE: the release that wrote ontology/vlonto.html (it links its release page), which can differ from the
+    # pyLODE: the release that wrote ontology/vileon.html (it links its release page), which can differ from the
     # package installed here (pyLODE 3.6.1 needs Python >= 3.12; the v1 build ran it from a separate install)
-    html = (REPO / "ontology" / "vlonto.html").read_text(encoding="utf-8")
+    html = (REPO / "ontology" / "vileon.html").read_text(encoding="utf-8")
     m = re.search(r"pyLODE/release/([0-9][0-9A-Za-z.]*)", html)
     if m:
         kg_env["pylode"] = m.group(1)
@@ -567,11 +567,11 @@ def gather_pins():
     return pins
 
 
-RELEASE = [("rdf/vlonto-kg.nt.gz", RDF / "vlonto-kg.nt.gz"), ("rdf/vlonto-core.ttl", RDF / "vlonto-core.ttl"),
-           ("ontology/vlonto.ttl", REPO / "ontology" / "vlonto.ttl"),
-           ("ontology/vlonto-shapes.ttl", REPO / "ontology" / "vlonto-shapes.ttl"),
-           ("ontology/vlonto-context.jsonld", REPO / "ontology" / "vlonto-context.jsonld"),
-           ("ontology/vlonto.html", REPO / "ontology" / "vlonto.html"),
+RELEASE = [("rdf/vileon-kg.nt.gz", RDF / "vileon-kg.nt.gz"), ("rdf/vileon-core.ttl", RDF / "vileon-core.ttl"),
+           ("ontology/vileon.ttl", REPO / "ontology" / "vileon.ttl"),
+           ("ontology/vileon-shapes.ttl", REPO / "ontology" / "vileon-shapes.ttl"),
+           ("ontology/vileon-context.jsonld", REPO / "ontology" / "vileon-context.jsonld"),
+           ("ontology/vileon.html", REPO / "ontology" / "vileon.html"),
            ("kg/data_dictionary.json", KG / "data_dictionary.json"),
            ("kg/data_dictionary.md", KG / "data_dictionary.md")]
 # a code tarball of the build is listed only if the release step made one (the code itself is in the repository)
@@ -703,7 +703,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-report")
     ap.add_argument("--guide")
-    ap.add_argument("--reuse-store", action="store_true", help="reuse work/vlonto-store if present")
+    ap.add_argument("--reuse-store", action="store_true", help="reuse work/vileon-store if present")
     a = ap.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     for name, target in (("kg", KG), ("rdf", RDF), ("ontology", REPO / "ontology")):
@@ -725,7 +725,7 @@ def main():
     facts["traces"] = gather_traces()
     facts["examples"] = gather_examples(a.reuse_store)
     from pyoxigraph import Store
-    full = Store(str(WORK / "vlonto-store"))
+    full = Store(str(WORK / "vileon-store"))
     facts["recipes"] = gather_recipes(full)
     del full
     facts["config"] = {"version": C.VERSION, "release": getattr(C, "RELEASE", C.VERSION), "build_date": C.BUILD_DATE,

@@ -1,4 +1,4 @@
-/* VLOnto - light/dark theme for the pyLODE reference page (site/ontology/vlonto.html, patched by
+/* ViLeOn - light/dark theme for the pyLODE reference page (site/ontology/vileon.html, patched by
    scripts/site/build_site.py). The inline <head> script already set html[data-theme] before first paint
    (?theme=, else localStorage 'vlonto.theme', else prefers-color-scheme). This file adds the toggle to the doc bar,
    remembers the choice, follows the ontology page that embeds this file in an iframe (postMessage, both ways),

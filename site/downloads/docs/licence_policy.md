@@ -1,7 +1,7 @@
-# VLOnto source licences and inclusion policy
+# ViLeOn source licences and inclusion policy
 
 Version 2.0.0 (release v2). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only; release v2 (2026-12-02) has the same sources and content under the identifier base https://tmquan.github.io/ViLeOn/. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v3: v2 reads nothing from them, and their rules (section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`).
-Card copies: `build/cards/<dataset>.README.md` (relative to the VLOnto root).
+Card copies: `build/cards/<dataset>.README.md` (relative to the ViLeOn root).
 This is a reading of the cards by the build agent, not legal advice. Items marked **(user decision)** are judgement calls the project owner should confirm before publishing.
 
 ## 1. Sources
@@ -28,7 +28,7 @@ General rules, all sources:
 
 1. **No person names.** Fields that hold names of people are never read into KG tables: `vbpl.signer`, `hdpl.author`, `tnpl.updated_by_vi/_en`, and (from v3) the judgment bodies (`markdown`) of `anle`/`cbba`, which contain names of judges, prosecutors, clerks and (anonymised) parties. Issuing-body names (and, from v3, court names) are institution names and are kept.
 2. **No body text from `other`-licensed sources.** For `hdpl`, `tnpl` and `htpl` the KG keeps identifiers, URLs, dates, categories/areas and derived edges only.
-3. **Derived edges are VLOnto's own work.** Resolved citation, legal-basis, change and mention edges, with the method that produced them, are released with VLOnto.
+3. **Derived edges are ViLeOn's own work.** Resolved citation, legal-basis, change and mention edges, with the method that produced them, are released with ViLeOn.
 4. **Full statutory text is not redistributed** (see 2.1). Each document and provision keeps its source URL so that users read the text at the source.
 
 Exception to rule 2, on the website only (not in the KG tables or dumps): the Traces page shows the titles of the questions it traces (see 2.2).
@@ -38,7 +38,7 @@ Exception to rule 2, on the website only (not in the KG tables or dumps): the Tr
 | Included | Excluded |
 |---|---|
 | id, document type, number, number key, year, tier, issuer code and issuer kind, legal area, source URL | `vn_text`, `en_text` (document bodies, © thuvienphapluat.vn per card) |
-| issue / effective / status dates, raw status string, validity derived by VLOnto (rules v7) | `signer` (person name) |
+| issue / effective / status dates, raw status string, validity derived by ViLeOn (rules v7) | `signer` (person name) |
 | Vietnamese title of the act (a factual name such as *Bộ luật Lao động*) | `pdf_url`, `docx_url`, `download_id`, `checksum` (not needed) |
 | article numbers and short article headings (cut at 200 characters), chapter / section / appendix headings, used as provision labels | full article text |
 | change relations with the one-sentence evidence quote (cut at 300 characters) that supports each relation | |
@@ -54,7 +54,7 @@ Exception to rule 2, on the website only (not in the KG tables or dumps): the Tr
 | derived citation edges: Q&A → document, Q&A → article (+ clause/point), with the resolution method and the short reference string (e.g. *Điều 50 Luật Việc làm*) | `keywords` (derived from the text) |
 | | `author` (person name), `content_flags` (contain text snippets) |
 
-**Traces page (website only).** The Traces page (`site/traces.html`, data `site/data/traces/`, built by `scripts/traces/` and `scripts/site/trace_site.py`) shows 540 traces in 27 legal areas. For the 538 questions it traces it shows the `summary` field (the question's title as published on thuvienphapluat.vn) with the source URL and a machine-assisted English gloss of at most 15 words, marked as machine-assisted on the page; and VLOnto's derived scores (word 5-gram containment between the answer and the cited provision). It shows no `question`, `answer` or `answer_html` text, no `keywords`, `author` or `content_flags`. The build reads answer texts in memory to compute the scores and writes only the scores; the citations as written in the answers are dropped, and the other answers of an area are shown by their id (*Câu hỏi #id · Question #id*). The page draws all traces inside the 3D legal network of `network-3d.html` (`site/data/legal_network.js`, on phones `legal_network_lite.js`) from `site/data/traces/graph.js`: node ids, classes and positions, the edges, the network document each law is, the labels of the laws, chapters, sections, provisions, terms and areas and the source links of the laws and terms; its questions and answers carry ids only (the traced questions' titles stay in the per-area files). Titles that hold a person name are not selected (regular expressions and a model check; the one title the model flagged is kept in the build cache only as a SHA-256 hash). The titles remain subject to the source terms of thuvienphapluat.vn.
+**Traces page (website only).** The Traces page (`site/traces.html`, data `site/data/traces/`, built by `scripts/traces/` and `scripts/site/trace_site.py`) shows 540 traces in 27 legal areas. For the 538 questions it traces it shows the `summary` field (the question's title as published on thuvienphapluat.vn) with the source URL and a machine-assisted English gloss of at most 15 words, marked as machine-assisted on the page; and ViLeOn's derived scores (word 5-gram containment between the answer and the cited provision). It shows no `question`, `answer` or `answer_html` text, no `keywords`, `author` or `content_flags`. The build reads answer texts in memory to compute the scores and writes only the scores; the citations as written in the answers are dropped, and the other answers of an area are shown by their id (*Câu hỏi #id · Question #id*). The page draws all traces inside the 3D legal network of `network-3d.html` (`site/data/legal_network.js`, on phones `legal_network_lite.js`) from `site/data/traces/graph.js`: node ids, classes and positions, the edges, the network document each law is, the labels of the laws, chapters, sections, provisions, terms and areas and the source links of the laws and terms; its questions and answers carry ids only (the traced questions' titles stay in the per-area files). Titles that hold a person name are not selected (regular expressions and a model check; the one title the model flagged is kept in the build cache only as a SHA-256 hash). The titles remain subject to the source terms of thuvienphapluat.vn.
 
 ### 2.3 `tnpl` — legal terms (`other`, community-authored)
 
@@ -83,25 +83,25 @@ Release v2 has no court data. The rules below were applied in 0.1.0 and apply ag
 | court institution name parsed from the judgment header (e.g. *Tòa án nhân dân tỉnh …*), only when it matches the institution pattern | any person name; `pdf_url` (not needed) |
 | applied-provision edges (decision → document / article / clause / point) and case-to-case edges derived from the dataset's citation annotations, with method and the source `sentence_id` pointer | citation `span` text windows |
 
-Judgment text could be redistributed under the cards, but VLOnto does not need it and leaving it out keeps personal data out of the KG.
+Judgment text could be redistributed under the cards, but ViLeOn does not need it and leaving it out keeps personal data out of the KG.
 
-## 3. Licence of VLOnto outputs
+## 3. Licence of ViLeOn outputs
 
-* Ontology (`vlonto.ttl`, `vlonto-shapes.ttl`, documentation): **CC BY 4.0**, creator tmquan.
-* Website Traces page data (`site/data/traces/`): VLOnto's traces, scores and drawings under **CC BY 4.0**; the titles of the 538 traced questions it holds remain subject to the source terms of thuvienphapluat.vn (see 2.2).
-* Knowledge-graph tables and RDF dumps: VLOnto's own contributions (resolution, structure, derived edges, validity) are released under **CC BY 4.0**; records derived from the `other`-licensed sources (`hdpl`, `tnpl`, `htpl`) contain only identifiers, links, dates, categories, short labels and derived edges, and remain subject to the source terms of thuvienphapluat.vn.
+* Ontology (`vileon.ttl`, `vileon-shapes.ttl`, documentation): **CC BY 4.0**, creator tmquan.
+* Website Traces page data (`site/data/traces/`): ViLeOn's traces, scores and drawings under **CC BY 4.0**; the titles of the 538 traced questions it holds remain subject to the source terms of thuvienphapluat.vn (see 2.2).
+* Knowledge-graph tables and RDF dumps: ViLeOn's own contributions (resolution, structure, derived edges, validity) are released under **CC BY 4.0**; records derived from the `other`-licensed sources (`hdpl`, `tnpl`, `htpl`) contain only identifiers, links, dates, categories, short labels and derived edges, and remain subject to the source terms of thuvienphapluat.vn.
 * Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v2 describes the four thuvienphapluat.vn datasets; the court datasets appear from v3.
 
 ## 4. Attribution text (use on the website, in the GitHub repository and in the playbook)
 
 Release v2 (2.0.0):
 
-> VLOnto is derived from four datasets published on Hugging Face by TMQuan: `thuvienphapluat-vn-vbpl` (metadata CC BY 4.0; source thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` and `thuvienphapluat-vn-htpl` (source thuvienphapluat.vn and thuvienphapluat.vn/tnpl/; only identifiers, links, dates, categories, term names and derived links are used). English term labels from `tnpl` are machine translations. Extracted relations are produced automatically and may be wrong. VLOnto is not an official legal text and is not legal advice.
+> ViLeOn is derived from four datasets published on Hugging Face by TMQuan: `thuvienphapluat-vn-vbpl` (metadata CC BY 4.0; source thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` and `thuvienphapluat-vn-htpl` (source thuvienphapluat.vn and thuvienphapluat.vn/tnpl/; only identifiers, links, dates, categories, term names and derived links are used). English term labels from `tnpl` are machine translations. Extracted relations are produced automatically and may be wrong. ViLeOn is not an official legal text and is not legal advice.
 
 From v3 the court datasets are added to the attribution: `anle-toaan-gov-vn` (CC BY 4.0; source anle.toaan.gov.vn, Supreme People's Court of Viet Nam) and `cbba-toaan-gov-vn` (CC BY 4.0; source congbobanan.toaan.gov.vn, Supreme People's Court of Viet Nam).
 
 Vietnamese:
 
-> VLOnto được xây dựng từ bốn bộ dữ liệu do TMQuan công bố trên Hugging Face: `thuvienphapluat-vn-vbpl` (siêu dữ liệu theo CC BY 4.0; nguồn thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` và `thuvienphapluat-vn-htpl` (nguồn thuvienphapluat.vn; chỉ dùng mã định danh, liên kết, ngày, lĩnh vực, tên thuật ngữ và các liên kết suy ra). Tên tiếng Anh của thuật ngữ là bản dịch máy. Các quan hệ được trích xuất tự động và có thể sai. VLOnto không phải văn bản pháp luật chính thức và không phải tư vấn pháp lý.
+> ViLeOn được xây dựng từ bốn bộ dữ liệu do TMQuan công bố trên Hugging Face: `thuvienphapluat-vn-vbpl` (siêu dữ liệu theo CC BY 4.0; nguồn thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` và `thuvienphapluat-vn-htpl` (nguồn thuvienphapluat.vn; chỉ dùng mã định danh, liên kết, ngày, lĩnh vực, tên thuật ngữ và các liên kết suy ra). Tên tiếng Anh của thuật ngữ là bản dịch máy. Các quan hệ được trích xuất tự động và có thể sai. ViLeOn không phải văn bản pháp luật chính thức và không phải tư vấn pháp lý.
 
 Từ phiên bản 2 bổ sung các bộ dữ liệu tòa án: `anle-toaan-gov-vn` (CC BY 4.0; nguồn anle.toaan.gov.vn, Tòa án nhân dân tối cao) và `cbba-toaan-gov-vn` (CC BY 4.0; nguồn congbobanan.toaan.gov.vn, Tòa án nhân dân tối cao).

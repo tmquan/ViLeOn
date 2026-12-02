@@ -13,10 +13,10 @@ It reads the generated playbook/playbook.md and checks
   * every copy of these files under site/downloads/ (same path, or the same file name in another
     folder, e.g. docs/data_dictionary.md): it must be the printed file, and each row of section 2.2
     that names the downloads page must have such a copy;
-  * the triple counts printed for rdf/vlonto-kg.nt.gz (lines) and rdf/vlonto-core.ttl (parsed);
+  * the triple counts printed for rdf/vileon-kg.nt.gz (lines) and rdf/vileon-core.ttl (parsed);
   * playbook/data/SHA256SUMS against the files, and the table of section 10.4 against SHA256SUMS;
   * the copies of this playbook that the build hands to the website (site/downloads/playbook.md,
-    site/downloads/VLOnto-playbook.pdf).
+    site/downloads/ViLeOn-playbook.pdf).
 Entries of site/downloads/SHA256SUMS.txt that do not match their files, and figures that differ from
 site/downloads/figures/, are reported as warnings: the website build owns those files.
 Exit status 1 if a printed value differs from a file.
@@ -152,7 +152,7 @@ class Results:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[2]))
-    ap.add_argument("--pdf", default=str(BUILD / "playbook" / "VLOnto-playbook.pdf"))
+    ap.add_argument("--pdf", default=str(BUILD / "playbook" / "ViLeOn-playbook.pdf"))
     ap.add_argument("--report", default=str(BUILD / "playbook" / "check_files.md"))
     a = ap.parse_args()
     repo = Path(a.repo)
@@ -212,17 +212,17 @@ def main():
     # section 5.3: export and core rows
     rows53 = {c[0]: c for c in first_table(section(md, "5.3 "), "Step")}
     m = re.match(r"([\d,]+) triples, (.+)$", rows53["`export`"][2])
-    nt = BUILD / "rdf" / "vlonto-kg.nt.gz"
-    quoted.setdefault("rdf/vlonto-kg.nt.gz", nt)
+    nt = BUILD / "rdf" / "vileon-kg.nt.gz"
+    quoted.setdefault("rdf/vileon-kg.nt.gz", nt)
     R.check("5.3 export size", m.group(2), size(nt.stat().st_size), size(nt.stat().st_size) == m.group(2))
     n_nt = count_nt_gz(nt)
-    R.check("5.3 export triples (lines of rdf/vlonto-kg.nt.gz)", m.group(1), f"{n_nt:,}",
+    R.check("5.3 export triples (lines of rdf/vileon-kg.nt.gz)", m.group(1), f"{n_nt:,}",
             int(m.group(1).replace(",", "")) == n_nt)
     m = re.match(r"([\d,]+) triples", rows53["`core`"][2])
-    core = BUILD / "rdf" / "vlonto-core.ttl"
-    quoted.setdefault("rdf/vlonto-core.ttl", core)
+    core = BUILD / "rdf" / "vileon-core.ttl"
+    quoted.setdefault("rdf/vileon-core.ttl", core)
     n_core = count_ttl(core)
-    R.check("5.3 core triples (rdf/vlonto-core.ttl parsed)", m.group(1), f"{n_core:,}",
+    R.check("5.3 core triples (rdf/vileon-core.ttl parsed)", m.group(1), f"{n_core:,}",
             int(m.group(1).replace(",", "")) == n_core)
 
     # copies served by the website
@@ -232,7 +232,7 @@ def main():
             same = src.is_file() and sha256(q) == sha256(src)
             R.check(f"site/downloads/{rel} is the printed {path}", sha256(src)[:16] if src.is_file() else "-",
                     sha256(q)[:16], same, "" if same else "the website serves a different file")
-            if not same and path == "rdf/vlonto-core.ttl":
+            if not same and path == "rdf/vileon-core.ttl":
                 n = count_ttl(q)
                 R.check(f"site/downloads/{rel} triples", f"{n_core:,}", f"{n:,}", n == n_core)
 
@@ -253,7 +253,7 @@ def main():
     # copies of this playbook handed to the website
     pdf = Path(a.pdf)
     for built, served in ((repo / "playbook" / "playbook.md", dl / "playbook.md"),
-                          (pdf, dl / "VLOnto-playbook.pdf")):
+                          (pdf, dl / "ViLeOn-playbook.pdf")):
         ok = served.is_file() and built.is_file() and sha256(served) == sha256(built)
         R.check(f"site/downloads/{served.name} is the built file", sha256(built)[:16] if built.is_file() else "missing",
                 sha256(served)[:16] if served.is_file() else "missing", ok)
@@ -285,9 +285,9 @@ def main():
             R.warn(f"site/downloads/figures/{svg.name} is missing")
         elif sha256(q) != sha256(svg):
             R.warn(f"site/downloads/figures/{svg.name} differs from playbook/figures/{svg.name}")
-    page = repo / "site" / "ontology" / "vlonto.html"
-    if page.is_file() and sha256(page) != sha256(repo / "ontology" / "vlonto.html"):
-        R.warn("site/ontology/vlonto.html differs from ontology/vlonto.html (2.2 names the ontology page, "
+    page = repo / "site" / "ontology" / "vileon.html"
+    if page.is_file() and sha256(page) != sha256(repo / "ontology" / "vileon.html"):
+        R.warn("site/ontology/vileon.html differs from ontology/vileon.html (2.2 names the ontology page, "
                "not a byte copy)")
 
     fails = R.failed

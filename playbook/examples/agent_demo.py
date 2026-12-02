@@ -1,7 +1,7 @@
-"""Call the three VLOnto tools the way an agent tool server would."""
-from vlonto_tools import VLOntoTools, to_text
+"""Call the three ViLeOn tools the way an agent tool server would."""
+from vileon_tools import ViLeOnTools, to_text
 
-kg = VLOntoTools("kg")
+kg = ViLeOnTools("kg")
 print(to_text(kg.check_validity("10/2012/QH13")))
 print()
 print(to_text(kg.expand_citations("45/2019/QH14", "35")))

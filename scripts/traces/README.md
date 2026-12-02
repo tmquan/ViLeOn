@@ -40,7 +40,7 @@ The revisions are those of `index.json` (`source_revisions`), of `docs/licence_p
 
 `make_traces_session.py` replays the build session in order: load and check the citation outcomes against
 `gold_all.parquet` (0 differences), rank and select, attach the cached English names and glosses, build, finalise and
-write. It uses the `vlonto` package of this repository (`vlonto/`, as of VLOnto 0.1.0) and runs as one process. With the
+write. It uses the `vlonto` package of this repository (`vlonto/`, as of ViLeOn 0.1.0) and runs as one process. With the
 inputs above it reproduces the 28 JSON files byte for byte (checked 2026-11-12, see below). New picks (other inputs or
 rules) need new glosses: `build_traces.gloss_prompt` and `GLOSS_TOOL` give the prompt and the tool schema.
 

@@ -1,6 +1,6 @@
 """Knowledge-graph tools for the Vietnamese legal assistant agent.
 
-Three read-only functions over the VLOnto parquet tables (DuckDB, in process):
+Three read-only functions over the ViLeOn parquet tables (DuckDB, in process):
 
   check_validity(doc_number)                  validity, replacing acts and
                                               amendments with their evidence
@@ -11,7 +11,7 @@ Three read-only functions over the VLOnto parquet tables (DuckDB, in process):
 
 Each function returns a plain dict; to_text() turns it into the short text an
 agent tool returns to the model. Co-citation is a usage signal, not a statement
-that two provisions are legally related. VLOnto v2 has no court decisions (they
+that two provisions are legally related. ViLeOn v2 has no court decisions (they
 join in v3), so the usage signals come from the published Q&As.
 """
 import textwrap
@@ -65,7 +65,7 @@ ORDER BY d.issue_date DESC NULLS LAST, d.doc_number, s.article_no
 """
 
 
-class VLOntoTools:
+class ViLeOnTools:
     def __init__(self, kg_dir="kg"):
         self.con = duckdb.connect()
         for t in TABLES:

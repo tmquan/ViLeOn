@@ -151,7 +151,7 @@ lines for a check that stopped without writing results.
 The workflow also runs the `reproduce-pdf` job of `pages.yml` on the same preview branch: `tools/fetch_typst.sh`
 installs the Typst release pinned in `tools/versions.lock` (Linux musl build, sha256-checked),
 `scripts/build_pdf.sh --pdf-only` rebuilds the playbook PDF from the committed `playbook/playbook.typ`, and `cmp`
-compares it with `site/downloads/VLOnto-playbook.pdf`. The job fails on any byte difference and then uploads the
+compares it with `site/downloads/ViLeOn-playbook.pdf`. The job fails on any byte difference and then uploads the
 rebuilt PDF as the artifact `reproduce-pdf-<run id>`. It runs in a few minutes, independently of the browser checks, so a
 PDF built on another machine (the v1 PDF was built on macOS with the macOS build of the same Typst release) is known to
 match the Linux build before `main` publishes it.

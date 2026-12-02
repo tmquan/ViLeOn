@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""contrast_check.py - WCAG 2.x AA contrast of the rendered VLOnto site, per page x theme x viewport (http).
+"""contrast_check.py - WCAG 2.x AA contrast of the rendered ViLeOn site, per page x theme x viewport (http).
 
     $W/python scripts/site/contrast_check.py --root site --out $V/build/site_contrast [--themes light,dark]
 
@@ -46,7 +46,7 @@ def T_(ms: int) -> int:
 HERE = Path(__file__).resolve().parent
 SCENES = ("index.html", "network-3d.html", "traces.html")   # WebGL pages (index.html is the 3D ontology playground)
 PAGES = ["index.html", "about.html", "network-3d.html", "sparql.html", "dashboard.html", "ontology.html",
-         "playbook.html", "downloads.html", "traces.html", "ontology/vlonto.html"]
+         "playbook.html", "downloads.html", "traces.html", "ontology/vileon.html"]
 TOL = 0.05   # rounding / anti-aliasing tolerance on the ratio
 
 HIDE_ON = """() => { if (document.getElementById('cc-hide')) return; const s = document.createElement('style'); s.id = 'cc-hide';
@@ -412,7 +412,7 @@ def check_page(browser, base, page, theme, vp):
 
 
 def report_md(rep) -> str:
-    L = ["# VLOnto site: WCAG AA contrast (rendered)", "",
+    L = ["# ViLeOn site: WCAG AA contrast (rendered)", "",
          f"Pages {len(PAGES)} x themes {', '.join(rep['themes'])} x viewports {', '.join(rep['viewports'])} over http; "
          "text needs 4.5:1 (3:1 at >= 24 px or >= 18.66 px bold), UI components 3:1. Ratio = 10th percentile over the "
          "background pixels under each text box (text hidden, page rendered).", "",

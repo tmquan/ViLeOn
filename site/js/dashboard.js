@@ -1,4 +1,4 @@
-/* VLOnto - dashboard (ECharts 6, canvas renderer). Filters (document type, issue-year range, legal area) are applied in the
+/* ViLeOn - dashboard (ECharts 6, canvas renderer). Filters (document type, issue-year range, legal area) are applied in the
    browser to per-document columns (data/dash_extra.js) so every document chart, the change chart and the most-cited tables
    stay linked; Q&A, term and news charts use the aggregates of data/dashboard.js and apply the dimensions they have.
    Release v2 has no court data (court decisions join in v3): no court chart, KPI or citing source is drawn, whether or not

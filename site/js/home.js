@@ -1,4 +1,4 @@
-/* VLOnto - about page (about.html): headline numbers (data/stats.js), tool cards, sources, modules, citation and
+/* ViLeOn - about page (about.html): headline numbers (data/stats.js), tool cards, sources, modules, citation and
    attribution. Texts come from js/i18n-pages.js (about.*) in the language mode (docs/i18n.md): one language in EN and VI,
    pairs "Tiếng Việt · English" for content in EN–VI. Everything built here is rebuilt in place on 'vl:lang'. */
 (function () {
@@ -80,12 +80,12 @@
     $('#cite-lead').innerHTML = VL.UH('about.cite.lead', null, { html: {
       bib: '<a href="#paper">' + esc(VL.U('about.cite.bibAbove')) + '</a>', release: '<span data-vl-release>' + esc(VL.releaseLabel()) + '</span>' } });
     $('#cite-text').innerHTML = VL.UH('about.cite.textLine', null, { html: {
-      title: '<em lang="en">VLOnto: Vietnamese Legal Ontology and Knowledge Graph</em>',
+      title: '<em lang="en">ViLeOn: Vietnamese Legal Ontology and Knowledge Graph</em>',
       version: '<span id="cite-version" data-vl-version>' + esc(VL.VERSION) + '</span>',
       code: '<a href="https://github.com/tmquan/ViLeOn" target="_blank" rel="noopener">github.com/tmquan/ViLeOn</a>',
       site: '<a href="https://tmquan.github.io/ViLeOn/" target="_blank" rel="noopener">tmquan.github.io/ViLeOn</a>' } });
 
-    $('#lic-onto').innerHTML = VL.UH('about.lic.onto', null, { html: { ttl: '<code>vlonto.ttl</code>',
+    $('#lic-onto').innerHTML = VL.UH('about.lic.onto', null, { html: { ttl: '<code>vileon.ttl</code>',
       cc: '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>' } });
     $('#lic-kg').innerHTML = VL.UH('about.lic.kg', null, { html: { a: '<code>hdpl</code>', b: '<code>tnpl</code>', c: '<code>htpl</code>' } });
     $('#lic-sw').innerHTML = VL.UH('about.lic.sw', null, { html: { link: '<a href="downloads.html#dl-vendor">' + esc(VL.U('about.downloadsPage')) + '</a>' } });

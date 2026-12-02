@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* theme before first paint: ?theme=, else stored choice, else system (css/site.css, js/common.js) */(function(d,w){var t=null,m=/[?&]theme=(light|dark)(?:&|$)/.exec(w.location.search);if(m)t=m[1];else{try{t=w.localStorage.getItem('vlonto.theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}}d.setAttribute('data-theme',t);d.style.colorScheme=t})(document.documentElement,window);</script>
 <script src="js/i18n.js"></script>
-<title data-i18n="play.page.title">VLOnto · 3D Ontology Playground of Vietnamese Law</title>
-<meta name="description" data-i18n-content="play.page.description" content="Explore the VLOnto ontology of Vietnamese law in 3D: classes, properties, concept schemes and alignments, with SPARQL CONSTRUCT results drawn in the same scene.">
+<title data-i18n="play.page.title">ViLeOn · 3D Ontology Playground of Vietnamese Law</title>
+<meta name="description" data-i18n-content="play.page.description" content="Explore the ViLeOn ontology of Vietnamese law in 3D: classes, properties, concept schemes and alignments, with SPARQL CONSTRUCT results drawn in the same scene.">
 <!-- social preview (Open Graph, Twitter cards): written by scripts/site/build_site.py; edit the title and description instead -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="VLOnto">
-<meta property="og:title" content="VLOnto: Vietnamese Legal Ontology and Knowledge Graph">
+<meta property="og:site_name" content="ViLeOn">
+<meta property="og:title" content="ViLeOn: Vietnamese Legal Ontology and Knowledge Graph">
 <meta property="og:description" content="Vietnamese law as an ontology and a knowledge graph: legal documents with their validity, change and legal-basis links, citations, legal Q&amp;As and terms, in 3D views, SPARQL and a dashboard. Every legal answer, traced to the article that grounds it.">
 <meta property="og:url" content="https://tmquan.github.io/ViLeOn/">
-<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
+<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta property="og:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VLOnto: Vietnamese Legal Ontology and Knowledge Graph">
+<meta name="twitter:title" content="ViLeOn: Vietnamese Legal Ontology and Knowledge Graph">
 <meta name="twitter:description" content="Vietnamese law as an ontology and a knowledge graph: legal documents with their validity, change and legal-basis links, citations, legal Q&amp;As and terms, in 3D views, SPARQL and a dashboard. Every legal answer, traced to the article that grounds it.">
-<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta name="twitter:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta name="twitter:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <!-- /social preview -->
 <link rel="stylesheet" href="css/fonts-web.css">
 <link rel="stylesheet" href="css/fonts-paper.css">
@@ -92,14 +92,14 @@
     <div class="side-section">
       <div class="side-title" data-i18n="play.about">About</div>
       <p class="side-about" id="play-about" data-vl-text>Each plane is a level of the class hierarchy, computed from the ontology: root classes on top,
-        their subclasses below, then the concept schemes and the external vocabularies VLOnto is aligned with (ELI, SKOS,
+        their subclasses below, then the concept schemes and the external vocabularies ViLeOn is aligned with (ELI, SKOS,
         PROV-O, ORG, schema.org). On a plane the terms are grouped by module; node size grows with the number of
         knowledge-graph instances (log scale). Links are coloured by kind; the selection's chain and neighbourhood, or a
         CONSTRUCT result, is the traced path. Documentation: <a href="ontology.html">ontology page</a>.</p>
     </div>
   </aside>
   <section class="scene-stage" id="stage" aria-label="3D ontology scene" data-i18n-aria="play.scene.aria">
-    <div class="scene-canvas" id="canvas-host" tabindex="0" role="application" aria-roledescription="3D graph" aria-label="3D view of the VLOnto ontology. Drag or use the arrow keys to rotate, scroll or press plus and minus to zoom, click a class or link for details." data-i18n-aria="play.canvas.aria"></div>
+    <div class="scene-canvas" id="canvas-host" tabindex="0" role="application" aria-roledescription="3D graph" aria-label="3D view of the ViLeOn ontology. Drag or use the arrow keys to rotate, scroll or press plus and minus to zoom, click a class or link for details." data-i18n-aria="play.canvas.aria"></div>
     <div class="legend fig-legend" id="legend"></div>
     <div class="hint hidden" id="hint" role="note">
       <p><strong data-i18n="o3d.hint.title">The ontology, level by level.</strong> <span class="desk-only" id="play-hint-desk" data-vl-text>Root classes on top, subclasses on the planes below, then concept schemes and external vocabularies. Drag to rotate, scroll to zoom; click a term or a link for details, press <kbd>/</kbd> to search.</span><span class="touch-only" data-i18n="o3d.hint.touch">Root classes on top, subclasses on the planes below, then concept schemes and external vocabularies. Drag to rotate, pinch to zoom; tap a term or a link for details.</span></p>

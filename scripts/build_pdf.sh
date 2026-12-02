@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the VLOnto playbook: facts -> Markdown -> figures -> Typst -> PDF -> website hand-off.
+# Build the ViLeOn playbook: facts -> Markdown -> figures -> Typst -> PDF -> website hand-off.
 #
 #   bash scripts/build_pdf.sh --facts        gather data/facts.json from the KG build
 #                                            (knowledge-graph env; bulk-loads the RDF dump)
@@ -20,7 +20,7 @@ V=${V:-$(dirname "$REPO")}
 W=${W:-$V/envs/web/bin}
 KGPY=${KGPY:-$V/envs/kg/bin/python}
 TY=${TY:-$V/tools/typst/typst}
-OUT=${OUT:-$V/build/playbook/VLOnto-playbook.pdf}
+OUT=${OUT:-$V/build/playbook/ViLeOn-playbook.pdf}
 DATA_REPORT=${DATA_REPORT:-$V/build/playbook/inputs/data_report.md}
 GUIDE=${GUIDE:-$V/build/playbook/inputs/vn_legal_agent_guide.md}
 MODE=all

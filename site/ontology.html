@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* theme before first paint: ?theme=, else stored choice, else system (css/site.css, js/common.js) */(function(d,w){var t=null,m=/[?&]theme=(light|dark)(?:&|$)/.exec(w.location.search);if(m)t=m[1];else{try{t=w.localStorage.getItem('vlonto.theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}}d.setAttribute('data-theme',t);d.style.colorScheme=t})(document.documentElement,window);</script>
 <script src="js/i18n.js"></script>
-<title data-i18n="ontp.page.title">Ontology · VLOnto</title>
-<meta name="description" data-i18n-content="ontp.page.description" content="The VLOnto ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
+<title data-i18n="ontp.page.title">Ontology · ViLeOn</title>
+<meta name="description" data-i18n-content="ontp.page.description" content="The ViLeOn ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
 <!-- social preview (Open Graph, Twitter cards): written by scripts/site/build_site.py; edit the title and description instead -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="VLOnto">
-<meta property="og:title" content="Ontology · VLOnto">
-<meta property="og:description" content="The VLOnto ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
+<meta property="og:site_name" content="ViLeOn">
+<meta property="og:title" content="Ontology · ViLeOn">
+<meta property="og:description" content="The ViLeOn ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
 <meta property="og:url" content="https://tmquan.github.io/ViLeOn/ontology.html">
-<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
+<meta property="og:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta property="og:image:secure_url" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta property="og:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ontology · VLOnto">
-<meta name="twitter:description" content="The VLOnto ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
-<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vlonto-network-3d-social.png">
-<meta name="twitter:image:alt" content="VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
+<meta name="twitter:title" content="Ontology · ViLeOn">
+<meta name="twitter:description" content="The ViLeOn ontology of Vietnamese law: modules, classes, properties, concept schemes, alignments and the pyLODE reference documentation.">
+<meta name="twitter:image" content="https://tmquan.github.io/ViLeOn/img/vileon-network-3d-social.png">
+<meta name="twitter:image:alt" content="ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; the Labour Code 2019 (45/2019/QH14) is selected">
 <!-- /social preview -->
 <link rel="stylesheet" href="css/fonts-web.css">
 <link rel="stylesheet" href="css/site.css">
@@ -36,9 +36,9 @@
 <main id="main" class="page">
   <header class="page-head">
     <p class="eyebrow" data-i18n="ontp.eyebrow">Ontology</p>
-    <h1 data-i18n="ontp.h1">The VLOnto ontology</h1>
+    <h1 data-i18n="ontp.h1">The ViLeOn ontology</h1>
     <p class="lead" id="onto-lead" data-vl-text>An OWL 2 ontology of Vietnamese law in eleven modules. Namespace <span class="mono">https://tmquan.github.io/<wbr>ViLeOn/<wbr>ontology#</span>
-      (prefix <span class="mono nowrap">vlo:</span>), <span data-vl-release>VLOnto v2</span> (ontology version <span id="ver">2.0.0</span>), licence CC BY 4.0. Every class and property has English and
+      (prefix <span class="mono nowrap">vlo:</span>), <span data-vl-release>ViLeOn v2</span> (ontology version <span id="ver">2.0.0</span>), licence CC BY 4.0. Every class and property has English and
       Vietnamese labels, an English definition and a module annotation.</p>
     <div class="row" style="margin-top:6px" id="dl-buttons"></div>
   </header>
@@ -56,7 +56,7 @@
 
   <section class="block" aria-labelledby="h-align">
     <h2 id="h-align" data-i18n="ontp.align.h">Alignments with external vocabularies</h2>
-    <p class="lead-sm" data-i18n="ontp.align.lead">VLOnto terms are sub-classes or sub-properties of terms of established vocabularies, so tools that know
+    <p class="lead-sm" data-i18n="ontp.align.lead">ViLeOn terms are sub-classes or sub-properties of terms of established vocabularies, so tools that know
       ELI, SKOS, PROV-O, schema.org, ORG or DCTERMS can read the knowledge graph.</p>
     <div class="table-wrap"><table class="data" id="align-table"></table></div>
   </section>
@@ -68,11 +68,11 @@
 
   <section class="block" aria-labelledby="h-ref">
     <h2 id="h-ref" data-i18n="ontp.ref.h">Reference documentation</h2>
-    <p class="lead-sm" id="ref-lead" data-vl-text>Generated with pyLODE from <span class="mono">vlonto.ttl</span>.
-      <a href="ontology/vlonto.html" target="_blank" rel="noopener">Open it in a new tab</a> for a full-width view.</p>
+    <p class="lead-sm" id="ref-lead" data-vl-text>Generated with pyLODE from <span class="mono">vileon.ttl</span>.
+      <a href="ontology/vileon.html" target="_blank" rel="noopener">Open it in a new tab</a> for a full-width view.</p>
     <p class="lang-note" data-i18n="ontp.englishOnly">The reference documentation below is in English only.</p>
     <div class="doc-frame-wrap">
-      <iframe id="doc-frame" src="ontology/vlonto.html" title="VLOnto reference documentation generated by pyLODE" loading="eager"></iframe>
+      <iframe id="doc-frame" src="ontology/vileon.html" title="ViLeOn reference documentation generated by pyLODE" loading="eager"></iframe>
     </div>
   </section>
 </main>

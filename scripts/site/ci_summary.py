@@ -170,7 +170,7 @@ def main(argv=None) -> int:
                    f"{tool.get('os')}, {tool.get('cpus')} CPUs, {tool.get('mem_gib')} GiB")
     if run:
         ctx.append(f"{run.get('parallel')} checks at a time, limit {run.get('check_timeout')} each, wall {round((run.get('wall_s') or 0) / 60, 1)} min")
-    L = [f"## VLOnto site checks: **{verdict}**", ""] + [f"- {c}" for c in ctx]
+    L = [f"## ViLeOn site checks: **{verdict}**", ""] + [f"- {c}" for c in ctx]
     if a.artifact_url:
         L.append(f"- screenshots, gallery images, logs and reports: [site-check-{env.get('GITHUB_RUN_ID', 'run')}]({a.artifact_url})")
     if not any_rc:

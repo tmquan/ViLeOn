@@ -1,4 +1,4 @@
-// VLOnto playbook: page layout and typography.
+// ViLeOn playbook: page layout and typography.
 // Fonts: only the vendored files in typst/fonts are used. Compile with
 //   --font-path typst/fonts --ignore-system-fonts --ignore-embedded-fonts
 // Noto Serif has no arrows or mathematical operators and would draw the not-equal sign as
@@ -47,7 +47,7 @@
   )
   v(1fr)
   text(size: 8pt, fill: muted,
-       "Key figures of VLOnto " + release + " (" + version + ", this release), knowledge-graph build of " + date)
+       "Key figures of ViLeOn " + release + " (" + version + ", this release), knowledge-graph build of " + date)
   v(2.5mm)
   grid(
     columns: (1fr, 1fr, 1fr), column-gutter: 5mm, row-gutter: 5mm,
@@ -83,7 +83,7 @@
       if p > 1 and chapters.len() > 0 {
         set text(font: sans, size: 7.6pt, fill: muted)
         grid(columns: (auto, 1fr), column-gutter: 8mm, align: (left + bottom, right + bottom),
-             [VLOnto playbook #release], chapters.last().body)
+             [ViLeOn playbook #release], chapters.last().body)
         v(-3pt)
         line(length: 100%, stroke: 0.4pt + rule-color)
       }

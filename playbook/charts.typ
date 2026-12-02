@@ -1,4 +1,4 @@
-// VLOnto playbook figures, drawn in Typst from data/figures.json (written by
+// ViLeOn playbook figures, drawn in Typst from data/figures.json (written by
 // tools/gather_facts.py from the build reports). The PDF draws them natively: the pandoc
 // Lua filter filters/typst-figures.lua replaces each figures/NAME.svg image by
 // vlo-figure("NAME"). figures.typ exports the same drawings as SVG for playbook.md and

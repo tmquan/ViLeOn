@@ -1,4 +1,4 @@
-/* VLOnto - 3D Ontology Playground (three.js over data/ontology_graph.js; SPARQL via js/sparql-core.js).
+/* ViLeOn - 3D Ontology Playground (three.js over data/ontology_graph.js; SPARQL via js/sparql-core.js).
    The ontology in the arrangement of the 3D legal network (js/network3d.js): translucent stacked planes, one for each
    level of the class hierarchy (computed at load from the subClassOf links among the classes of the release: the root
    classes on top, their subclasses on the plane below, theirs below that), then a plane of the concept schemes and, at
@@ -1954,7 +1954,7 @@
   }
   function exportPng() {
     renderer.render(scene, camera);
-    renderer.domElement.toBlob(function (b) { VL.downloadBlob(b, 'vlonto-ontology-3d.png'); VL.toast(VL.U('o3d.toast.png')); }, 'image/png');
+    renderer.domElement.toBlob(function (b) { VL.downloadBlob(b, 'vileon-ontology-3d.png'); VL.toast(VL.U('o3d.toast.png')); }, 'image/png');
   }
   window.VLApp.exportPng = function () { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png').length; };
 

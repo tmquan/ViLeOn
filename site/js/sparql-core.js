@@ -1,6 +1,6 @@
-/* VLOnto website - SPARQL in the browser with the vendored Oxigraph (WebAssembly embedded in a classic script).
-   Shared by sparql.html and the query mode of the 3D ontology playground (index.html). Data comes from data/vlonto_core_ttl.js and
-   data/vlonto_ontology_ttl.js (window.VLONTO[...] strings), loaded on demand with <script> tags (no fetch).
+/* ViLeOn website - SPARQL in the browser with the vendored Oxigraph (WebAssembly embedded in a classic script).
+   Shared by sparql.html and the query mode of the 3D ontology playground (index.html). Data comes from data/vileon_core_ttl.js and
+   data/vileon_ontology_ttl.js (window.VLONTO[...] strings), loaded on demand with <script> tags (no fetch).
    Text follows the language mode of js/i18n.js (dictionary js/i18n-3d.js, keys sqc.*): dataset names (S.dsLabel), error
    messages (S.errorText: the engine's own message stays as Oxigraph writes it) and the notes of the result tables. */
 (function () {
@@ -10,9 +10,9 @@
   var BASE_ID = 'https://tmquan.github.io/ViLeOn/id/';
   var BASE_ONTO = 'https://tmquan.github.io/ViLeOn/ontology';
   S.DATASETS = {
-    core: { label: 'Core subset · vlonto-core.ttl', parts: [['vlonto_core_ttl', BASE_ID]] },
-    ontology: { label: 'Ontology only · vlonto.ttl', parts: [['vlonto_ontology_ttl', BASE_ONTO]] },
-    both: { label: 'Ontology + core subset', parts: [['vlonto_ontology_ttl', BASE_ONTO], ['vlonto_core_ttl', BASE_ID]] }
+    core: { label: 'Core subset · vileon-core.ttl', parts: [['vileon_core_ttl', BASE_ID]] },
+    ontology: { label: 'Ontology only · vileon.ttl', parts: [['vileon_ontology_ttl', BASE_ONTO]] },
+    both: { label: 'Ontology + core subset', parts: [['vileon_ontology_ttl', BASE_ONTO], ['vileon_core_ttl', BASE_ID]] }
   };
   /* the name of a dataset in the language mode (label = the English, for scripts and tests) */
   S.dsLabel = function (k) { return VL.i18n && VL.i18n.has('sqc.ds.' + k) ? VL.U('sqc.ds.' + k) : (S.DATASETS[k] || {}).label; };

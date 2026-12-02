@@ -1,4 +1,4 @@
-/* VLOnto - question traces in the 3D legal network (traces.html): ONE WebGL scene with the whole 3D legal network of
+/* ViLeOn - question traces in the 3D legal network (traces.html): ONE WebGL scene with the whole 3D legal network of
    network-3d.html and all 540 traced answers of the 27 legal areas inside it (arXiv:2611.11426).
    - The network is drawn as network-3d.html draws it (js/netscene.js, shared by both pages): every document at its own
      place, its height the legal-force layer (Constitution on top), the change and legal-basis links as curves with the
