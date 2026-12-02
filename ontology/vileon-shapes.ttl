@@ -1,5 +1,5 @@
-# VLOnto SHACL shapes, version 2.0.0 (release v2; CC BY 4.0, tmquan).
-# Validate instance data together with the class hierarchy and the concept individuals of vlonto.ttl, so that
+# ViLeOn SHACL shapes, version 2.0.0 (release v2; CC BY 4.0, tmquan).
+# Validate instance data together with the class hierarchy and the concept individuals of vileon.ttl, so that
 # targetClass shapes also apply to instances of subclasses (for example vlo:Law under vlo:LegalDocument) and
 # sh:class can be checked for concept values (for example vlo:doctype-law a vlo:DocumentType).
 # vlonto.cli does this by adding vlonto.ontology_tools.shacl_support(ontology) to the data graph; pyshacl's
@@ -20,7 +20,7 @@
 
 <https://tmquan.github.io/ViLeOn/shapes>
     a owl:Ontology ;
-    rdfs:label "VLOnto SHACL shapes"@en , "Ràng buộc SHACL của VLOnto"@vi ;
+    rdfs:label "ViLeOn SHACL shapes"@en , "Ràng buộc SHACL của ViLeOn"@vi ;
     owl:versionInfo "2.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator "tmquan" ;
