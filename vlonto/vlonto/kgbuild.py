@@ -193,7 +193,14 @@ def data_dictionary(rep):
     js = {}
     for name, f in rep["files"].items():
         desc, cols = DESCRIPTIONS.get(name, ("", {}))
-        df = pl.read_parquet(f["path"])
+        carried = f.get("carried")       # entry of a table that is not on this machine (rebase.py): schema as recorded
+        if carried:
+            schema = [(c["name"], c["type"], c["non_null"]) for c in carried["columns"]]
+            height, nbytes = carried["rows"], carried["bytes"]
+        else:
+            df = pl.read_parquet(f["path"])
+            schema = [(c, t, df.height - df[c].null_count()) for c, t in df.schema.items()]
+            height, nbytes = df.height, os.path.getsize(f["path"])
         md.append(f"## `{name}` ({f['rows']:,} rows{', local only' if C.KG_LOCAL in f['path'] else ''})")
         md.append("")
         md.append(desc)
@@ -201,13 +208,12 @@ def data_dictionary(rep):
         md.append("| Column | Type | Non-null | Description |")
         md.append("|---|---|---|---|")
         jcols = []
-        for c, t in df.schema.items():
-            nn = df.height - df[c].null_count()
+        for c, t, nn in schema:
             d = cols.get(c, "")
             md.append(f"| `{c}` | {t} | {nn:,} | {d} |")
             jcols.append({"name": c, "type": str(t), "non_null": nn, "description": d})
         md.append("")
-        js[name] = {"path": C.rel(f["path"]), "rows": df.height, "bytes": os.path.getsize(f["path"]), "description": desc, "columns": jcols}
+        js[name] = {"path": C.rel(f["path"]), "rows": height, "bytes": nbytes, "description": desc, "columns": jcols}
     os.makedirs(C.REPORTS, exist_ok=True)
     from .nfc import nfc, nfc_obj
     with open(os.path.join(C.KG, "data_dictionary.md"), "w", encoding="utf-8") as fh:

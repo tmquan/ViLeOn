@@ -1,6 +1,7 @@
 """VLOnto build CLI.
 
     python -m vlonto.cli build            # step 3: KG parquet tables      -> $V/build/kg (+ kg_local)
+    python -m vlonto.cli rebase --from-kg DIR   # instead of build: tables of an earlier release, IRI columns moved to config.ID
     python -m vlonto.cli export           # step 4a: full N-Triples.gz     -> $V/build/rdf/vlonto-kg.nt.gz
     python -m vlonto.cli core             # step 4a: core Turtle subset    -> $V/build/rdf/vlonto-core.ttl
     python -m vlonto.cli validate         # step 4b: checks + kg_report.md -> $V/build/reports
@@ -31,7 +32,7 @@ import time
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="vlonto", description="Build the VLOnto knowledge graph.")
     ap.add_argument("command", choices=["build", "nfc", "export", "core", "validate", "site", "layout", "check-ontology", "nfc-check",
-                                        "link-check", "data-dictionary", "report", "hf-dataset", "all"])
+                                        "link-check", "data-dictionary", "report", "hf-dataset", "rebase", "all"])
     ap.add_argument("--nfc-out", default="nfc_check.json", help="report file name for nfc-check (in the reports directory)")
     ap.add_argument("--link-out", default="link_check.json", help="report file name for link-check (in the reports directory)")
     ap.add_argument("--no-article-text", action="store_true", help="do not write the local-only article text table")
@@ -40,6 +41,8 @@ def main(argv=None):
     ap.add_argument("--with-courts", action="store_true", help="include the court datasets (anle, cbba; planned for v3); "
                                                                 "same as VLONTO_INCLUDE_COURTS=1")
     ap.add_argument("--core-max-rank", type=int, default=None)
+    ap.add_argument("--from-kg", default=None, help="rebase: directory with the parquet tables and data_dictionary.json of the earlier release")
+    ap.add_argument("--from-id", default=None, help="rebase: identifier base of the earlier tables (default: https://tmquan.github.io/VLOnto/id/)")
     ap.add_argument("--only", default=None, help="site: comma-separated bundles to rewrite (stats, dashboard, ontology_graph, "
                                                  "legal_network, sparql_examples, ttl); the others are kept. Default: all")
     a = ap.parse_args(argv)
@@ -66,6 +69,12 @@ def main(argv=None):
                 txt = pl.read_parquet(os.path.join(C.KG_LOCAL, "article_text.parquet"))
                 arts.join(txt, on="article_id", how="left").write_parquet(os.path.join(C.KG, "articles.parquet"), compression="zstd")
                 print("article text added to the publishable articles table", flush=True)
+        elif cmd == "rebase":
+            from .rebase import EARLIER_ID, rebase_all
+            if not a.from_kg:
+                raise SystemExit("rebase: give --from-kg <directory of the earlier tables>")
+            rep = rebase_all(a.from_kg, a.from_id or EARLIER_ID)
+            print(json.dumps(rep["rebased"], ensure_ascii=False, indent=1), flush=True)
         elif cmd == "export":
             from .export_rdf import export_all
             rep = export_all(workers=a.workers)
