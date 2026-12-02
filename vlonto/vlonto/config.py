@@ -1,4 +1,4 @@
-"""Paths, source revisions, release switches, IRI builders and small shared helpers for the VLOnto build.
+"""Paths, source revisions, release switches, IRI builders and small shared helpers for the ViLeOn build.
 
 Release v2 (2.0.0) is built from the four thuvienphapluat.vn datasets (vbpl, hdpl, tnpl, htpl). The court datasets
 (anle-toaan-gov-vn, cbba-toaan-gov-vn) are planned for v3: they are read only when the build is run with
@@ -44,7 +44,7 @@ COURT_DATASETS = ("anle-toaan-gov-vn", "cbba-toaan-gov-vn")
 COURT_TABLES = ("courts", "decisions", "precedents", "edges_decision_provision", "edges_decision_case", "edges_precedent_source")
 COURT_CLASSES = ("Court", "CourtDecision", "Judgment", "CourtRuling", "Precedent")
 
-# V = VLOnto root (contains repo/, build/, envs/); default: three levels above this package (<V>/repo/vlonto/vlonto).
+# V = ViLeOn root (contains repo/, build/, envs/); default: three levels above this package (<V>/repo/vlonto/vlonto).
 # R = processed vn-legal corpus root; default: the sibling directory <V>/../vnlegal.
 V = os.environ.get("V", os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 R = os.environ.get("R", os.path.join(os.path.dirname(V), "vnlegal"))
@@ -282,7 +282,7 @@ CASE_CONCEPT = {"Civil": "case-civil", "Criminal": "case-criminal", "Administrat
                 "Commercial": "case-commercial", "Labor": "case-labour", "Marriage & Family": "case-marriage-family",
                 "Bankruptcy": "case-bankruptcy", "Economic": "case-economic"}
 
-# Legal areas: slug -> (Vietnamese label, English label). English labels written for VLOnto.
+# Legal areas: slug -> (Vietnamese label, English label). English labels written for ViLeOn.
 AREA_LABELS = {
     "bo-may-hanh-chinh": ("Bộ máy hành chính", "Administrative apparatus"),
     "giao-duc": ("Giáo dục", "Education"),

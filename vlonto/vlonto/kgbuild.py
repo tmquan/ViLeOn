@@ -1,4 +1,4 @@
-"""Step 3: build the typed node and edge tables of the VLOnto knowledge graph ($V/build/kg/*.parquet).
+"""Step 3: build the typed node and edge tables of the ViLeOn knowledge graph ($V/build/kg/*.parquet).
 
 Court tables (courts, decisions, precedents and their edges) are built only when config.INCLUDE_COURTS is on
 (VLONTO_INCLUDE_COURTS=1); release v2 is built without them (court data is planned for v3).
@@ -19,8 +19,8 @@ from .build_other import build_area_table, build_news, build_qa, build_terms
 
 DESCRIPTIONS = {
     "documents": ("Legal documents (40,816 in-scope normative documents from vbpl, after cleaning).", {
-        "doc_id": "vbpl document id (primary key)", "iri": "VLOnto IRI", "doc_type_vi": "Vietnamese document type",
-        "doc_class": "VLOnto class local name (Law, Decree, ...)", "doc_type_code": "type notation (L, NĐ, TT, ...)",
+        "doc_id": "vbpl document id (primary key)", "iri": "ViLeOn IRI", "doc_type_vi": "Vietnamese document type",
+        "doc_class": "ViLeOn class local name (Law, Decree, ...)", "doc_type_code": "type notation (L, NĐ, TT, ...)",
         "doc_number": "official number, e.g. 45/2019/QH14 (null for 601 documents)", "doc_number_key": "normalised lookup key",
         "title_vi": "Vietnamese title", "title_core": "title without the type word (used for name resolution)",
         "issue_date": "issue date (ISO); null when it is more than one year away from the year in the number",
@@ -37,7 +37,7 @@ DESCRIPTIONS = {
         "n_chapters": "chapters found by the parser", "has_articles": "article structure parsed",
         "source_dataset": "source dataset", "n_articles_main": "main-body articles", "n_articles_appendix": "appendix articles"}),
     "articles": ("Articles (Điều): one node per main-body or appendix article; parts of split articles joined. No text (licence).", {
-        "article_id": "<doc_id>::dieu-<n> or <doc_id>::att<s>-dieu-<n> (chunk unit id)", "iri": "VLOnto IRI", "doc_id": "document",
+        "article_id": "<doc_id>::dieu-<n> or <doc_id>::att<s>-dieu-<n> (chunk unit id)", "iri": "ViLeOn IRI", "doc_id": "document",
         "article_no": "article number as printed (5, 5a)", "segment": "main or att<s> (appendix s)", "heading": "article heading (<=200 chars)",
         "parent_id": "immediate parent (structure id or doc_id)", "parent_kind": "Document/Appendix/Part/Chapter/Section",
         "position": "order of the article in its document", "n_chunks": "retrieval chunks of the article", "chars": "characters of text",
@@ -45,23 +45,23 @@ DESCRIPTIONS = {
     "structure": ("Appendices, parts, chapters and sections of documents.", {
         "struct_id": "<doc_id>::<path> e.g. 333670::chuong-iii/muc-3", "doc_id": "document", "kind": "Appendix/Part/Chapter/Section",
         "number": "number token (iii, 3) or o<k> when not parsable", "heading": "heading (<=200 chars)", "parent_id": "parent node",
-        "parent_kind": "kind of parent", "position": "order among nodes of this kind in the document", "iri": "VLOnto IRI"}),
+        "parent_kind": "kind of parent", "position": "order among nodes of this kind in the document", "iri": "ViLeOn IRI"}),
     "provisions_ref": ("Clauses (khoản) and points (điểm) created because an edge refers to them.", {
-        "prov_id": "<article_id>::khoan-<k>[::diem-<p>] or <article_id>::diem-<p>", "iri": "VLOnto IRI", "kind": "Clause or Point",
+        "prov_id": "<article_id>::khoan-<k>[::diem-<p>] or <article_id>::diem-<p>", "iri": "ViLeOn IRI", "kind": "Clause or Point",
         "article_id": "article", "doc_id": "document", "clause": "clause number", "point": "point letter", "parent_id": "article or clause",
         "n_refs": "edges that reference this provision"}),
     "issuers": ("Issuing bodies identified by the symbol of the document number (curated table; unknown symbols get no node).", {
-        "issuer_id": "canonical ASCII code (BTC, TTG, QH, ...)", "iri": "VLOnto IRI", "label_vi": "Vietnamese name", "label_en": "English name",
+        "issuer_id": "canonical ASCII code (BTC, TTG, QH, ...)", "iri": "ViLeOn IRI", "label_vi": "Vietnamese name", "label_en": "English name",
         "kind": "ministry, government, national-assembly, ...", "label_source": "vlonto-table", "code_aliases": "other symbols mapped to this body",
         "n_documents": "documents issued"}),
     "areas": ("Legal areas (SKOS concepts) from vbpl/hdpl (27) and tnpl.", {
-        "area_id": "slug", "iri": "VLOnto IRI", "label_vi": "Vietnamese label", "label_en": "English label",
-        "label_en_source": "vlonto (written for VLOnto) or tnpl-mt", "schemes": "LegalAreaScheme and/or TermAreaScheme",
+        "area_id": "slug", "iri": "ViLeOn IRI", "label_vi": "Vietnamese label", "label_en": "English label",
+        "label_en_source": "vlonto (written for ViLeOn) or tnpl-mt", "schemes": "LegalAreaScheme and/or TermAreaScheme",
         "n_documents": "documents", "n_qas": "Q&As", "n_terms": "terms"}),
     "doc_types": ("Document types (concepts of the ontology).", {}),
     "legal_force_ranks": ("Legal-force ranks (concepts of the ontology).", {}),
     "changes": ("Legal change events (validity relations v7), one per relation.", {
-        "change_id": "<acting>-<kind>-<affected>", "iri": "VLOnto IRI", "acting_doc_id": "acting (newer) document",
+        "change_id": "<acting>-<kind>-<affected>", "iri": "ViLeOn IRI", "acting_doc_id": "acting (newer) document",
         "affected_doc_id": "affected document", "kind": "replaced/amended/repealed/partially_repealed/partially_expired",
         "evidence": "operative sentence (<=300 chars)", "effective_date": "effective date of the change", "mentioned_date": "date of the affected act in the sentence",
         "acting_number": "number of acting act", "affected_number": "number of affected act", "affected_number_as_cited": "number as written",
@@ -77,13 +77,13 @@ DESCRIPTIONS = {
         "n_mentions": "records merged into this edge", "article_cited": "article number written (even if absent)", "source_location": "where in the citing document",
         "raw": "citation as written (<=200 chars)", "method": "docnum-key or law-name-year"}),
     "courts": ("Canonical courts named in decisions (source field or judgment header; anonymised and unparsable names dropped).", {
-        "court_id": "slug of the canonical name", "iri": "VLOnto IRI", "label": "canonical court name",
+        "court_id": "slug of the canonical name", "iri": "ViLeOn IRI", "label": "canonical court name",
         "court_kind": "supreme, high, military, provincial, district (huyện/quận/thị xã/thành phố thuộc tỉnh) or regional (khu vực, from 2025)",
         "court_level": "Supreme/High/Provincial/District/Military (regional courts: District)", "province": "province or centrally run city (null when never stated)",
         "head": "upper-case name phrase used to match case citations (province added for district names used in several provinces)", "n_decisions": "decisions",
         "n_from_header": "decisions whose court came from the header", "n_province_from_name": "decisions whose province was inferred from the same name elsewhere"}),
     "decisions": ("Court decisions from anle (1,844) and cbba (16 shards).", {
-        "decision_id": "<source>:<doc_name>", "iri": "VLOnto IRI", "source": "anle or cbba", "doc_name": "source id",
+        "decision_id": "<source>:<doc_name>", "iri": "ViLeOn IRI", "source": "anle or cbba", "doc_name": "source id",
         "decision_number": "e.g. 38/2021/DS-PT", "decision_code": "symbol, e.g. DS-PT", "number": "number part", "year_in_number": "year part",
         "decision_kind": "Judgment / CourtRuling / CourtDecision", "category": "case category", "instance_level": "procedural stage",
         "court_level": "court level (source, else inferred from the court name)", "court_id": "canonical court (null when masked/unparsable/ambiguous)",
@@ -94,7 +94,7 @@ DESCRIPTIONS = {
         "n_law_edges": "applied-provision edges after resolution", "n_case_edges": "case edges after resolution"}),
     "precedents": ("Precedents (án lệ) by national number.", {
         "precedent_id": "NN-YYYY-al", "precedent_number": "NN/YYYY/AL", "source_decision_ids": "decisions selected as the precedent",
-        "n_citing_decisions": "decisions citing it", "iri": "VLOnto IRI"}),
+        "n_citing_decisions": "decisions citing it", "iri": "ViLeOn IRI"}),
     "edges_decision_provision": ("Applied provisions: decision -> document / article (+clause, point).", {
         "decision_id": "decision", "dst_doc_id": "document", "dst_article_id": "article when present", "clause": "clause", "point": "point",
         "n_mentions": "records merged", "article_cited": "article written", "cit_kind": "provision or document", "law_type": "law type written",
@@ -114,11 +114,11 @@ DESCRIPTIONS = {
     "edges_qa_document": ("Q&A answer -> document cited by number.", {
         "qa_id": "Q&A", "dst_doc_id": "document", "number_cited": "number as written", "law_type": "law type", "method": "docnum-key"}),
     "terms": ("Legal terms from tnpl (names only, no definitions).", {
-        "term_id": "tnpl id", "iri": "VLOnto IRI", "label_vi": "Vietnamese term", "label_en": "English label", "label_en_source": "mt or site",
+        "term_id": "tnpl id", "iri": "ViLeOn IRI", "label_vi": "Vietnamese term", "label_en": "English label", "label_en_source": "mt or site",
         "translation_model": "MT model", "area_id": "area slug", "tnpl_area_id": "tnpl area id", "status_vi": "status", "in_force": "status as boolean", "url": "source URL"}),
     "edges_term_related": ("Related terms.", {"src_term_id": "term", "dst_term_id": "related term", "method": "source-metadata"}),
     "news": ("Legal news articles from htpl (no title or text).", {
-        "news_id": "htpl id", "iri": "VLOnto IRI", "url": "source URL", "category": "category slug", "published_date": "date",
+        "news_id": "htpl id", "iri": "ViLeOn IRI", "url": "source URL", "category": "category slug", "published_date": "date",
         "year": "year", "n_numbers_found": "document numbers found", "n_documents_resolved": "documents linked"}),
     "edges_news_document": ("News article -> mentioned document.", {"news_id": "news", "dst_doc_id": "document", "number_found": "number", "method": "docnum-regex"}),
     "news_categories": ("News categories.", {}),
@@ -182,11 +182,11 @@ def data_dictionary(rep):
         scope = (f"Release {C.RELEASE} sources: " + ", ".join(f"`{k}`" for k in C.SOURCES) + ". Court data ("
                  + ", ".join(f"`{k}`" for k in C.DEFERRED_SOURCES) + ") is planned for v3: the ontology keeps the judiciary "
                  "classes, but this build has no court, decision or precedent tables.")
-    md = ["# VLOnto knowledge-graph data dictionary", "",
+    md = ["# ViLeOn knowledge-graph data dictionary", "",
           f"Version {C.VERSION} (release {C.RELEASE}), built {C.BUILD_DATE}, document validity as of {C.VALIDITY_AS_OF}. "
           f"Tables are parquet (zstd) files in `{C.rel(C.KG)}`; "
           f"`{C.rel(C.KG_LOCAL)}` holds local-only tables that are not for publication (licence policy). "
-          "Paths are relative to the VLOnto root.", "", scope, "",
+          "Paths are relative to the ViLeOn root.", "", scope, "",
           "IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, "
           "points `.../diem-<p>`, " + ("decisions `id/decision/<source>/<doc_name>`, courts `id/court/<slug>`, " if C.INCLUDE_COURTS else "")
           + "Q&As `id/qa/<id>` (answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/ViLeOn/.", ""]

@@ -145,13 +145,13 @@ def published_files():
     out = []
     for p in sorted(glob.glob(os.path.join(C.KG, "*.parquet"))):
         out.append((f"kg/{os.path.basename(p)}", p, "parquet"))
-    for fn in ("vlonto-kg.nt.gz", "vlonto-core.ttl"):
+    for fn in ("vileon-kg.nt.gz", "vileon-core.ttl"):
         out.append((f"rdf/{fn}", os.path.join(C.RDF_DIR, fn), "text"))
     for p in sorted(glob.glob(os.path.join(C.SITE, "*.json"))):
         out.append((f"site_data/{os.path.basename(p)}", p, "json"))
     for p in sorted(glob.glob(os.path.join(C.SITE, "js", "*.js"))):
         out.append((f"site_data/js/{os.path.basename(p)}", p, "js"))
-    for fn, kind in (("vlonto.ttl", "text"), ("vlonto-shapes.ttl", "text"), ("vlonto-context.jsonld", "json"), ("vlonto.html", "text")):
+    for fn, kind in (("vileon.ttl", "text"), ("vileon-shapes.ttl", "text"), ("vileon-context.jsonld", "json"), ("vileon.html", "text")):
         out.append((f"ontology/{fn}", os.path.join(C.REPO, "ontology", fn), kind))
     for fn, kind in (("licence_policy.md", "text"), ("spot_check_review.json", "json")):
         out.append((f"docs/{fn}", os.path.join(C.REPO, "docs", fn), kind))
@@ -196,7 +196,7 @@ def normalise_outputs():
             df.write_parquet(p, compression="zstd")
         rep["tables"][os.path.basename(p)] = {"rows": h, "values_changed": int(sum(counts.values())), "columns": counts}
         print(f"  {os.path.basename(p)}: {sum(counts.values())} values changed {counts}", flush=True)
-    texts = [os.path.join(C.REPO, "ontology", f) for f in ("vlonto.ttl", "vlonto-shapes.ttl", "vlonto-context.jsonld", "vlonto.html")]
+    texts = [os.path.join(C.REPO, "ontology", f) for f in ("vileon.ttl", "vileon-shapes.ttl", "vileon-context.jsonld", "vileon.html")]
     texts += [os.path.join(C.REPO, "docs", f) for f in ("licence_policy.md", "spot_check_review.json")]
     texts += [os.path.join(C.KG, f) for f in ("data_dictionary.md", "data_dictionary.json")]
     for p in texts:

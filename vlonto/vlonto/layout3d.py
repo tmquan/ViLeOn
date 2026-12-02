@@ -1,4 +1,4 @@
-"""3D layout of the VLOnto legal network (re-runnable by the website track).
+"""3D layout of the ViLeOn legal network (re-runnable by the website track).
 
 x, y: 2D force-directed layout (igraph DrL by default, or Fruchterman-Reingold) of the undirected document graph
 built from change (weight 3), legal-basis (weight 2) and citation (weight 1 + log n) links; documents without any
@@ -145,7 +145,7 @@ def bundle(docs, ch, lb, ci, X, Y, deg, meta, keep=None):
         if ia in new and ib in new:
             E["citation"].append([new[ia], new[ib], n])
     return {
-        "name": "VLOnto legal network", "version": C.VERSION, "generated": C.BUILD_DATE,
+        "name": "ViLeOn legal network", "version": C.VERSION, "generated": C.BUILD_DATE,
         "description": "Documents as nodes; x/y from a force layout of change + legal-basis + citation links; z = legal-force layer (Constitution on top). Edges are directed source -> target.",
         "layout": {**meta, "x_y_range": [-1370, 1370], "z_spacing": Z_SPACING, "z_by_rank": {str(k): (5 - k) * Z_SPACING for k in range(6)}},
         "fields": ["id", "number", "title", "type", "year", "issuer", "area", "validity", "rank", "degree", "x", "y", "z"],

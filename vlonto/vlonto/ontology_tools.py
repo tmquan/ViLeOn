@@ -1,6 +1,6 @@
-"""Ontology checks and documentation for VLOnto.
+"""Ontology checks and documentation for ViLeOn.
 
-check_ontology(): parse vlonto.ttl and vlonto-shapes.ttl, check that every VLOnto class and property has
+check_ontology(): parse vileon.ttl and vileon-shapes.ttl, check that every ViLeOn class and property has
 English and Vietnamese labels, an English definition and a module, find dangling references, verify the
 ELI terms used against the ELI ontology (when a copy is available), run an OWL-RL closure on synthetic
 fixtures (expected inferences present, expected inconsistency detected), run SHACL on the fixtures
@@ -47,7 +47,7 @@ def vlo_terms(g):
 
 
 def completeness(g):
-    """Every VLOnto class/property: rdfs:label @en and @vi, English skos:definition or rdfs:comment, vlo:module."""
+    """Every ViLeOn class/property: rdfs:label @en and @vi, English skos:definition or rdfs:comment, vlo:module."""
     problems = []
     terms = vlo_terms(g)
     for s, kind in sorted(terms.items()):
@@ -275,7 +275,7 @@ def concepts_section(g):
     from html import escape as E
     schemes = sorted(set(g.subjects(RDF.type, SKOS.ConceptScheme)), key=str)
     out = ['<div class="section" id="concept-schemes">', "<h2>Concept schemes</h2>",
-           "<p>Controlled vocabularies of VLOnto (SKOS). Schemes marked data-driven are filled by the knowledge graph "
+           "<p>Controlled vocabularies of ViLeOn (SKOS). Schemes marked data-driven are filled by the knowledge graph "
            "build (legal areas, terms, news categories); the others are defined in the ontology.</p>"]
     for sc in schemes:
         local = str(sc).split("#")[-1]
@@ -320,7 +320,7 @@ def make_docs(onto_path, out_html):
     # pyLODE has no description or source ontology for predicates outside its background vocabularies
     html = html.replace(' title="None. Defined in None"', "").replace('. Defined in None"', '"').replace(' title="None"', "")
     html = html.replace(">Alternative Label</a>", ">Vietnamese label</a>")
-    title = str(g.value(ONTO_IRI, DCTERMS.title) or "VLOnto")
+    title = str(g.value(ONTO_IRI, DCTERMS.title) or "ViLeOn")
     for o in g.objects(ONTO_IRI, DCTERMS.title):
         if isinstance(o, Literal) and o.language == "en":
             title = str(o)
@@ -394,7 +394,7 @@ def release_check(g):
     srcs = sorted(str(o) for o in g.objects(ONTO_IRI, DCTERMS.source))
     want = sorted(f"https://huggingface.co/datasets/tmquan/{d}" for d in C.SOURCES)
     terms = court_terms(g)
-    noted = [t for t in terms if any(isinstance(o, Literal) and o.language == "en" and "VLOnto 3.0" in str(o) for o in g.objects(t, SKOS.scopeNote))
+    noted = [t for t in terms if any(isinstance(o, Literal) and o.language == "en" and "ViLeOn 3.0" in str(o) for o in g.objects(t, SKOS.scopeNote))
              and any(isinstance(o, Literal) and o.language == "vi" for o in g.objects(t, SKOS.scopeNote))]
     out = {"available": True, "versionInfo": str(vi) if vi is not None else None, "versionIRI": str(viri) if viri is not None else None,
            "priorVersion": str(prior) if prior is not None else None, "modified": str(mod) if mod is not None else None,
@@ -408,8 +408,8 @@ def release_check(g):
 
 def check_ontology(repo, outdir, eli_path=None):
     os.makedirs(outdir, exist_ok=True)
-    onto_path = os.path.join(repo, "ontology", "vlonto.ttl")
-    shapes_path = os.path.join(repo, "ontology", "vlonto-shapes.ttl")
+    onto_path = os.path.join(repo, "ontology", "vileon.ttl")
+    shapes_path = os.path.join(repo, "ontology", "vileon-shapes.ttl")
     fixtures = os.path.join(repo, "vlonto", "tests", "fixtures")
     rep = {}
     t1 = time.time()
@@ -437,12 +437,12 @@ def check_ontology(repo, outdir, eli_path=None):
     print(f"owlrl done {time.time() - t1:.1f}s pass={rep['owlrl'].get('pass')}", flush=True)
     ctx = jsonld_context(onto)
     from .nfc import nfc_obj
-    with open(os.path.join(repo, "ontology", "vlonto-context.jsonld"), "w", encoding="utf-8") as f:
+    with open(os.path.join(repo, "ontology", "vileon-context.jsonld"), "w", encoding="utf-8") as f:
         json.dump(nfc_obj(ctx), f, ensure_ascii=False, indent=1)
     rep["jsonld_context_terms"] = len(ctx["@context"])
     t1 = time.time()
     try:
-        rep["pylode"] = make_docs(onto_path, os.path.join(repo, "ontology", "vlonto.html"))
+        rep["pylode"] = make_docs(onto_path, os.path.join(repo, "ontology", "vileon.html"))
     except Exception as e:
         rep["pylode"] = {"error": repr(e), "trace": traceback.format_exc()[-2000:]}
     print(f"pylode done {time.time() - t1:.1f}s", flush=True)

@@ -2,7 +2,7 @@
 """Step 1 - Acquisition: download the `documents` parquet files of the tmquan
 Vietnamese legal datasets into the shared Hugging Face cache.
 
-VLOnto release v2 uses the four thuvienphapluat.vn datasets (vbpl, hdpl, tnpl,
+ViLeOn release v2 uses the four thuvienphapluat.vn datasets (vbpl, hdpl, tnpl,
 htpl) at the revisions pinned in download_manifest.json. The court datasets
 (anle-toaan-gov-vn, cbba-toaan-gov-vn) are planned for v3 and are downloaded
 only with VLONTO_INCLUDE_COURTS=1.
@@ -31,14 +31,14 @@ DATASETS = {
     "tmquan/thuvienphapluat-vn-tnpl": ["documents.parquet"],
     "tmquan/thuvienphapluat-vn-htpl": ["documents.parquet"],
 }
-COURT_DATASETS = {                   # planned for VLOnto v3
+COURT_DATASETS = {                   # planned for ViLeOn v3
     "tmquan/anle-toaan-gov-vn":       ["documents-*.parquet"],
     # 1.54M court judgments: ONE shard of 16 is enough for a secondary-source demo (the KG build of 0.1.0 read all 16)
     "tmquan/cbba-toaan-gov-vn":       ["documents-00000-of-00016.parquet"],
 }
 if os.environ.get("VLONTO_INCLUDE_COURTS", "0") == "1":
     DATASETS.update(COURT_DATASETS)
-# Revisions of VLOnto release v2 (download_manifest.json); set PIN_REVISIONS=0 to take the latest revision instead.
+# Revisions of ViLeOn release v2 (download_manifest.json); set PIN_REVISIONS=0 to take the latest revision instead.
 PINNED = {"tmquan/thuvienphapluat-vn-vbpl": "705ade585384108ded5fc30f40a06fe110bdff22",
           "tmquan/thuvienphapluat-vn-hdpl": "e814ecbfa1a1c0c32727c2f2ad2498d52f04b8bd",
           "tmquan/thuvienphapluat-vn-tnpl": "f94d1e24852f233e85330c6d5093f43adbddde29",

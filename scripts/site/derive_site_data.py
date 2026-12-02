@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""derive_site_data.py - website-owned data derived from the publishable VLOnto KG tables (inputs are read-only).
+"""derive_site_data.py - website-owned data derived from the publishable ViLeOn KG tables (inputs are read-only).
 
 Run with the KG environment (polars), from the repo root:
     $V/envs/kg/bin/python scripts/site/derive_site_data.py --kg $V/build/kg --site-data $V/build/site_data --out $V/build/site_extra

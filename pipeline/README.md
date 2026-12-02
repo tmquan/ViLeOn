@@ -1,6 +1,6 @@
 # Upstream corpus pipeline
 
-These scripts come from the Vietnamese legal-assistant project that VLOnto builds on. They download the source
+These scripts come from the Vietnamese legal-assistant project that ViLeOn builds on. They download the source
 datasets at pinned revisions and produce the processed corpus that `vlonto` reads: cleaned in-scope documents,
 article chunks, the validity map (change relations between documents) and the Q&A citation labels. They need only a
 CPU environment. Release v2 (2.0.0) uses the four thuvienphapluat.vn datasets (vbpl, hdpl, tnpl, htpl); the court
@@ -22,7 +22,7 @@ $PY eval_retrieval.py gold                    # -> $R/eval/gold_all.parquet (Q&A
 ```
 
 Then build the knowledge graph with `python -m vlonto.cli all` from `vlonto/` (see the main README and the playbook,
-section 5). `AS_OF` fixes the date at which document validity is evaluated; VLOnto 0.1.0, 1.0.0 and 2.0.0 use 2026-11-08.
+section 5). `AS_OF` fixes the date at which document validity is evaluated; ViLeOn 0.1.0, 1.0.0 and 2.0.0 use 2026-11-08.
 Always set `NPROC` (clean, chunk and validity default to 200 worker processes). Since 1.0.0 `validity.py` writes its
 tables in a fixed row order, so repeated runs give identical files.
 
@@ -30,7 +30,7 @@ tables in a fixed row order, so repeated runs give identical files.
 |---|---|
 | `setup_env.sh` | creates the CPU environment with uv |
 | `download.py` | downloads the parquet shards at pinned revisions; writes `download_manifest.json` |
-| `download_manifest.json` | VLOnto 2.0.0: revisions, files (bytes, rows, sha256), card sha256 of the four source datasets; the court datasets planned for v3 |
+| `download_manifest.json` | ViLeOn 2.0.0: revisions, files (bytes, rows, sha256), card sha256 of the four source datasets; the court datasets planned for v3 |
 | `profile_data.py` | profiles fields and text quality |
 | `vnlegal_text.py` | shared text library: Unicode normalisation, split-syllable repair, header parsing, number keys |
 | `clean.py` | scope funnel (normative types, tiers 0-1) and text cleaning |

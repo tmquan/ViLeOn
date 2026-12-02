@@ -1,4 +1,4 @@
-"""Resolve document numbers, law names and article numbers to in-scope VLOnto documents and articles.
+"""Resolve document numbers, law names and article numbers to in-scope ViLeOn documents and articles.
 
 The name resolver follows eval_retrieval.py of the vn-legal data track (the resolver used for the hdpl gold
 labels): names are compared diacritic-insensitively (vnlegal_text.name_key) with the title core of in-scope

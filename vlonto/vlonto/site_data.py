@@ -4,9 +4,9 @@ stats.json            headline numbers
 dashboard.json        aggregates for the dashboard charts
 ontology_graph.json   classes, external aligned terms and concept schemes with links (3D ontology playground)
 legal_network.json    all documents with 3D coordinates + change/basis/citation edges (layout3d.py); _lite subset
-sparql_examples.json  example queries with their result counts on vlonto-core.ttl
-js/<name>.js          offline twins: window.VLONTO["<name>"] = <same JSON>; also vlonto_core_ttl.js and
-                      vlonto_ontology_ttl.js holding the Turtle files as strings (no fetch() under file://)
+sparql_examples.json  example queries with their result counts on vileon-core.ttl
+js/<name>.js          offline twins: window.VLONTO["<name>"] = <same JSON>; also vileon_core_ttl.js and
+                      vileon_ontology_ttl.js holding the Turtle files as strings (no fetch() under file://)
 manifest.json         files, sizes, sha256
 
 Release v2 has no court data, and its site bundles carry no court fields: stats.json, dashboard.json, ontology_graph.json
@@ -125,7 +125,7 @@ def stats_and_dashboard(build, export, core, validation):
                                              "decisions", "precedents", "qas", "terms", "news", "news_categories", "sources") if k in files) + qas.height
     n_edges = sum(files[k]["rows"] for k in files if k.startswith("edges_"))
     stats = {
-        "name": "VLOnto", "version": C.VERSION, "release": C.RELEASE, "build_date": C.BUILD_DATE, "validity_as_of": C.VALIDITY_AS_OF,
+        "name": "ViLeOn", "version": C.VERSION, "release": C.RELEASE, "build_date": C.BUILD_DATE, "validity_as_of": C.VALIDITY_AS_OF,
         "courts_included": C.INCLUDE_COURTS,
         "documents": docs.height, "documents_by_type": dict(Counter(docs["doc_type_vi"].to_list())),
         "articles": arts.height, "articles_main_body": int((arts["segment"] == "main").sum()), "articles_appendix": int((arts["segment"] != "main").sum()),
@@ -215,7 +215,7 @@ def stats_and_dashboard(build, export, core, validation):
 def ontology_graph():
     from rdflib import Graph, Literal, URIRef
     from rdflib.namespace import OWL, RDF, RDFS, SKOS
-    g = Graph().parse(os.path.join(C.REPO, "ontology", "vlonto.ttl"))
+    g = Graph().parse(os.path.join(C.REPO, "ontology", "vileon.ttl"))
     VLO = C.VLO
     pref = {VLO: "vlo:", "http://data.europa.eu/eli/ontology#": "eli:", "https://schema.org/": "schema:", str(SKOS): "skos:",
             "http://www.w3.org/ns/prov#": "prov:", "http://www.w3.org/ns/org#": "org:", "http://purl.org/dc/terms/": "dcterms:"}
@@ -310,7 +310,7 @@ def ontology_graph():
             nodes[cur(dom)]["attributes"].append(item)
     modules = [{"id": str(g.value(m, SKOS.notation)), "label_en": lab(m, "en"), "label_vi": lab(m, "vi"), "definition_en": defin(m, "en")}
                for m in sorted(g.subjects(RDF.type, URIRef(VLO + "Module")), key=str)]
-    out = {"name": "VLOnto ontology graph", "version": C.VERSION, "release": C.RELEASE, "ontology_iri": C.ONTOLOGY_IRI,
+    out = {"name": "ViLeOn ontology graph", "version": C.VERSION, "release": C.RELEASE, "ontology_iri": C.ONTOLOGY_IRI,
            "ontology_version_iri": str(g.value(URIRef(C.ONTOLOGY_IRI), OWL.versionIRI) or ""), "courts_included": C.INCLUDE_COURTS,
            "modules": modules + [{"id": "external", "label_en": "aligned external terms", "label_vi": "khái niệm ngoài được liên kết"}],
            "nodes": list(nodes.values()), "links": links,
@@ -447,7 +447,7 @@ SELECT ?name ?revision ?licence WHERE { ?s a vlo:SourceDataset ; rdfs:label ?nam
 def sparql_examples():
     import pyoxigraph as ox
     st = ox.Store()
-    with open(os.path.join(C.RDF_DIR, "vlonto-core.ttl"), "rb") as f:
+    with open(os.path.join(C.RDF_DIR, "vileon-core.ttl"), "rb") as f:
         st.load(f, ox.RdfFormat.TURTLE)
     out = []
     for en, vi, q in SPARQL_EXAMPLES:
@@ -461,7 +461,7 @@ def sparql_examples():
                         "ms": round(1000 * (time.time() - t0), 1)})
         except Exception as e:
             out.append({"title_en": en, "title_vi": vi, "query": q, "error": repr(e)})
-    return {"dataset": "vlonto-core.ttl", "triples": len(st), "queries": out}
+    return {"dataset": "vileon-core.ttl", "triples": len(st), "queries": out}
 
 
 def build_site(only=None):
@@ -490,8 +490,8 @@ def build_site(only=None):
         dump(ex, "sparql_examples")
     jsdir = os.path.join(C.SITE, "js")
     if "ttl" in parts:
-        js_string_twin(os.path.join(C.RDF_DIR, "vlonto-core.ttl"), "vlonto_core_ttl", jsdir)
-        js_string_twin(os.path.join(C.REPO, "ontology", "vlonto.ttl"), "vlonto_ontology_ttl", jsdir)
+        js_string_twin(os.path.join(C.RDF_DIR, "vileon-core.ttl"), "vileon_core_ttl", jsdir)
+        js_string_twin(os.path.join(C.REPO, "ontology", "vileon.ttl"), "vileon_ontology_ttl", jsdir)
     man = []
     for root in (C.SITE, jsdir):
         for fn in sorted(os.listdir(root)):

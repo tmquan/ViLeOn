@@ -182,7 +182,7 @@ def main():
     rel = rel.filter(~strong | pl.col("hierarchy_ok")).drop("hierarchy_ok")
     rep["relations_kept"] = rel.height
     rep["kept_by_relation"] = rel.group_by("relation").len().sort("len", descending=True).rows()
-    # deterministic row order (VLOnto 1.0.0): polars unique()/join do not keep row order, so without this sort the same
+    # deterministic row order (ViLeOn 1.0.0): polars unique()/join do not keep row order, so without this sort the same
     # relations came out in a different order on every run (change ids of repeated relations and samples then varied)
     rel = rel.sort(["new_id", "relation", "old_key", "old_id", "old_number", "evidence"], nulls_last=True)
     rel.write_parquet(OUT / "relations.parquet")

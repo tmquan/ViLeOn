@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_site.py - assemble the VLOnto static site in site/ (stdlib only; run from the repo root on the node).
+"""build_site.py - assemble the ViLeOn static site in site/ (stdlib only; run from the repo root on the node).
 
     $W/python scripts/site/build_site.py --root $V --site site
 
@@ -14,12 +14,12 @@ Steps (idempotent; re-run after the KG or Playbook tracks change their outputs):
      ATTRIBUTION.txt, copies of repo/playbook/figures/*.svg in downloads/figures/ (playbook.md links them; the build
      fails if a linked figure is missing) and SHA256SUMS.txt (regenerated from every file in downloads/ on each run)
      under site/downloads/ (the Playbook track's files there are never touched)
-  4. pyLODE documentation: site/ontology/vlonto.html = ontology/vlonto.html + viewport, web fonts and site styles
+  4. pyLODE documentation: site/ontology/vileon.html = ontology/vileon.html + viewport, web fonts and site styles
   4b. social previews: Open Graph and Twitter card tags in every page's <head> (SOCIAL_*; crawlers of Facebook,
-     LinkedIn and X read the static HTML), image img/vlonto-network-3d-social.png (scripts/site/social_image.py)
+     LinkedIn and X read the static HTML), image img/vileon-network-3d-social.png (scripts/site/social_image.py)
   5. site/data/site_files.js (every file of the site with bytes + sha256) and the static downloads.html
   6. checks: every file <= 50 MB, whole site <= 150 MB, text files are NFC, no file from build/kg_local
-Never writes data/playbook_html.js, downloads/VLOnto-playbook.pdf or downloads/playbook.md (Playbook track).
+Never writes data/playbook_html.js, downloads/ViLeOn-playbook.pdf or downloads/playbook.md (Playbook track).
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ import unicodedata
 import urllib.parse
 from pathlib import Path
 
-PLAYBOOK_FILES = {"data/playbook_html.js", "downloads/VLOnto-playbook.pdf", "downloads/playbook.md"}
+PLAYBOOK_FILES = {"data/playbook_html.js", "downloads/ViLeOn-playbook.pdf", "downloads/playbook.md"}
 # The full graph is not published as a dataset: it is rebuilt from the source datasets with the code on GitHub.
 # Release v2 reads the four thuvienphapluat.vn datasets; the court datasets (anle-, cbba-toaan-gov-vn) join in v3.
 SOURCE_DATASETS = ["thuvienphapluat-vn-vbpl", "thuvienphapluat-vn-hdpl", "thuvienphapluat-vn-tnpl", "thuvienphapluat-vn-htpl"]
@@ -47,11 +47,11 @@ SITE_URL = "https://tmquan.github.io/ViLeOn/"
 # link previews on Facebook, LinkedIn and X (Open Graph + Twitter cards): crawlers read the static <head>, never run JS.
 # The image is the 3D legal network (network-3d.html), cropped to 1200 x 630 from the CI capture of the paper's Fig. 1
 # (teaser run 43336356396, teaser_class_pr3.png) with scripts/site/social_image.py.
-SOCIAL_IMAGE = "img/vlonto-network-3d-social.png"
+SOCIAL_IMAGE = "img/vileon-network-3d-social.png"
 SOCIAL_IMAGE_SIZE = (1200, 630)
-SOCIAL_IMAGE_ALT = ("VLOnto 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; "
+SOCIAL_IMAGE_ALT = ("ViLeOn 3D legal network of Vietnamese law: documents layered by legal force, with change and legal-basis links; "
                     "the Labour Code 2019 (45/2019/QH14) is selected")
-SOCIAL_SITE = ("VLOnto: Vietnamese Legal Ontology and Knowledge Graph",
+SOCIAL_SITE = ("ViLeOn: Vietnamese Legal Ontology and Knowledge Graph",
                "Vietnamese law as an ontology and a knowledge graph: legal documents with their validity, change and legal-basis "
                "links, citations, legal Q&As and terms, in 3D views, SPARQL and a dashboard. Every legal answer, traced to the "
                "article that grounds it.")
@@ -60,7 +60,7 @@ SOCIAL_URL = {"index.html": "", "ontology-3d.html": ""}                         
 SOCIAL_BEGIN = "<!-- social preview (Open Graph, Twitter cards): written by scripts/site/build_site.py; edit the title and description instead -->"
 SOCIAL_END = "<!-- /social preview -->"
 TWINS = ["stats", "dashboard", "ontology_graph", "legal_network", "legal_network_lite", "sparql_examples", "manifest",
-         "vlonto_core_ttl", "vlonto_ontology_ttl"]
+         "vileon_core_ttl", "vileon_ontology_ttl"]
 MAX_FILE = 50 * 1024 * 1024
 MAX_SITE = 150 * 1024 * 1024
 TEXT_EXT = {".html", ".css", ".js", ".json", ".ttl", ".jsonld", ".md", ".txt"}
@@ -101,8 +101,8 @@ def site_version(site: Path | None = None) -> str:
 
 
 def release_label(version: str | None = None) -> str:
-    """The release as the site names it: 'VLOnto v2' for every 2.x.y (the rule of VL.releaseLabel in common.js)."""
-    return "VLOnto v" + (version or site_version()).split(".")[0]
+    """The release as the site names it: 'ViLeOn v2' for every 2.x.y (the rule of VL.releaseLabel in common.js)."""
+    return "ViLeOn v" + (version or site_version()).split(".")[0]
 
 
 def attribution_texts(policy_md: str):
@@ -152,7 +152,7 @@ def social_meta(page: str, title: str, desc: str) -> str:
 
     def esc(s):
         return html.escape(" ".join(s.split()), quote=True)
-    tags = [("property", "og:type", "website"), ("property", "og:site_name", "VLOnto"), ("property", "og:title", title),
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "ViLeOn"), ("property", "og:title", title),
             ("property", "og:description", desc), ("property", "og:url", url), ("property", "og:image", img),
             ("property", "og:image:secure_url", img), ("property", "og:image:type", "image/png"),
             ("property", "og:image:width", str(SOCIAL_IMAGE_SIZE[0])), ("property", "og:image:height", str(SOCIAL_IMAGE_SIZE[1])),
@@ -246,8 +246,8 @@ def patch_pylode(src: str) -> str:
     src, n = re.subn(r"<head>", "<head>\n" + head_add, src, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("pyLODE HTML has no <head>")
-    bar = ('<div class="vl-doc-bar"><a href="../ontology.html" data-i18n="chrome.doc.back">&#8592; VLOnto ontology page</a>'
-           '<span class="vl-doc-right"><span data-i18n="chrome.doc.generated">Documentation generated by pyLODE from vlonto.ttl</span>'
+    bar = ('<div class="vl-doc-bar"><a href="../ontology.html" data-i18n="chrome.doc.back">&#8592; ViLeOn ontology page</a>'
+           '<span class="vl-doc-right"><span data-i18n="chrome.doc.generated">Documentation generated by pyLODE from vileon.ttl</span>'
            '<span class="vl-doc-note" lang="vi">T\u00e0i li\u1ec7u tham chi\u1ebfu n\u00e0y ch\u1ec9 c\u00f3 b\u1eb1ng ti\u1ebfng Anh.</span>'
            f'<a class="vl-paper-link" href="{PAPER_URL}" target="_blank" rel="noopener" data-paper-link="doc-bar" data-i18n="chrome.doc.paper">'
            'Paper: arXiv:2611.11426</a></span></div>\n')
@@ -260,8 +260,8 @@ def patch_pylode(src: str) -> str:
         raise SystemExit("pyLODE HTML has no </body>")
     # long IRIs in text nodes may wrap after / and # (never inside a word) on narrow screens
     src = re.sub(r">(https?://[^<\s]{24,})<", lambda m: ">" + re.sub(r"([/#])(?=[^/#])", r"\1<wbr>", m.group(1)) + "<", src)
-    # pyLODE writes the English and Vietnamese titles into one text node ("...OntologyVLOnto: Bản thể ..."); split them
-    src = re.sub(r"<h1>(VLOnto: [^<]*?)(VLOnto: [^<]+)</h1>", r'<h1>\1<br><span class="vl-h1-vi" lang="vi">\2</span></h1>', src, count=1)
+    # pyLODE writes the English and Vietnamese titles into one text node ("...OntologyViLeOn: Bản thể ..."); split them
+    src = re.sub(r"<h1>(ViLeOn: [^<]*?)(ViLeOn: [^<]+)</h1>", r'<h1>\1<br><span class="vl-h1-vi" lang="vi">\2</span></h1>', src, count=1)
     return unicodedata.normalize("NFC", src)
 
 
@@ -277,21 +277,21 @@ def site_files(site: Path):
 
 
 DOWNLOAD_GROUPS = [
-    ("ontology", "Ontology", "The VLOnto OWL ontology, its SHACL shapes and the JSON-LD context (CC BY 4.0)."),
+    ("ontology", "Ontology", "The ViLeOn OWL ontology, its SHACL shapes and the JSON-LD context (CC BY 4.0)."),
     ("rdf", "RDF", "The core subset of the knowledge graph as Turtle: the ontology plus all documents of legal-force rank 0-2 "
                    "(Constitution, codes, laws, National Assembly resolutions, ordinances, Standing Committee resolutions) with their "
                    "change events, legal-basis links and citations among themselves. This is the dataset the SPARQL playground loads."),
     ("data", "Site data (JSON)", "The JSON bundles behind the website (statistics, dashboard aggregates, ontology graph, legal network, "
                                  "SPARQL examples). The pages load the same content as JavaScript files from data/."),
     ("docs", "Documentation", "Data dictionary of the knowledge-graph tables, the licence and inclusion policy and the attribution text."),
-    ("playbook", "Playbook", "The VLOnto playbook: Markdown source, reproducible Typst PDF and the SVG figures that the Markdown links to "
+    ("playbook", "Playbook", "The ViLeOn playbook: Markdown source, reproducible Typst PDF and the SVG figures that the Markdown links to "
                              "(keep figures/ next to playbook.md)."),
 ]
 DESCRIPTIONS = {
-    "downloads/ontology/vlonto.ttl": "OWL 2 ontology (Turtle): classes, properties, concept schemes, alignments",
-    "downloads/ontology/vlonto-shapes.ttl": "SHACL shapes used to validate the knowledge graph",
-    "downloads/ontology/vlonto-context.jsonld": "JSON-LD context for VLOnto terms",
-    "downloads/rdf/vlonto-core.ttl": "Core subset of the knowledge graph (Turtle)",
+    "downloads/ontology/vileon.ttl": "OWL 2 ontology (Turtle): classes, properties, concept schemes, alignments",
+    "downloads/ontology/vileon-shapes.ttl": "SHACL shapes used to validate the knowledge graph",
+    "downloads/ontology/vileon-context.jsonld": "JSON-LD context for ViLeOn terms",
+    "downloads/rdf/vileon-core.ttl": "Core subset of the knowledge graph (Turtle)",
     "downloads/data/stats.json": "Headline statistics",
     "downloads/data/dashboard.json": "Dashboard aggregates",
     "downloads/data/ontology_graph.json": "Ontology as a graph (3D ontology playground)",
@@ -303,13 +303,13 @@ DESCRIPTIONS = {
     "downloads/docs/licence_policy.md": "Source licences and inclusion policy",
     "downloads/docs/ATTRIBUTION.txt": "Attribution text (English and Vietnamese)",
     "downloads/SHA256SUMS.txt": "sha256 of every file in downloads/",
-    "downloads/VLOnto-playbook.pdf": "Playbook, reproducible Typst PDF",
+    "downloads/ViLeOn-playbook.pdf": "Playbook, reproducible Typst PDF",
     "downloads/playbook.md": "Playbook, Markdown source",
 }
 
 
 def group_of(rel: str) -> str:
-    if rel in ("downloads/VLOnto-playbook.pdf", "downloads/playbook.md") or rel.startswith("downloads/figures/"):
+    if rel in ("downloads/ViLeOn-playbook.pdf", "downloads/playbook.md") or rel.startswith("downloads/figures/"):
         return "playbook"
     parts = rel.split("/")
     return parts[1] if len(parts) > 2 else "docs"
@@ -361,7 +361,7 @@ def downloads_html(files, kg_tables, rdf_dump, stats, n_total=None) -> str:
                     f'<p class="lead-sm" data-i18n="dl.group.{key}.text">{esc(text)}</p>')
         if not rows:
             body.append('<p class="note" data-i18n="dl.notBuilt">Not built yet. The Playbook track writes downloads/playbook.md and '
-                        'downloads/VLOnto-playbook.pdf; re-run scripts/site/build_site.py afterwards to list them here.</p></section>')
+                        'downloads/ViLeOn-playbook.pdf; re-run scripts/site/build_site.py afterwards to list them here.</p></section>')
             continue
         body.append(files_head(True))
         for f in rows:
@@ -425,8 +425,8 @@ def downloads_html(files, kg_tables, rdf_dump, stats, n_total=None) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {THEME_HEAD}
 {I18N_HEAD}
-<title data-i18n="dl.page.title">Downloads · VLOnto</title>
-<meta name="description" data-i18n-content="dl.page.description" content="Downloads of the VLOnto ontology, RDF core subset, site data and documentation with sizes and sha256.">
+<title data-i18n="dl.page.title">Downloads · ViLeOn</title>
+<meta name="description" data-i18n-content="dl.page.description" content="Downloads of the ViLeOn ontology, RDF core subset, site data and documentation with sizes and sha256.">
 <link rel="stylesheet" href="css/fonts-web.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -455,7 +455,7 @@ with <code>sha256sum -c</code> to verify a download.</p>
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, required=True, help="VLOnto root ($V)")
+    ap.add_argument("--root", type=Path, required=True, help="ViLeOn root ($V)")
     ap.add_argument("--site", type=Path, default=None, help="site folder (default $V/repo/site)")
     ap.add_argument("--extra", type=Path, default=None, help="derive_site_data.py output (default $V/build/site_extra)")
     ap.add_argument("--python", default=sys.executable)
@@ -508,16 +508,16 @@ def main(argv=None) -> int:
     for sub in ("ontology", "rdf", "data", "docs"):
         if (dl / sub).exists():
             shutil.rmtree(dl / sub)
-    for f in ("vlonto.ttl", "vlonto-shapes.ttl", "vlonto-context.jsonld"):
+    for f in ("vileon.ttl", "vileon-shapes.ttl", "vileon-context.jsonld"):
         copy(repo / "ontology" / f, dl / "ontology" / f)
-    copy(V / "build" / "rdf" / "vlonto-core.ttl", dl / "rdf" / "vlonto-core.ttl")
+    copy(V / "build" / "rdf" / "vileon-core.ttl", dl / "rdf" / "vileon-core.ttl")
     for f in ("stats", "dashboard", "ontology_graph", "legal_network", "legal_network_lite", "sparql_examples", "manifest"):
         copy(sd / f"{f}.json", dl / "data" / f"{f}.json")
     copy(V / "build" / "kg" / "data_dictionary.md", dl / "docs" / "data_dictionary.md")
     policy = (repo / "docs" / "licence_policy.md").read_text(encoding="utf-8")
     copy(repo / "docs" / "licence_policy.md", dl / "docs" / "licence_policy.md")
     en, vi = attribution_texts(policy)
-    (dl / "docs" / "ATTRIBUTION.txt").write_text(f"VLOnto - attribution\n\n{en}\n\nVLOnto - ghi nhận nguồn\n\n{vi}\n", encoding="utf-8")
+    (dl / "docs" / "ATTRIBUTION.txt").write_text(f"ViLeOn - attribution\n\n{en}\n\nViLeOn - ghi nhận nguồn\n\n{vi}\n", encoding="utf-8")
     # SVG figures that downloads/playbook.md links as figures/<name>.svg (website-owned copies of repo/playbook/figures)
     if (dl / "figures").exists():
         shutil.rmtree(dl / "figures")
@@ -538,9 +538,9 @@ def main(argv=None) -> int:
     rep["steps"]["attribution"] = {"en": en[:80] + "...", "vi": vi[:80] + "..."}
 
     # 4. pyLODE documentation
-    py = (repo / "ontology" / "vlonto.html").read_text(encoding="utf-8")
+    py = (repo / "ontology" / "vileon.html").read_text(encoding="utf-8")
     (site / "ontology").mkdir(exist_ok=True)
-    (site / "ontology" / "vlonto.html").write_text(apply_social(patch_pylode(py), "ontology/vlonto.html"), encoding="utf-8")
+    (site / "ontology" / "vileon.html").write_text(apply_social(patch_pylode(py), "ontology/vileon.html"), encoding="utf-8")
 
     # 4b. social previews (Open Graph, Twitter cards) in the <head> of every page; downloads.html gets its block below
     for p in sorted(site.glob("*.html")):
@@ -575,7 +575,7 @@ def main(argv=None) -> int:
     if stats.get("version") != sv:
         print(f"warning: the site names {release_label(sv)} ({sv}) but the site data is version {stats.get('version')}",
               file=sys.stderr)
-    rdf = V / "build" / "rdf" / "vlonto-kg.nt.gz"
+    rdf = V / "build" / "rdf" / "vileon-kg.nt.gz"
     rdf_dump = {"file": rdf.name, "bytes": rdf.stat().st_size, "triples": int(stats.get("rdf_triples") or 0)} if rdf.exists() else None
     # KG totals the 3D network relates its document-pair counts to (citation links are recorded at document and article level)
     dash = json.loads((sd / "dashboard.json").read_text(encoding="utf-8"))
@@ -585,7 +585,7 @@ def main(argv=None) -> int:
     meta = {"attribution_en": en, "attribution_vi": vi, "kg_tables": tables, "rdf_dump": rdf_dump, "kg_counts": kg_counts,
             "version": stats.get("version"), "build_date": stats.get("build_date"), "validity_as_of": stats.get("validity_as_of"),
             "playbook_present": (site / "data" / "playbook_html.js").exists(),
-            "playbook_pdf_present": (site / "downloads" / "VLOnto-playbook.pdf").exists()}
+            "playbook_pdf_present": (site / "downloads" / "ViLeOn-playbook.pdf").exists()}
     meta_js = "(window.VLONTO = window.VLONTO || {})[\"site_meta\"] = " + json.dumps(meta, ensure_ascii=False) + ";\n"
     (site / "data" / "site_meta.js").write_text(unicodedata.normalize("NFC", meta_js), encoding="utf-8")
 

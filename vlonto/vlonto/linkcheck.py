@@ -2,12 +2,12 @@
 -> reports/link_check.json.
 
 The release lives in the GitHub repository (https://github.com/tmquan/ViLeOn) and on the website
-(https://tmquan.github.io/ViLeOn/). There is no VLOnto dataset or Space on Hugging Face (one was created and then
+(https://tmquan.github.io/ViLeOn/). There is no ViLeOn dataset or Space on Hugging Face (one was created and then
 deleted on 2026-11-12), so no output may link to huggingface.co/datasets/tmquan/VLOnto or to a Space, and no text may
-call anything a VLOnto "dataset card". Links to the six source datasets (huggingface.co/datasets/tmquan/<source>) are
+call anything a ViLeOn "dataset card". Links to the six source datasets (huggingface.co/datasets/tmquan/<source>) are
 expected; they are counted as information, together with links to the GitHub repository and the paper.
 Published text must not carry absolute build-machine paths or host names either (paths are written relative to the
-VLOnto root, e.g. build/kg); the path patterns below are written so that this source file does not match them.
+ViLeOn root, e.g. build/kg); the path patterns below are written so that this source file does not match them.
 
 Scanned: the 53 outputs of nfc.published_files() plus reports/kg_report.md and reports/checks.json when present.
 """

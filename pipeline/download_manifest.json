@@ -1,6 +1,6 @@
 {
-  "release": "VLOnto 2.0.0 (v2)",
-  "note": "Source files of VLOnto release v2: the four thuvienphapluat.vn datasets at pinned revisions. Sizes and rows are those of the 0.1.0 run; the sha256 of every file was computed on the files used for the v1 build and equals the Hugging Face LFS sha256 of that revision. The court datasets are not part of v2 (planned for v3, see court_datasets_planned_for_v3).",
+  "release": "ViLeOn 2.0.0 (v2)",
+  "note": "Source files of ViLeOn release v2: the four thuvienphapluat.vn datasets at pinned revisions. Sizes and rows are those of the 0.1.0 run; the sha256 of every file was computed on the files used for the v1 build and equals the Hugging Face LFS sha256 of that revision. The court datasets are not part of v2 (planned for v3, see court_datasets_planned_for_v3).",
   "huggingface_hub": "2.4.0",
   "hf_xet": "installed",
   "HF_HOME": "/path/to/vnlegal/hf",

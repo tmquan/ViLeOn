@@ -1,7 +1,7 @@
 """Hugging Face dataset folder (not uploaded): $V/build/release/hf_dataset/
 
-    kg/<table>.parquet (the publishable tables)   rdf/vlonto-kg.nt.gz, rdf/vlonto-core.ttl
-    ontology/ (vlonto.ttl, vlonto-shapes.ttl, vlonto-context.jsonld, vlonto.html)
+    kg/<table>.parquet (the publishable tables)   rdf/vileon-kg.nt.gz, rdf/vileon-core.ttl
+    ontology/ (vileon.ttl, vileon-shapes.ttl, vileon-context.jsonld, vileon.html)
     docs/ (data_dictionary.md/.json, licence_policy.md, kg_report.md, checks.json)   README.md (dataset card)
 
 kg_local/ (article text) is never copied. Node paths in the docs are replaced by relative ones. A content scan checks
@@ -37,7 +37,7 @@ PAPER_BIBTEX = """@misc{bui2026vietnamese,
   primaryClass  = {cs.CL},
   url           = {https://arxiv.org/abs/2611.11426}
 }"""
-RELEASE = f"VLOnto {C.VERSION} (this release)"
+RELEASE = f"ViLeOn {C.VERSION} (this release)"
 FORBIDDEN_COLUMNS = {"text", "body", "content", "markdown", "answer", "question", "definition", "summary", "vn_text", "en_text"}
 # honorific + capitalised name (Ông Nguyễn Văn A); masked initials ('anh K', 'chị C') do not match (one capital letter only)
 UP = "A-ZĐÂĂÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ"
@@ -79,7 +79,7 @@ def _dictionary(tables):
     js = json.load(open(os.path.join(C.KG, "data_dictionary.json"), encoding="utf-8"))
     keep = {n for n, _ in tables}
     out = {}
-    md = ["# VLOnto knowledge-graph data dictionary", "",
+    md = ["# ViLeOn knowledge-graph data dictionary", "",
           f"Version {C.VERSION}, built {C.BUILD_DATE}. Tables are parquet (zstd) files in `kg/`. The local-only article-text "
           "table of the build is not part of this dataset (licence policy).", "",
           "IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, "
@@ -100,7 +100,7 @@ def _dictionary(tables):
 def _yaml(tables, n_rows):
     size = next(lab for lim, lab in ((1e3, "n<1K"), (1e4, "1K<n<10K"), (1e5, "10K<n<100K"), (1e6, "100K<n<1M"), (1e7, "1M<n<10M"),
                                     (1e8, "10M<n<100M"), (1e9, "100M<n<1B")) if n_rows < lim)
-    y = ["---", 'pretty_name: "VLOnto: Vietnamese Legal Ontology and Knowledge Graph"', "license: cc-by-4.0", "language:", "- vi", "- en",
+    y = ["---", 'pretty_name: "ViLeOn: Vietnamese Legal Ontology and Knowledge Graph"', "license: cc-by-4.0", "language:", "- vi", "- en",
          "tags:"] + [f"- {t}" for t in ("legal", "law", "knowledge-graph", "ontology", "rdf", "owl", "shacl", "linked-data", "vietnamese-law",
                                          "court-decisions", "legislation", "vietnam")]
     y += ["size_categories:", f"- {size}", "configs:"]
@@ -124,12 +124,12 @@ def _readme(tables, dd, n_rows, files, scan):
     mb = lambda b: f"{b / 1e6:,.1f} MB" if b >= 1e6 else f"{b / 1e3:,.1f} kB"
     L = _yaml(tables, n_rows) + [""]
     w = L.append
-    w("# VLOnto: Vietnamese Legal Ontology and Knowledge Graph")
+    w("# ViLeOn: Vietnamese Legal Ontology and Knowledge Graph")
     w("")
-    w("VLOnto is an OWL ontology and a knowledge graph of Vietnamese law. It links legal documents (Constitution, codes, laws, "
+    w("ViLeOn is an OWL ontology and a knowledge graph of Vietnamese law. It links legal documents (Constitution, codes, laws, "
       "ordinances, decrees, circulars, decisions, resolutions), their articles, clauses and points, the changes between documents "
       "(replacement, amendment, repeal), legal-basis and citation links, court decisions with their courts (more than 1.5 million in "
-      f"this release, VLOnto {C.VERSION}), the "
+      f"this release, ViLeOn {C.VERSION}), the "
       "provisions they apply and the decisions or precedents they cite, legal Q&As, a legal glossary and legal news, each with its source "
       "and extraction method. The ontology reuses ELI (European Legislation Identifier) and SKOS and labels every term in English and Vietnamese.")
     w("")
@@ -139,15 +139,15 @@ def _readme(tables, dd, n_rows, files, scan):
     w("- Ontology namespace: `https://tmquan.github.io/ViLeOn/ontology#` (prefix `vlo:`); instance IRIs under `https://tmquan.github.io/ViLeOn/id/`")
     w(f"- Version {C.VERSION}, built {C.BUILD_DATE}; validity of documents as of {C.VALIDITY_AS_OF}.")
     w("")
-    w(f"The approach is described in the paper above; numbers here are computed from the VLOnto {C.VERSION} release and can differ "
+    w(f"The approach is described in the paper above; numbers here are computed from the ViLeOn {C.VERSION} release and can differ "
       "from the paper's.")
     w("")
-    w("> **Licence.** VLOnto's own contributions (ontology, resolution, structure, derived links, validity) are released under "
+    w("> **Licence.** ViLeOn's own contributions (ontology, resolution, structure, derived links, validity) are released under "
       "**CC BY 4.0**. Records derived from the `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` and `thuvienphapluat-vn-htpl` "
       "datasets (tables `qas`, `edges_qa_article`, `edges_qa_document`, `terms`, `edges_term_related`, `news`, `edges_news_document`, "
       "`news_categories`) hold only identifiers, links, dates, categories, term names and derived links, and **remain subject to the "
       "terms of the source (thuvienphapluat.vn)**. No document or article body, Q&A or news text, glossary definition, judgment text "
-      "or person name from the court records is included. VLOnto is not an official legal source and not legal advice.")
+      "or person name from the court records is included. ViLeOn is not an official legal source and not legal advice.")
     w("")
     w("## Contents")
     w("")
@@ -165,12 +165,12 @@ def _readme(tables, dd, n_rows, files, scan):
     w("")
     w("| File | Size | Content |")
     w("|---|---:|---|")
-    w(f"| `rdf/vlonto-kg.nt.gz` | {mb(files['rdf/vlonto-kg.nt.gz'])} | The whole graph as N-Triples (gzip): {exp['triples_total']:,} triples, ontology included. |")
-    w(f"| `rdf/vlonto-core.ttl` | {mb(files['rdf/vlonto-core.ttl'])} | Browser-sized Turtle subset: {core['triples']:,} triples (ontology, documents of legal-force rank <= {core['chosen_max_rank']} with their changes, legal basis and citations, issuers, areas, precedents, provenance). |")
-    w(f"| `ontology/vlonto.ttl` | {mb(files['ontology/vlonto.ttl'])} | OWL ontology: {kinds.get('class', '-')} classes, {kinds.get('object_property', '-')} object properties, {kinds.get('datatype_property', '-')} datatype properties, SKOS concept schemes. |")
-    w(f"| `ontology/vlonto-shapes.ttl` | {mb(files['ontology/vlonto-shapes.ttl'])} | SHACL shapes. |")
-    w(f"| `ontology/vlonto-context.jsonld` | {mb(files['ontology/vlonto-context.jsonld'])} | JSON-LD context. |")
-    w(f"| `ontology/vlonto.html` | {mb(files['ontology/vlonto.html'])} | Ontology documentation (pyLODE). |")
+    w(f"| `rdf/vileon-kg.nt.gz` | {mb(files['rdf/vileon-kg.nt.gz'])} | The whole graph as N-Triples (gzip): {exp['triples_total']:,} triples, ontology included. |")
+    w(f"| `rdf/vileon-core.ttl` | {mb(files['rdf/vileon-core.ttl'])} | Browser-sized Turtle subset: {core['triples']:,} triples (ontology, documents of legal-force rank <= {core['chosen_max_rank']} with their changes, legal basis and citations, issuers, areas, precedents, provenance). |")
+    w(f"| `ontology/vileon.ttl` | {mb(files['ontology/vileon.ttl'])} | OWL ontology: {kinds.get('class', '-')} classes, {kinds.get('object_property', '-')} object properties, {kinds.get('datatype_property', '-')} datatype properties, SKOS concept schemes. |")
+    w(f"| `ontology/vileon-shapes.ttl` | {mb(files['ontology/vileon-shapes.ttl'])} | SHACL shapes. |")
+    w(f"| `ontology/vileon-context.jsonld` | {mb(files['ontology/vileon-context.jsonld'])} | JSON-LD context. |")
+    w(f"| `ontology/vileon.html` | {mb(files['ontology/vileon.html'])} | Ontology documentation (pyLODE). |")
     w("")
     w("### Documentation (`docs/`)")
     w("")
@@ -218,7 +218,7 @@ def _readme(tables, dd, n_rows, files, scan):
     w("import pyoxigraph as ox")
     w("from huggingface_hub import hf_hub_download")
     w("")
-    w("path = hf_hub_download(\"" + REPO_ID + "\", \"rdf/vlonto-kg.nt.gz\", repo_type=\"dataset\")")
+    w("path = hf_hub_download(\"" + REPO_ID + "\", \"rdf/vileon-kg.nt.gz\", repo_type=\"dataset\")")
     w("store = ox.Store(\"vlonto-store\")      # on-disk store; ox.Store() keeps the graph in memory")
     w("with gzip.open(path, \"rb\") as f:")
     w("    store.bulk_load(f, ox.RdfFormat.N_TRIPLES)")
@@ -238,7 +238,7 @@ def _readme(tables, dd, n_rows, files, scan):
     w("")
     w("## Licence and attribution")
     w("")
-    w("Licence: CC BY 4.0 for VLOnto's contributions; records derived from `hdpl`, `tnpl` and `htpl` remain subject to the source "
+    w("Licence: CC BY 4.0 for ViLeOn's contributions; records derived from `hdpl`, `tnpl` and `htpl` remain subject to the source "
       "terms (see the note above and `docs/licence_policy.md`). Please use this attribution text:")
     w("")
     w(attribution)
@@ -259,17 +259,17 @@ def _readme(tables, dd, n_rows, files, scan):
     w("")
     w("## Citation")
     w("")
-    w(f"If you use VLOnto, please cite the paper ({PAPER_URL}):")
+    w(f"If you use ViLeOn, please cite the paper ({PAPER_URL}):")
     w("")
     w("```bibtex")
     w(PAPER_BIBTEX)
     w("```")
     w("")
-    w(f"To cite this dataset release (VLOnto {C.VERSION}):")
+    w(f"To cite this dataset release (ViLeOn {C.VERSION}):")
     w("")
     w("```bibtex")
-    w("@misc{vlonto_2026,")
-    w("  title        = {{VLOnto}: Vietnamese Legal Ontology and Knowledge Graph},")
+    w("@misc{vileon_2026,")
+    w("  title        = {{ViLeOn}: Vietnamese Legal Ontology and Knowledge Graph},")
     w("  author       = {TMQuan},")
     w("  year         = {2026},")
     w(f"  version      = {{{C.VERSION}}},")
@@ -291,9 +291,9 @@ def build_hf_dataset():
     assert all(C.KG_LOCAL not in p for _, p in tables)
     for name, p in tables:
         shutil.copy2(p, os.path.join(OUT, "kg", name + ".parquet"))
-    for fn in ("vlonto-kg.nt.gz", "vlonto-core.ttl"):
+    for fn in ("vileon-kg.nt.gz", "vileon-core.ttl"):
         shutil.copy2(os.path.join(C.RDF_DIR, fn), os.path.join(OUT, "rdf", fn))
-    for fn in ("vlonto.ttl", "vlonto-shapes.ttl", "vlonto-context.jsonld", "vlonto.html"):
+    for fn in ("vileon.ttl", "vileon-shapes.ttl", "vileon-context.jsonld", "vileon.html"):
         shutil.copy2(os.path.join(C.REPO, "ontology", fn), os.path.join(OUT, "ontology", fn))
     dd, dd_md = _dictionary(tables)
     with open(os.path.join(OUT, "docs", "data_dictionary.json"), "w", encoding="utf-8") as f:

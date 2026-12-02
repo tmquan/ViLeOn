@@ -56,7 +56,7 @@ def snip_datasets():
 
 def snip_pyoxigraph():
     import pyoxigraph as ox
-    path = os.path.join(FOLDER, "rdf", "vlonto-kg.nt.gz")
+    path = os.path.join(FOLDER, "rdf", "vileon-kg.nt.gz")
     store = ox.Store(os.path.join(SCRATCH, "vlonto-store"))
     with gzip.open(path, "rb") as f:
         store.bulk_load(f, ox.RdfFormat.N_TRIPLES)

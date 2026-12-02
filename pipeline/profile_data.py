@@ -209,7 +209,7 @@ def main():
     # ---------------- tnpl / htpl / anle / cbba ----------------
     for key, repo in [("tnpl", "tmquan/thuvienphapluat-vn-tnpl"), ("htpl", "tmquan/thuvienphapluat-vn-htpl"),
                       ("anle", "tmquan/anle-toaan-gov-vn"), ("cbba1", "tmquan/cbba-toaan-gov-vn")]:
-        if repo not in MAN["datasets"]:      # VLOnto v2 manifest: court datasets are planned for v3
+        if repo not in MAN["datasets"]:      # ViLeOn v2 manifest: court datasets are planned for v3
             prof[f"{key}_rows"] = None
             continue
         fs = files(repo)

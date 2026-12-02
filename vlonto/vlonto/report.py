@@ -76,7 +76,7 @@ def make_checks(B, V, E, O, S, M, R):
         ch.append({"name": name, "result": "pass" if ok is True else ("fail" if ok is False else "not run"), "evidence": evidence})
 
     comp = g(O, "completeness", "problems")
-    add("Ontology completeness (en+vi labels, en definition, module for every VLOnto term)", (comp == []) if comp is not None else None,
+    add("Ontology completeness (en+vi labels, en definition, module for every ViLeOn term)", (comp == []) if comp is not None else None,
         f"{len(comp) if comp is not None else '-'} problems; terms by kind {g(O, 'completeness', 'by_kind')}")
     add("Ontology has no dangling references", (g(O, "dangling") == []) if "dangling" in O else None, f"dangling={g(O, 'dangling')}")
     rel = g(O, "release")
@@ -85,7 +85,7 @@ def make_checks(B, V, E, O, S, M, R):
         f"versionInfo {g(rel, 'versionInfo')}, versionIRI {g(rel, 'versionIRI')}, priorVersion {g(rel, 'priorVersion')}, modified {g(rel, 'modified')}; "
         f"dcterms:source {g(rel, 'n_sources')} datasets (match: {g(rel, 'sources_match')}); judiciary terms with a v3 scope note {g(rel, 'scope_notes')}/{g(rel, 'court_terms')}"
         if rel else "ontology_check.json has no release section")
-    add("ELI terms used by VLOnto exist in the ELI ontology", (g(O, "eli", "missing_in_eli") == []) if g(O, "eli", "available") else None,
+    add("ELI terms used by ViLeOn exist in the ELI ontology", (g(O, "eli", "missing_in_eli") == []) if g(O, "eli", "available") else None,
         f"{g(O, 'eli', 'eli_terms_defined')} ELI terms defined; missing {g(O, 'eli', 'missing_in_eli')}")
     add("OWL-RL on fixtures (expected inferences present, planted disjointness and functional clash detected)", g(O, "owlrl", "pass"),
         f"{g(O, 'owlrl', 'positive', 'expected_inferences')} expected inferences, missing {g(O, 'owlrl', 'positive', 'missing_inferences')}; "
@@ -111,7 +111,7 @@ def make_checks(B, V, E, O, S, M, R):
     add("Per-class instance counts identical in parquet and RDF", (not bad) if rc else None,
         f"{len(rc) - len(bad)}/{len(rc)} classes match" + (f"; mismatches {bad}" if bad else ""))
     di = g(V, "dangling_iris")
-    add("Every VLOnto instance IRI used as an object is typed in the dump", g(di, "pass"),
+    add("Every ViLeOn instance IRI used as an object is typed in the dump", g(di, "pass"),
         f"{n(g(di, 'vlid_objects'))} object IRIs, {n(g(di, 'objects_without_type'))} untyped")
     sh = g(V, "shacl")
     add("SHACL on a stratified sample of the KG (up to 150 nodes per class or kind)", g(sh, "pass"),
@@ -159,13 +159,13 @@ def make_checks(B, V, E, O, S, M, R):
     else:
         add("0 non-NFC strings in every published output (Unicode NFC)", None, "nfc_check.json missing")
     L = _rd(os.path.join(R, "link_check.json"))
-    name = "No link to a VLOnto Hugging Face dataset or Space in any published output (release = GitHub repository + website)"
+    name = "No link to a ViLeOn Hugging Face dataset or Space in any published output (release = GitHub repository + website)"
     if L:
         t = L.get("totals", {})
         add(name, L.get("pass_links", L.get("pass")),
-            f"{n(L.get('n_files'))} files scanned; forbidden hits: links to a Hugging Face VLOnto dataset {t.get('hf_vlonto_dataset')}, "
+            f"{n(L.get('n_files'))} files scanned; forbidden hits: links to a Hugging Face ViLeOn dataset {t.get('hf_vlonto_dataset')}, "
             f"links to a Space {t.get('hf_space')}, Space path segments {t.get('spaces_path')}, "
-            f"wording that calls a VLOnto document a card {t.get('dataset_card_wording')}"
+            f"wording that calls a ViLeOn document a card {t.get('dataset_card_wording')}"
             + (f" in {L.get('files_with_forbidden_links', L.get('files_with_forbidden'))}"
                if L.get("files_with_forbidden_links", L.get("files_with_forbidden")) else "")
             + f"; kept: {n(t.get('source_dataset_links'))} links to the tmquan source datasets on Hugging Face ({len(C.SOURCES)} sources of this build"
@@ -173,7 +173,7 @@ def make_checks(B, V, E, O, S, M, R):
             f"repository, {n(t.get('paper_links'))} to the paper (arXiv:2611.11426)")
     else:
         add(name, None, "link_check.json missing")
-    name = "No absolute build-machine path or host name in any published output (paths relative to the VLOnto root)"
+    name = "No absolute build-machine path or host name in any published output (paths relative to the ViLeOn root)"
     if L and "pass_paths" in L:
         t = L.get("totals", {})
         bad = L.get("files_with_forbidden_paths")
@@ -195,7 +195,7 @@ def build_report(out_md=None):
     files = g(B, "files", default={})
     L = []
     w = L.append
-    w("# VLOnto knowledge graph: build and validation report")
+    w("# ViLeOn knowledge graph: build and validation report")
     w("")
     w(f"Version {C.VERSION} (release {C.RELEASE}) · build date {C.BUILD_DATE} · validity as of {C.VALIDITY_AS_OF} · ontology "
       f"<https://tmquan.github.io/ViLeOn/ontology> ({g(O, 'parse', 'version')}). Not an official legal source and not legal advice.")
@@ -221,7 +221,7 @@ def build_report(out_md=None):
     w(f"- {n(g(files, 'qas', 'rows'))} legal Q&As (metadata only) with {n(g(files, 'edges_qa_article', 'rows'))} article links and "
       f"{n(g(files, 'edges_qa_document', 'rows'))} document links; {n(g(files, 'terms', 'rows'))} legal terms; {n(g(files, 'news', 'rows'))} news items.")
     w(f"- RDF: {n(g(E, 'triples_total'))} N-Triples lines ({n(g(V, 'oxigraph', 'triples_loaded'))} distinct triples in Oxigraph), "
-      f"{n(g(E, 'nt_gz_bytes'))} bytes gzip; browser subset `vlonto-core.ttl` {n(g(Co, 'triples'))} triples, {n(g(Co, 'bytes'))} bytes.")
+      f"{n(g(E, 'nt_gz_bytes'))} bytes gzip; browser subset `vileon-core.ttl` {n(g(Co, 'triples'))} triples, {n(g(Co, 'bytes'))} bytes.")
     npass = sum(1 for c in checks if c["result"] == "pass")
     w(f"- Checks: {npass} of {len(checks)} passed" + "".join(f"; **{c['result']}**: {c['name']}" for c in checks if c["result"] != "pass") + ".")
     w("")
@@ -386,7 +386,7 @@ def build_report(out_md=None):
     w("## 8. Reproduce")
     w("")
     w("```bash")
-    w("export R=<processed vn-legal corpus root> V=<VLOnto root> NPROC=8")
+    w("export R=<processed vn-legal corpus root> V=<ViLeOn root> NPROC=8")
     w("cd $V/repo/vlonto && python -m vlonto.cli all     # build, nfc, export, core, validate, site, check-ontology, nfc-check, link-check, report")
     w("python -m vlonto.cli check-ontology                # ontology checks, pyLODE HTML, JSON-LD context")
     w("python -m vlonto.cli report                        # this report")

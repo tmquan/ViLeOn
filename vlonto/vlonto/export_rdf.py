@@ -1,9 +1,9 @@
 """Step 4a: RDF export.
 
-vlonto-kg.nt.gz  full N-Triples (ontology + all KG tables), streamed table by table: each part is built with
+vileon-kg.nt.gz  full N-Triples (ontology + all KG tables), streamed table by table: each part is built with
                  vectorised polars string expressions, written as its own gzip member and the members are
                  concatenated (a valid gzip stream); the full graph is never held in memory.
-vlonto-core.ttl  browser-sized Turtle subset: ontology + documents of legal-force rank <= CORE_MAX_RANK with
+vileon-core.ttl  browser-sized Turtle subset: ontology + documents of legal-force rank <= CORE_MAX_RANK with
                  their change events, legal-basis edges and document-level citations among themselves, plus
                  issuers, areas, precedents (only when court data is included), source datasets, edge sets and the
                  build activity.
@@ -362,7 +362,7 @@ def lit_py(s, lang=None, dt=None):
 def provenance_lines(kg):
     out = []
     b = f"<{C.iri_build()}>"
-    out += [f"{b} {RDF_TYPE} {P('BuildActivity')} .", f"{b} {RDFS_LABEL} {lit_py('VLOnto build ' + C.VERSION + ' (' + C.BUILD_DATE + ')', 'en')} .",
+    out += [f"{b} {RDF_TYPE} {P('BuildActivity')} .", f"{b} {RDFS_LABEL} {lit_py('ViLeOn build ' + C.VERSION + ' (' + C.BUILD_DATE + ')', 'en')} .",
             f"{b} {P('validityAsOf')} {lit_py(C.VALIDITY_AS_OF, dt='date')} .", f"{b} {P('softwareVersion')} {lit_py(C.VERSION)} .",
             f"{b} <{PROV}startedAtTime> {lit_py(C.BUILD_DATE + 'T00:00:00Z', dt='dateTime')} .",
             f"{b} {RDFS_COMMENT} {lit_py(release_note(), 'en')} ."]
@@ -452,7 +452,7 @@ def export_all(workers=None):
     rep = {"parts": {}, "release": C.release_info(), "workers": workers}
     # ontology part
     from rdflib import Graph
-    og = Graph().parse(os.path.join(C.REPO, "ontology", "vlonto.ttl"))
+    og = Graph().parse(os.path.join(C.REPO, "ontology", "vileon.ttl"))
     onto_nt = nfc(og.serialize(format="nt"))
     with gzip.open(os.path.join(parts_dir, "part_00_ontology.nt.gz"), "wt", encoding="utf-8") as f:
         f.write(onto_nt if onto_nt.endswith("\n") else onto_nt + "\n")
@@ -471,7 +471,7 @@ def export_all(workers=None):
             rep["parts"][name] = n
             rep.setdefault("part_wall_s", {})[name] = s
             print(f"  part {name}: {n:,} triples ({s}s)", flush=True)
-    full = os.path.join(out, "vlonto-kg.nt.gz")
+    full = os.path.join(out, "vileon-kg.nt.gz")
     order = ["part_00_ontology.nt.gz", "part_01_provenance.nt.gz"] + [f"part_{n}.nt.gz" for n, _ in active_parts()]
     with open(full, "wb") as w:
         for p in order:
@@ -525,7 +525,7 @@ def core_subset(max_rank=None, max_triples=200_000):
         if n_inst <= max_triples:
             break
     g = Graph()
-    g.parse(os.path.join(C.REPO, "ontology", "vlonto.ttl"))
+    g.parse(os.path.join(C.REPO, "ontology", "vileon.ttl"))
     n_onto = len(g)
     g.parse(data="\n".join(lines), format="nt")
     for pfx, ns in (("vlo", VLO), ("vlid", ID), ("skos", SKOS), ("xsd", XSD), ("prov", PROV), ("dcterms", DCT),
@@ -534,14 +534,14 @@ def core_subset(max_rank=None, max_triples=200_000):
     for sub in ("document/", "issuer/", "area/", "change/", "precedent/", "source/", "edgeset/", "build/"):
         g.bind("vl" + sub.strip("/").replace("-", "")[:6], ID + sub, override=True)
     ttl = g.serialize(format="turtle")
-    head = ("# VLOnto core subset " + C.VERSION + " (" + C.BUILD_DATE + "): ontology + documents of legal-force rank <= "
+    head = ("# ViLeOn core subset " + C.VERSION + " (" + C.BUILD_DATE + "): ontology + documents of legal-force rank <= "
             f"{mr} (Constitution, codes, laws, National Assembly resolutions" + (", ordinances and Standing Committee resolutions" if mr >= 2 else "")
             + ") with their change events, legal-basis links and citations among themselves (article-level citations projected to "
             "document level), issuers, legal areas, " + ("precedents, " if C.INCLUDE_COURTS else "")
-            + "source datasets, edge sets and the build activity. Full graph: vlonto-kg.nt.gz.\n"
+            + "source datasets, edge sets and the build activity. Full graph: vileon-kg.nt.gz.\n"
             + ("" if C.INCLUDE_COURTS else "# Release " + C.RELEASE + ": sources " + ", ".join(C.SOURCES) + "; court data ("
                + ", ".join(C.DEFERRED_SOURCES) + ") is planned for v3.\n"))
-    path = os.path.join(C.RDF_DIR, "vlonto-core.ttl")
+    path = os.path.join(C.RDF_DIR, "vileon-core.ttl")
     with open(path, "w", encoding="utf-8") as f:
         f.write(nfc(head + ttl))
     rep["chosen_max_rank"] = mr

@@ -1,8 +1,8 @@
-"""Step 4b: validation of the VLOnto knowledge graph.
+"""Step 4b: validation of the ViLeOn knowledge graph.
 
 1. Referential integrity of every edge table and every node reference (parquet level).
 2. Count reconciliation with the data report of the vn-legal data track.
-3. RDF: load vlonto-kg.nt.gz into an on-disk Oxigraph store (strict parse), SPARQL counts per class compared
+3. RDF: load vileon-kg.nt.gz into an on-disk Oxigraph store (strict parse), SPARQL counts per class compared
    with the parquet node counts, and a streaming check that every vlid: IRI used as an object has an rdf:type.
 4. SHACL on stratified samples of every class (pyshacl, each class in a subprocess with a time limit).
 5. OWL-RL closure on a real sample (logical axioms of the ontology + sampled instances): no inconsistency.
@@ -195,7 +195,7 @@ def load_oxigraph():
         import shutil
         shutil.rmtree(path)
     st = ox.Store(path)
-    nt = os.path.join(C.RDF_DIR, "vlonto-kg.nt.gz")
+    nt = os.path.join(C.RDF_DIR, "vileon-kg.nt.gz")
     with gzip.open(nt, "rb") as f:
         st.bulk_load(f, ox.RdfFormat.N_TRIPLES)
     st.optimize()
@@ -240,7 +240,7 @@ def dangling_iris():
         + tuple(f"<{C.iri_edgeset(t)}>" for t in C.COURT_TABLES)
     court_lines, court_examples = 0, []
     n = 0
-    with gzip.open(os.path.join(C.RDF_DIR, "vlonto-kg.nt.gz"), "rt", encoding="utf-8") as f:
+    with gzip.open(os.path.join(C.RDF_DIR, "vileon-kg.nt.gz"), "rt", encoding="utf-8") as f:
         for line in f:
             n += 1
             if not C.INCLUDE_COURTS and any(m in line for m in court_marks):
@@ -378,8 +378,8 @@ def shacl_samples(st, n_per_class=150, seed=7, timeout_s=600):
         f.write(data_nt)
     ctx = mp.get_context("spawn")
     qq = ctx.Queue()
-    pr = ctx.Process(target=_shacl_worker, args=(data_nt, os.path.join(C.REPO, "ontology", "vlonto-shapes.ttl"),
-                                                 os.path.join(C.REPO, "ontology", "vlonto.ttl"), all_iris, qq))
+    pr = ctx.Process(target=_shacl_worker, args=(data_nt, os.path.join(C.REPO, "ontology", "vileon-shapes.ttl"),
+                                                 os.path.join(C.REPO, "ontology", "vileon.ttl"), all_iris, qq))
     pr.start()
     import queue as _queue
     try:
@@ -404,7 +404,7 @@ def owlrl_sample(g):
     from rdflib.namespace import OWL, RDF
     import owlrl
     t0 = time.time()
-    onto = logical_axioms(load(os.path.join(C.REPO, "ontology", "vlonto.ttl")))
+    onto = logical_axioms(load(os.path.join(C.REPO, "ontology", "vileon.ttl")))
     data = Graph()
     for t in g:
         if not isinstance(t[2], Literal):
