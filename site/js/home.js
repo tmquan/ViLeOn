@@ -82,8 +82,8 @@
     $('#cite-text').innerHTML = VL.UH('about.cite.textLine', null, { html: {
       title: '<em lang="en">VLOnto: Vietnamese Legal Ontology and Knowledge Graph</em>',
       version: '<span id="cite-version" data-vl-version>' + esc(VL.VERSION) + '</span>',
-      code: '<a href="https://github.com/tmquan/VLOnto" target="_blank" rel="noopener">github.com/tmquan/VLOnto</a>',
-      site: '<a href="https://tmquan.github.io/VLOnto/" target="_blank" rel="noopener">tmquan.github.io/VLOnto</a>' } });
+      code: '<a href="https://github.com/tmquan/ViLeOn" target="_blank" rel="noopener">github.com/tmquan/ViLeOn</a>',
+      site: '<a href="https://tmquan.github.io/ViLeOn/" target="_blank" rel="noopener">tmquan.github.io/ViLeOn</a>' } });
 
     $('#lic-onto').innerHTML = VL.UH('about.lic.onto', null, { html: { ttl: '<code>vlonto.ttl</code>',
       cc: '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>' } });

@@ -1,214 +1,214 @@
-49: 1    | {%- elif res.n_rows == 1 -%}1 row{%- else -%}{{ num(res.n_rows) }} rows{%- endif -%}
-57: 1.    | ## 1. Scope, audience and disclaimer
-59: 3    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
-59: 2.2    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
-62: 2.    | **Court decisions join in v2.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
-62: 2    | **Court decisions join in v2.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
-62: 4.2    | **Court decisions join in v2.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
-62: 2.    | **Court decisions join in v2.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
-67: 2    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 3    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 4    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 5    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 6    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 7    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 8    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 9    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 10    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 11    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 12    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 1.1,    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-67: 12.    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
-73: 1.1    | ### 1.1 How to cite
-79: 2.    | ## 2. Quick start
-81: 2.1    | ### 2.1 Open the offline playground
-85: 1.    | 1. Clone the repository <https://github.com/tmquan/VLOnto> or download it as a ZIP file.
-86: 2.    | 2. Double-click `site/index.html` in the repository folder: it opens the 3D ontology playground as a `file://`
-86: 3    | 2. Double-click `site/index.html` in the repository folder: it opens the 3D ontology playground as a `file://`
-87: 3.    | 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard{{ ", the question tr
-87: 9    | 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard{{ ", the question tr
-89: 12    | All scripts, fonts and data are inside the folder; the pages load no external resources. The site is checked w
-91: 2.2    | ### 2.2 Get the code and the data
-93: 3    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
-93: 5    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
-93: 5.1    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
-110: 10.4    | Sizes are those of the reference build of {{ cfg.build_date }} (section 10.4). `rdf/vlonto-kg.nt.gz` is the wh
-110: 9    | Sizes are those of the reference build of {{ cfg.build_date }} (section 10.4). `rdf/vlonto-kg.nt.gz` is the wh
-112: 2.3    | ### 2.3 Install the query libraries
-118: 2.6    | Run the examples in the build folder of a local build (`build/`, or `$VLONTO_BUILD`), which contains `kg/` and
-120: 2.4    | ### 2.4 SQL over the parquet tables with DuckDB
-130: 2.5    | ### 2.5 DataFrames with polars
-140: 2.6    | ### 2.6 SPARQL with pyoxigraph
-161: 7    | The build loaded the same dump into Oxigraph in {{ val.oxigraph.load_s }} s ({{ num(val.oxigraph.triples_loade
-163: 3.    | ## 3. Architecture
-174: 2.    | The court datasets {% for d in deferred %}[`{{ d }}`](https://huggingface.co/datasets/tmquan/{{ d }}){{ " and 
-177: 8    | **Processed corpus.** The vn-legal project (the data pipeline of the Vietnamese legal assistant, section 8) do
-177: 7    | **Processed corpus.** The vn-legal project (the data pipeline of the Vietnamese legal assistant, section 8) do
-187: 5    | **Knowledge-graph build.** `python -m vlonto.cli all` (section 5) resolves every reference to a document, arti
-189: 2.2    | **Outputs.** The parquet tables are the primary form (fast, columnar, with provenance columns); the RDF dump s
-191: 200    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
-191: 300    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
-191: 9    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
-193: 4.    | ## 4. The ontology
-195: 2    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
-195: 6    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
-197: 4.1    | ### 4.1 Modules
-199: 3    | Each term belongs to one of {{ o.modules | length }} thematic modules (annotation `vlo:module`); the 3D ontolo
-207: 4.2    | ### 4.2 Key classes
-222: 2    | **Judiciary terms (v2).** The judiciary module keeps its {{ jterms | length }} terms in the ontology, among th
-222: 2    | **Judiciary terms (v2).** The judiciary module keeps its {{ jterms | length }} terms in the ontology, among th
-225: 4.3    | ### 4.3 Key properties
-235: 4.4    | ### 4.4 Alignments
-237: 6    | VLOnto reuses established vocabularies through sub-class and sub-property axioms rather than redefining them: 
-247: 4.5    | ### 4.5 IRI scheme
-255: 3    | ["part, chapter, section, appendix", Md("`vlid:document/<doc_id>/chuong-iii/muc-3`"), "structure path"],
-266: 4.6    | ### 4.6 Versioning
-270: 5.    | ## 5. Building the knowledge graph
-272: 5.1    | ### 5.1 Prerequisites
-276: 5.2    | ### 5.2 Commands
-284: 3    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
-284: 1    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
-284: 2    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
-286: 5.3    | ### 5.3 Steps and expected output
-289: 0    | [Md("`build`"), Md("`build/kg/*.parquet`, `build/kg_local/`"), num(st.documents) ~ " documents, " ~ num(st.art
-290: 0    | [Md("`export`"), Md("`build/rdf/vlonto-kg.nt.gz`"), num(f.export.triples_total) ~ " triples, " ~ size(f.export
-291: 1    | [Md("`core`"), Md("`build/rdf/vlonto-core.ttl`"), num(core.triples) ~ " triples, " ~ num(core.documents) ~ " d
-292: 0    | [Md("`validate`"), Md("`build/reports/validation.json`, `build/oxigraph/`"), (val.referential_integrity.checks
-293: 20    | [Md("`site`"), Md("`build/site_data/*.json`, `js/*.js`"), (f.manifest.files | length) ~ " bundles and twins, a
-299: 6.2    | Wall times are those of the reference build ({{ platform_name }}, {{ cfg.build_date }}); `-` means the step re
-301: 5.4    | ### 5.4 Node and edge tables
-309: 6.    | ## 6. Validation
-311: 6.1    | ### 6.1 The {{ n_checks }} build checks
-319: 6.2    | ### 6.2 Reconciliation with the processed corpus
-327: 6.3    | ### 6.3 Integrity, RDF and SHACL/OWL-RL
-335: 6.4    | ### 6.4 Spot checks of extracted edges
-337: 6.1.    | For each edge type and resolution method, edges were drawn at random from the final build and judged by readin
-349: 95    | {% set n_s = sc.rows | map(attribute="checked") | max %}A sample of {{ n_s }} gives only coarse precision: wit
-351: 6.5    | ### 6.5 Precision of the validity relations
-353: 7    | The {{ num(st.change_events) }} change events come from the validity map of the vn-legal project (rules v7). O
-353: 95    | The {{ num(st.change_events) }} change events come from the validity map of the vn-legal project (rules v7). O
-364: 6.6    | ### 6.6 Known limits of the validation
-366: 7    | ![Validity classes of the {{ num(st.documents) }} documents as of {{ cfg.validity_as_of }} (validity rules v7)
-372: 12.    | The complete list of limitations is in section 12.
-374: 7.    | ## 7. Recipes
-376: 2.6,    | Each recipe answers one question twice: in SQL over the parquet tables (DuckDB) and in SPARQL over the RDF. Ev
-397: 7.1    | ### 7.1 What replaced an act?
-399: 10/2012/    | The Labour Code 10/2012/QH13 was replaced; the change event keeps the operative sentence of the new code as ev
-399: 13    | The Labour Code 10/2012/QH13 was replaced; the change event keeps the operative sentence of the new code as ev
-403: 7.2    | Use the kinds `replaced` and `repealed` for "no longer in force because of X", and `amended`, `partially_repea
-405: 7.2    | ### 7.2 Amendment history
-407: 31/2024/    | All change events that affect the Land Law 31/2024/QH15, oldest first:
-407: 15,    | All change events that affect the Land Law 31/2024/QH15, oldest first:
-411: 7.3    | ### 7.3 Legal-basis chain
-417: 2.6    | The browser subset returns no row here because a circular is outside it (section 2.6). Amending resolutions of
-419: 7.4    | ### 7.4 Articles most cited in Q&A answers
-421: 7.5    | Q&A article edges link a published legal Q&A to the article, clause or point that its answer cites (the evalua
-433: 9    | The most cited article is Article {{ top[1] }} of {{ top[0] }}{% if top_docs %} ({{ top_docs[0].title }}){% en
-435: 7.5    | ### 7.5 Q&As that cite an article
-437: 35    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
-437: 45/2019/    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
-437: 14    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
-443: 7.6    | ### 7.6 Terms of a legal area
-449: 7.7    | ### 7.7 The playground examples
-457: 8.    | ## 8. Using VLOnto with the Vietnamese legal assistant agent
-459: 8.1    | ### 8.1 Where VLOnto fits
-461: 3.5    | The companion guide *Building a Vietnamese Legal Assistant Agent with NVIDIA NeMo Helix and Nemotron 3.5* buil
-463: 7    | The validity data of that service and the change events of VLOnto come from the same validity map (rules v7). 
-465: 1.    | 1. **Validity as published, typed data.** Each change event has its kind, effective date, evidence sentence an
-466: 2.    | 2. **The citation network around an article.** What an article cites, which documents cite it, and the legal b
-467: 3.    | 3. **Usage signals.** How many published Q&As cite an article, and which other articles they cite together wit
-469: 8.2    | ### 8.2 Three knowledge-graph tools
-483: 2012    | The first result is what the agent needs to answer a question asked under the 2012 code: the act is no longer 
-485: 8.3    | ### 8.3 Plugging the tools into the agent
-519: 11    | - **In the retrieval service.** `GET /validity/{doc_number}` and `check_validity` read the same relations, so 
-520: 45/2019/    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
-520: 14,    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
-520: 35    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
-523: 8.4    | ### 8.4 Cautions
-526: 6.5    | - The change events are extracted from text with a precision of {{ vp.correct }}/{{ vp.sampled }} on a sample 
-529: 9.    | ## 9. The website and the 3D playgrounds
-529: 3    | ## 9. The website and the 3D playgrounds
-531: 3    | The website is a set of static pages generated from the build's data bundles. It is published at <https://tmqu
-531: 2.1    | The website is a set of static pages generated from the build's data bundles. It is published at <https://tmqu
-534: 3    | [Md("`index.html`"), "The start page: the 3D ontology playground, the ontology as a 3D graph: " ~ og.lengths.n
-534: 3    | [Md("`index.html`"), "The start page: the 3D ontology playground, the ontology as a 3D graph: " ~ og.lengths.n
-536: 3    | [Md("`ontology-3d.html`"), Md("Only a redirect to `index.html`, so that older links to the playground keep wor
-537: 3    | [Md("`network-3d.html`"), "The legal network: " ~ num(net.lengths.nodes) ~ " documents in 3D with the legal-fo
-537: 3    | [Md("`network-3d.html`"), "The legal network: " ~ num(net.lengths.nodes) ~ " documents in 3D with the legal-fo
-538: 7.7.    | [Md("`sparql.html`"), "A SPARQL editor that runs Oxigraph, compiled to WebAssembly, inside the page over the b
-542: 2.2    | [Md("`downloads.html`"), "The files that need no build (section 2.2): the ontology, the core Turtle subset, th
-542: 256    | [Md("`downloads.html`"), "The files that need no build (section 2.2): the ontology, the core Turtle subset, th
-549: 2    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
-549: 20    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
-549: 256    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
-551: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
-551: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
-551: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
-553: 10.    | ## 10. Reproducibility
-555: 10.1    | ### 10.1 Pinned tools and libraries
-566: 3    | ["three.js", ver("NPM_THREE"), "3D rendering"],
-567: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
-567: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
-567: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
-568: 3    | ["three-spritetext", ver("NPM_THREE_SPRITETEXT"), "3D labels"],
-576: 2    | The fonts come from fixed commits of their repositories (Be Vietnam Pro, Noto Serif, Noto Sans Math, Noto Sans
-578: 10.2    | ### 10.2 Lock files
-587: 10.3    | ### 10.3 Deterministic build of this playbook
-589: 2    | The Markdown is generated, never edited by hand: `playbook.md.j2` + `data/facts.json` → `playbook.md` → pandoc
-591: 1.    | {{ code("bash scripts/build_pdf.sh --facts       # 1. gather facts (needs the KG build)
-592: 2.    | bash scripts/build_pdf.sh               # 2. Markdown, SVG figures, Typst, PDF, HTML
-593: 3.    | bash scripts/build_pdf.sh --check       # 3. check the PDF, rebuild it twice
-594: 4.    | bash scripts/build_pdf.sh --check-files # 4. printed sizes and sha256 vs the files
-594: 256    | bash scripts/build_pdf.sh --check-files # 4. printed sizes and sha256 vs the files
-597: 1    | `playbook/Makefile` offers the same steps as targets: `make -C playbook facts`, `pdf`, `check`, `check-files` 
-599: 256    | Typst runs with `--font-path typst/fonts --ignore-system-fonts --ignore-embedded-fonts`, so only the vendored 
-601: 10.4    | ### 10.4 Checksums of the reference build
-603: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of the reference build of {{ cfg.build_date }} th
-603: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of the reference build of {{ cfg.build_date }} th
-603: 16    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of the reference build of {{ cfg.build_date }} th
-609: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-609: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-609: 5.3,    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-609: 6.2    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
-611: 11.    | ## 11. Maintenance runbook
-613: 11.1    | ### 11.1 New revisions of the source datasets
-615: 1.    | 1. Update the revision of each changed dataset in `vlonto/vlonto/config.py` (`SOURCES`) and in the vn-legal pr
-616: 2.    | 2. Re-run the vn-legal data pipeline: clean and scope, split into articles, extract the validity map, build th
-617: 3.    | 3. Run `python -m vlonto.cli all` (section 5) and read `build/reports/kg_report.md`: all checks must pass and 
-617: 5    | 3. Run `python -m vlonto.cli all` (section 5) and read `build/reports/kg_report.md`: all checks must pass and 
-618: 4.    | 4. Compare `build/site_data/stats.json` with the previous release and explain every large change.
-619: 5.    | 5. Draw new spot-check samples for the edge types whose extraction rules or inputs changed, judge them and rec
-620: 6.    | 6. Re-check the licences of the dataset cards (`docs/licence_policy.md`) if a card changed.
-621: 7.    | 7. Rebuild the website data and this playbook (`bash scripts/build_pdf.sh --facts` without `REUSE_STORE`, `bas
-623: 11.2    | ### 11.2 Re-running the validity rules
-627: 1.    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
-627: 31    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
-628: 2.    | 2. Judge a fresh sample of relations and record the precision with the rule version.
-629: 3.    | 3. Set `VALIDITY_AS_OF` in `vlonto/vlonto/config.py` and rebuild VLOnto: every change event records the rule v
-630: 4.    | 4. Rebuild the retrieval service of the agent from the same map, so that the agent and VLOnto agree.
-632: 11.3    | ### 11.3 Releasing
-634: 1.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
-634: 4.6.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
-635: 2.    | 2. Rebuild the graph, the website data and the playbook; all checks must pass.
-636: 3.    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
-636: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
-636: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
-636: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
-637: 4.    | 4. Keep the ontology file of the previous version available; its version IRI must keep resolving.
-639: 12.    | ## 12. Limitations and roadmap
-641: 12.1    | ### 12.1 Limitations of the knowledge graph
-649: 12.2    | ### 12.2 Limitations of the website and this playbook
-652: 3    | - The 3D views were tested with software WebGL; large graphs can be slow on weak graphics hardware, which is w
-654: 8.3    | - The agent integration of section 8.3 is a design; only the knowledge-graph tools themselves were run.
-656: 12.3    | ### 12.3 Roadmap
-658: 1.    | 1. Close the validity gap: add official validity sources and consolidated texts as evidence, and measure recal
-659: 2.    | 2. Measure precision with larger, stratified samples and with legal review, starting with Q&A article labels a
-660: 3.    | 3. VLOnto v2: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
-660: 2:    | 3. VLOnto v2: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
-661: 4.    | 4. Resolve joint issuers that have no curated code.
-662: 5.    | 5. Publish the agent tools as an MCP server package and evaluate them in the agent's test set.
-663: 6.    | 6. Serve the RDF with content negotiation and a public SPARQL endpoint.
-738: 200    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
-738: 300    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
-738: 9    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
-752: 1.1    | **Fonts and libraries.** The fonts of the PDF and the website are under the SIL Open Font License 1.1 (licence
+52: 1    | {%- elif res.n_rows == 1 -%}1 row{%- else -%}{{ num(res.n_rows) }} rows{%- endif -%}
+60: 1.    | ## 1. Scope, audience and disclaimer
+62: 3    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
+62: 2.2    | VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from {{ n_src }} public datase
+65: 3.    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
+65: 3    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
+65: 4.2    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
+65: 3.    | **Court decisions join in v3.** {{ release }} is built from the {{ n_src }} thuvienphapluat.vn datasets only. 
+70: 2    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 3    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 4    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 5    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 6    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 7    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 8    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 9    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 10    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 11    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 12    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 1.1,    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+70: 12.    | **What it covers.** How to open the offline website and query the files (section 2), how the data flows from t
+76: 1.1    | ### 1.1 How to cite
+82: 2.    | ## 2. Quick start
+84: 2.1    | ### 2.1 Open the offline playground
+88: 1.    | 1. Clone the repository <https://github.com/tmquan/ViLeOn> or download it as a ZIP file.
+89: 2.    | 2. Double-click `site/index.html` in the repository folder: it opens the 3D ontology playground as a `file://`
+89: 3    | 2. Double-click `site/index.html` in the repository folder: it opens the 3D ontology playground as a `file://`
+90: 3.    | 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard{{ ", the question tr
+90: 9    | 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard{{ ", the question tr
+92: 12    | All scripts, fonts and data are inside the folder; the pages load no external resources. The site is checked w
+94: 2.2    | ### 2.2 Get the code and the data
+96: 3    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+96: 5    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+96: 5.1    | VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tm
+113: 10.4    | Sizes are those of {% if reissue %}the files of this release{% else %}the reference build of {{ cfg.build_date
+113: 9    | Sizes are those of {% if reissue %}the files of this release{% else %}the reference build of {{ cfg.build_date
+115: 2.3    | ### 2.3 Install the query libraries
+121: 2.6    | Run the examples in the build folder of a local build (`build/`, or `$VLONTO_BUILD`), which contains `kg/` and
+123: 2.4    | ### 2.4 SQL over the parquet tables with DuckDB
+133: 2.5    | ### 2.5 DataFrames with polars
+143: 2.6    | ### 2.6 SPARQL with pyoxigraph
+164: 7    | The build loaded the same dump into Oxigraph in {{ val.oxigraph.load_s }} s ({{ num(val.oxigraph.triples_loade
+166: 3.    | ## 3. Architecture
+177: 3.    | The court datasets {% for d in deferred %}[`{{ d }}`](https://huggingface.co/datasets/tmquan/{{ d }}){{ " and 
+180: 8    | **Processed corpus.** The vn-legal project (the data pipeline of the Vietnamese legal assistant, section 8) do
+180: 7    | **Processed corpus.** The vn-legal project (the data pipeline of the Vietnamese legal assistant, section 8) do
+190: 5    | **Knowledge-graph build.** `python -m vlonto.cli all` (section 5) resolves every reference to a document, arti
+192: 2.2    | **Outputs.** The parquet tables are the primary form (fast, columnar, with provenance columns); the RDF dump s
+194: 200    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
+194: 300    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
+194: 9    | **What is deliberately left out.** No article or document bodies, no Q&A or news text, no glossary definitions
+196: 4.    | ## 4. The ontology
+198: 2    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
+198: 6    | VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, {{ num(o.header.triples) }} triples) with {{ o.b
+200: 4.1    | ### 4.1 Modules
+202: 3    | Each term belongs to one of {{ o.modules | length }} thematic modules (annotation `vlo:module`); the 3D ontolo
+210: 4.2    | ### 4.2 Key classes
+225: 3    | **Judiciary terms (v3).** The judiciary module keeps its {{ jterms | length }} terms in the ontology, among th
+225: 3    | **Judiciary terms (v3).** The judiciary module keeps its {{ jterms | length }} terms in the ontology, among th
+228: 4.3    | ### 4.3 Key properties
+238: 4.4    | ### 4.4 Alignments
+240: 6    | VLOnto reuses established vocabularies through sub-class and sub-property axioms rather than redefining them: 
+250: 4.5    | ### 4.5 IRI scheme
+258: 3    | ["part, chapter, section, appendix", Md("`vlid:document/<doc_id>/chuong-iii/muc-3`"), "structure path"],
+269: 4.6    | ### 4.6 Versioning
+273: 5.    | ## 5. Building the knowledge graph
+275: 5.1    | ### 5.1 Prerequisites
+279: 5.2    | ### 5.2 Commands
+287: 3    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
+287: 1    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
+287: 3    | Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the bro
+293: 5.3    | ### 5.3 Steps and expected output
+296: 0    | [Md("`build`"), Md("`build/kg/*.parquet`, `build/kg_local/`"), num(st.documents) ~ " documents, " ~ num(st.art
+297: 0    | [Md("`export`"), Md("`build/rdf/vlonto-kg.nt.gz`"), num(f.export.triples_total) ~ " triples, " ~ size(f.export
+298: 1    | [Md("`core`"), Md("`build/rdf/vlonto-core.ttl`"), num(core.triples) ~ " triples, " ~ num(core.documents) ~ " d
+299: 0    | [Md("`validate`"), Md("`build/reports/validation.json`, `build/oxigraph/`"), (val.referential_integrity.checks
+300: 20    | [Md("`site`"), Md("`build/site_data/*.json`, `js/*.js`"), (f.manifest.files | length) ~ " bundles and twins, a
+306: 6.2    | Wall times are those of the reference build ({{ platform_name }}, {{ ref_date }}); `-` means the step reports 
+308: 5.4    | ### 5.4 Node and edge tables
+316: 6.    | ## 6. Validation
+318: 6.1    | ### 6.1 The {{ n_checks }} build checks
+326: 6.2    | ### 6.2 Reconciliation with the processed corpus
+334: 6.3    | ### 6.3 Integrity, RDF and SHACL/OWL-RL
+342: 6.4    | ### 6.4 Spot checks of extracted edges
+344: 6.1.    | For each edge type and resolution method, edges were drawn at random from the final build and judged by readin
+356: 95    | {% set n_s = sc.rows | map(attribute="checked") | max %}A sample of {{ n_s }} gives only coarse precision: wit
+358: 6.5    | ### 6.5 Precision of the validity relations
+360: 7    | The {{ num(st.change_events) }} change events come from the validity map of the vn-legal project (rules v7). O
+360: 95    | The {{ num(st.change_events) }} change events come from the validity map of the vn-legal project (rules v7). O
+371: 6.6    | ### 6.6 Known limits of the validation
+373: 7    | ![Validity classes of the {{ num(st.documents) }} documents as of {{ cfg.validity_as_of }} (validity rules v7)
+379: 12.    | The complete list of limitations is in section 12.
+381: 7.    | ## 7. Recipes
+383: 2.6,    | Each recipe answers one question twice: in SQL over the parquet tables (DuckDB) and in SPARQL over the RDF. Ev
+404: 7.1    | ### 7.1 What replaced an act?
+406: 10/2012/    | The Labour Code 10/2012/QH13 was replaced; the change event keeps the operative sentence of the new code as ev
+406: 13    | The Labour Code 10/2012/QH13 was replaced; the change event keeps the operative sentence of the new code as ev
+410: 7.2    | Use the kinds `replaced` and `repealed` for "no longer in force because of X", and `amended`, `partially_repea
+412: 7.2    | ### 7.2 Amendment history
+414: 31/2024/    | All change events that affect the Land Law 31/2024/QH15, oldest first:
+414: 15,    | All change events that affect the Land Law 31/2024/QH15, oldest first:
+418: 7.3    | ### 7.3 Legal-basis chain
+424: 2.6    | The browser subset returns no row here because a circular is outside it (section 2.6). Amending resolutions of
+426: 7.4    | ### 7.4 Articles most cited in Q&A answers
+428: 7.5    | Q&A article edges link a published legal Q&A to the article, clause or point that its answer cites (the evalua
+440: 9    | The most cited article is Article {{ top[1] }} of {{ top[0] }}{% if top_docs %} ({{ top_docs[0].title }}){% en
+442: 7.5    | ### 7.5 Q&As that cite an article
+444: 35    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
+444: 45/2019/    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
+444: 14    | The legal Q&A edges come from the evaluation labels of the vn-legal project. Q&As whose answer cites Article 3
+450: 7.6    | ### 7.6 Terms of a legal area
+456: 7.7    | ### 7.7 The playground examples
+464: 8.    | ## 8. Using VLOnto with the Vietnamese legal assistant agent
+466: 8.1    | ### 8.1 Where VLOnto fits
+468: 3.5    | The companion guide *Building a Vietnamese Legal Assistant Agent with NVIDIA NeMo Helix and Nemotron 3.5* buil
+470: 7    | The validity data of that service and the change events of VLOnto come from the same validity map (rules v7). 
+472: 1.    | 1. **Validity as published, typed data.** Each change event has its kind, effective date, evidence sentence an
+473: 2.    | 2. **The citation network around an article.** What an article cites, which documents cite it, and the legal b
+474: 3.    | 3. **Usage signals.** How many published Q&As cite an article, and which other articles they cite together wit
+476: 8.2    | ### 8.2 Three knowledge-graph tools
+490: 2012    | The first result is what the agent needs to answer a question asked under the 2012 code: the act is no longer 
+492: 8.3    | ### 8.3 Plugging the tools into the agent
+526: 11    | - **In the retrieval service.** `GET /validity/{doc_number}` and `check_validity` read the same relations, so 
+527: 45/2019/    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
+527: 14,    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
+527: 35    | - **In the answer audit.** The audit parses each citation (`[45/2019/QH14, Điều 35]`) and checks that the arti
+530: 8.4    | ### 8.4 Cautions
+533: 6.5    | - The change events are extracted from text with a precision of {{ vp.correct }}/{{ vp.sampled }} on a sample 
+536: 9.    | ## 9. The website and the 3D playgrounds
+536: 3    | ## 9. The website and the 3D playgrounds
+538: 3    | The website is a set of static pages generated from the build's data bundles. It is published at <https://tmqu
+538: 2.1    | The website is a set of static pages generated from the build's data bundles. It is published at <https://tmqu
+541: 3    | [Md("`index.html`"), "The start page: the 3D ontology playground, the ontology as a 3D graph: " ~ og.lengths.n
+541: 3    | [Md("`index.html`"), "The start page: the 3D ontology playground, the ontology as a 3D graph: " ~ og.lengths.n
+543: 3    | [Md("`ontology-3d.html`"), Md("Only a redirect to `index.html`, so that older links to the playground keep wor
+544: 3    | [Md("`network-3d.html`"), "The legal network: " ~ num(net.lengths.nodes) ~ " documents in 3D with the legal-fo
+544: 3    | [Md("`network-3d.html`"), "The legal network: " ~ num(net.lengths.nodes) ~ " documents in 3D with the legal-fo
+545: 7.7.    | [Md("`sparql.html`"), "A SPARQL editor that runs Oxigraph, compiled to WebAssembly, inside the page over the b
+549: 2.2    | [Md("`downloads.html`"), "The files that need no build (section 2.2): the ontology, the core Turtle subset, th
+549: 256    | [Md("`downloads.html`"), "The files that need no build (section 2.2): the ontology, the core Turtle subset, th
+556: 2    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
+556: 20    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
+556: 256    | **Offline use.** Every page is plain HTML with classic scripts: no ES modules, no `fetch`, no server. Data bun
+558: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
+558: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
+558: 3    | **3D views.** The 3D views use three.js and 3d-force-graph with text labels drawn as sprites. The legal-networ
+560: 10.    | ## 10. Reproducibility
+562: 10.1    | ### 10.1 Pinned tools and libraries
+573: 3    | ["three.js", ver("NPM_THREE"), "3D rendering"],
+574: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
+574: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
+574: 3    | ["3d-force-graph", ver("NPM_3D_FORCE_GRAPH"), "3D graphs"],
+575: 3    | ["three-spritetext", ver("NPM_THREE_SPRITETEXT"), "3D labels"],
+583: 2    | The fonts come from fixed commits of their repositories (Be Vietnam Pro, Noto Serif, Noto Sans Math, Noto Sans
+585: 10.2    | ### 10.2 Lock files
+594: 10.3    | ### 10.3 Deterministic build of this playbook
+596: 2    | The Markdown is generated, never edited by hand: `playbook.md.j2` + `data/facts.json` → `playbook.md` → pandoc
+598: 1.    | {{ code("bash scripts/build_pdf.sh --facts       # 1. gather facts (needs the KG build)
+599: 2.    | bash scripts/build_pdf.sh               # 2. Markdown, SVG figures, Typst, PDF, HTML
+600: 3.    | bash scripts/build_pdf.sh --check       # 3. check the PDF, rebuild it twice
+601: 4.    | bash scripts/build_pdf.sh --check-files # 4. printed sizes and sha256 vs the files
+601: 256    | bash scripts/build_pdf.sh --check-files # 4. printed sizes and sha256 vs the files
+604: 1    | `playbook/Makefile` offers the same steps as targets: `make -C playbook facts`, `pdf`, `check`, `check-files` 
+606: 256    | Typst runs with `--font-path typst/fonts --ignore-system-fonts --ignore-embedded-fonts`, so only the vendored 
+608: 10.4    | ### 10.4 Checksums of the reference build
+610: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
+610: 256    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
+610: 16    | `playbook/data/SHA256SUMS` records the sha256 of the outputs of {% if reissue %}this release ({{ cfg.build_dat
+616: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 256    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 5.3,    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
+616: 6.2    | The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these fi
+618: 11.    | ## 11. Maintenance runbook
+620: 11.1    | ### 11.1 New revisions of the source datasets
+622: 1.    | 1. Update the revision of each changed dataset in `vlonto/vlonto/config.py` (`SOURCES`) and in the vn-legal pr
+623: 2.    | 2. Re-run the vn-legal data pipeline: clean and scope, split into articles, extract the validity map, build th
+624: 3.    | 3. Run `python -m vlonto.cli all` (section 5) and read `build/reports/kg_report.md`: all checks must pass and 
+624: 5    | 3. Run `python -m vlonto.cli all` (section 5) and read `build/reports/kg_report.md`: all checks must pass and 
+625: 4.    | 4. Compare `build/site_data/stats.json` with the previous release and explain every large change.
+626: 5.    | 5. Draw new spot-check samples for the edge types whose extraction rules or inputs changed, judge them and rec
+627: 6.    | 6. Re-check the licences of the dataset cards (`docs/licence_policy.md`) if a card changed.
+628: 7.    | 7. Rebuild the website data and this playbook (`bash scripts/build_pdf.sh --facts` without `REUSE_STORE`, `bas
+630: 11.2    | ### 11.2 Re-running the validity rules
+634: 1.    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
+634: 31    | 1. Edit and re-run the rules there (`SAMPLE_SEED=31 $R/envs/data/bin/python $R/code/validity.py`, as in the gu
+635: 2.    | 2. Judge a fresh sample of relations and record the precision with the rule version.
+636: 3.    | 3. Set `VALIDITY_AS_OF` in `vlonto/vlonto/config.py` and rebuild VLOnto: every change event records the rule v
+637: 4.    | 4. Rebuild the retrieval service of the agent from the same map, so that the agent and VLOnto agree.
+639: 11.3    | ### 11.3 Releasing
+641: 1.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
+641: 4.6.    | 1. Set the version (`__version__`) and the release name (`RELEASE`, for example `{{ cfg.release }}`) in `vlont
+642: 2.    | 2. Rebuild the graph, the website data and the playbook; all checks must pass.
+643: 3.    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
+643: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
+643: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
+643: 256    | 3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's download
+644: 4.    | 4. Keep the ontology file of the previous version available; its version IRI must keep resolving.
+646: 12.    | ## 12. Limitations and roadmap
+648: 12.1    | ### 12.1 Limitations of the knowledge graph
+656: 12.2    | ### 12.2 Limitations of the website and this playbook
+659: 3    | - The 3D views were tested with software WebGL; large graphs can be slow on weak graphics hardware, which is w
+661: 8.3    | - The agent integration of section 8.3 is a design; only the knowledge-graph tools themselves were run.
+663: 12.3    | ### 12.3 Roadmap
+665: 1.    | 1. Close the validity gap: add official validity sources and consolidated texts as evidence, and measure recal
+666: 2.    | 2. Measure precision with larger, stratified samples and with legal review, starting with Q&A article labels a
+667: 3.    | 3. VLOnto v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
+667: 3:    | 3. VLOnto v3: add the court datasets{% for d in deferred %} `{{ d }}`{{ " and" if not loop.last else "" }}{% e
+668: 4.    | 4. Resolve joint issuers that have no curated code.
+669: 5.    | 5. Publish the agent tools as an MCP server package and evaluate them in the agent's test set.
+670: 6.    | 6. Serve the RDF with content negotiation and a public SPARQL endpoint.
+745: 200    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
+745: 300    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
+745: 9    | **What the outputs contain.** The tables, the RDF dumps and the website data hold metadata, titles, article an
+759: 1.1    | **Fonts and libraries.** The fonts of the PDF and the website are under the SIL Open Font License 1.1 (licence

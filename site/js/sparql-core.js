@@ -7,8 +7,8 @@
   'use strict';
   var VL = window.VL;
   var S = VL.Sparql = {};
-  var BASE_ID = 'https://tmquan.github.io/VLOnto/id/';
-  var BASE_ONTO = 'https://tmquan.github.io/VLOnto/ontology';
+  var BASE_ID = 'https://tmquan.github.io/ViLeOn/id/';
+  var BASE_ONTO = 'https://tmquan.github.io/ViLeOn/ontology';
   S.DATASETS = {
     core: { label: 'Core subset · vlonto-core.ttl', parts: [['vlonto_core_ttl', BASE_ID]] },
     ontology: { label: 'Ontology only · vlonto.ttl', parts: [['vlonto_ontology_ttl', BASE_ONTO]] },
@@ -22,30 +22,30 @@
   S.CONSTRUCT_EXAMPLES = [
     {
       id: 'c-land', title_en: 'Links of the 2024 Land Law', title_vi: 'Quan hệ của Luật Đất đai 2024',
-      query: 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+      query: 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
         'CONSTRUCT { ?a ?p ?b }\nWHERE {\n  ?land vlo:documentNumber "31/2024/QH15" .\n' +
         '  VALUES ?p { vlo:replaces vlo:amends vlo:repeals vlo:partiallyRepeals vlo:legalBasis vlo:cites }\n' +
         '  { ?land ?p ?b . BIND(?land AS ?a) }\n  UNION\n  { ?a ?p ?land . BIND(?land AS ?b) }\n}'
     },
     {
       id: 'c-codes', title_en: 'Codes and the acts that replaced them', title_vi: 'Các bộ luật và văn bản thay thế',
-      query: 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+      query: 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
         'CONSTRUCT { ?new vlo:replaces ?old }\nWHERE {\n  ?old a vlo:Code .\n  ?new vlo:replaces ?old .\n}'
     },
     {
       id: 'c-investment', title_en: 'Amendments of the 2020 Investment Law', title_vi: 'Các văn bản sửa đổi Luật Đầu tư 2020',
-      query: 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+      query: 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
         'CONSTRUCT { ?by vlo:amends ?law }\nWHERE {\n  ?law vlo:documentNumber "61/2020/QH14" .\n  ?by vlo:amends ?law .\n}'
     },
     {
       id: 'c-labour', title_en: 'Labour Codes and the codes that replaced them', title_vi: 'Các Bộ luật Lao động và bộ luật thay thế',
-      query: 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n' +
+      query: 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n' +
         'CONSTRUCT { ?new vlo:replaces ?old }\nWHERE {\n  ?new vlo:replaces ?old .\n  ?old vlo:title ?t .\n' +
         '  FILTER(CONTAINS(LCASE(STR(?t)), "lao động"))\n}'
     },
     {
       id: 'c-classes', title_en: 'Class hierarchy of legal documents (ontology)', title_vi: 'Cây lớp văn bản pháp luật (bản thể)',
-      query: 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
+      query: 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
         'CONSTRUCT { ?c rdfs:subClassOf ?super }\nWHERE {\n  ?c rdfs:subClassOf* vlo:LegalDocument .\n' +
         '  ?c rdfs:subClassOf ?super .\n  FILTER(isIRI(?super))\n}'
     }
@@ -195,7 +195,7 @@
     iris = iris.filter(function (x) { return /^https?:/.test(x); }).slice(0, 400);
     if (!iris.length) return out;
     var values = iris.map(function (x) { return '<' + x.replace(/[<>"{}|\\^`\s]/g, '') + '>'; }).join(' ');
-    var q = 'PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n' +
+    var q = 'PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n' +
       'SELECT ?s ?num ?title ?label ?pref ?lvi ?pvi ?type WHERE { VALUES ?s { ' + values + ' }\n' +
       ' OPTIONAL { ?s vlo:documentNumber ?num } OPTIONAL { ?s vlo:title ?title }\n' +
       ' OPTIONAL { ?s rdfs:label ?label FILTER(LANG(?label) = "en" || LANG(?label) = "") }\n' +

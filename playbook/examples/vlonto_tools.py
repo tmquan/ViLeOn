@@ -11,8 +11,8 @@ Three read-only functions over the VLOnto parquet tables (DuckDB, in process):
 
 Each function returns a plain dict; to_text() turns it into the short text an
 agent tool returns to the model. Co-citation is a usage signal, not a statement
-that two provisions are legally related. VLOnto v1 has no court decisions (they
-join in v2), so the usage signals come from the published Q&As.
+that two provisions are legally related. VLOnto v2 has no court decisions (they
+join in v3), so the usage signals come from the published Q&As.
 """
 import textwrap
 

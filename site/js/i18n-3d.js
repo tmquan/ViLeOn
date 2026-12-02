@@ -22,9 +22,9 @@
     'cols.panel': { en: 'Resize the details panel', vi: 'Đổi độ rộng khung chi tiết', k: 'ui' },
     /* ---- figure look of the three 3D views (js/paper3d.js, site v1.3): the title line, the monospace line of the
        layout's parameters (one language; English in envi, like the paper's figures) and the legend's path rows */
-    'fig.title.network': { en: 'VLOnto v1 legal network', vi: 'Mạng pháp lý VLOnto v1', k: 'pair' },
-    'fig.title.traces': { en: 'Traced answers in the VLOnto v1 legal network', vi: 'Truy vết câu trả lời trong mạng pháp lý VLOnto v1', k: 'pair' },
-    'fig.title.onto': { en: 'VLOnto v1 ontology', vi: 'Ontology VLOnto v1', k: 'pair' },
+    'fig.title.network': { en: 'VLOnto v2 legal network', vi: 'Mạng pháp lý VLOnto v2', k: 'pair' },
+    'fig.title.traces': { en: 'Traced answers in the VLOnto v2 legal network', vi: 'Truy vết câu trả lời trong mạng pháp lý VLOnto v2', k: 'pair' },
+    'fig.title.onto': { en: 'VLOnto v2 ontology', vi: 'Ontology VLOnto v2', k: 'pair' },
     'fig.params.network': { en: 'x, y: {algo} layout (seed {seed}) · z: legal rank', vi: 'x, y: bố cục {algo} (seed {seed}) · z: bậc hiệu lực pháp lý', k: 'text' },
     'fig.params.traces': { en: "x, y: {algo} layout (seed {seed}); provisions under their law, Q&A at their laws' centroid · z: legal rank, Q&A planes below", vi: 'x, y: bố cục {algo} (seed {seed}); điều khoản dưới văn bản, hỏi–đáp tại tâm các văn bản · z: bậc hiệu lực, các mặt hỏi–đáp bên dưới', k: 'text' },
     'fig.params.onto': { en: 'x, y: module bands, each class under its superclass (no randomness) · z: depth in the class hierarchy', vi: 'x, y: dải theo mô-đun, mỗi lớp dưới lớp cha (không ngẫu nhiên) · z: độ sâu trong cây lớp', k: 'text' },

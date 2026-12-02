@@ -1,26 +1,26 @@
 # VLOnto playbook
 
-*Build, validate, query and use the Vietnamese legal knowledge graph.* Release v1 (version 1.0.0), knowledge-graph build of 2026-11-12, document validity as of 2026-11-08. Author: tmquan.
+*Build, validate, query and use the Vietnamese legal knowledge graph.* Release v2 (version 2.0.0), knowledge-graph build of 2026-12-02, document validity as of 2026-11-08. Author: tmquan.
 
 Related paper: *Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it* (Bui and Tran Minh, 2026), [arXiv:2611.11426](https://arxiv.org/abs/2611.11426).
 
 ## 1. Scope, audience and disclaimer
 
-VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from four public datasets of Vietnamese legal material. In VLOnto v1 (version 1.0.0, this release), the graph connects 40,816 legal documents and their 436,309 articles (*Điều*) with the 15,035 dated events that replaced, amended or repealed them, with 99,038 legal-basis links and 268,563 citation links between documents, and with 109,543 published legal Q&As, 16,701 legal terms and 681 legal news items. The build writes 21 parquet tables, a full RDF dump of 6,963,753 triples and a browser-sized RDF subset of 49,846 triples. VLOnto is published as code and a website: the GitHub repository holds the build code, the ontology with SHACL shapes and documentation, a website with 3D playgrounds and a SPARQL playground, and this playbook. The data stays in the four source datasets, and the knowledge graph is built from them on your own machine (section 2.2).
+VLOnto is an OWL ontology of Vietnamese law and a knowledge graph built with it from four public datasets of Vietnamese legal material. In VLOnto v2 (version 2.0.0, this release), the graph connects 40,816 legal documents and their 436,309 articles (*Điều*) with the 15,035 dated events that replaced, amended or repealed them, with 99,038 legal-basis links and 268,563 citation links between documents, and with 109,543 published legal Q&As, 16,701 legal terms and 681 legal news items. The build writes 21 parquet tables, a full RDF dump of 6,963,753 triples and a browser-sized RDF subset of 49,846 triples. VLOnto is published as code and a website: the GitHub repository holds the build code, the ontology with SHACL shapes and documentation, a website with 3D playgrounds and a SPARQL playground, and this playbook. The data stays in the four source datasets, and the knowledge graph is built from them on your own machine (section 2.2).
 
-**Court decisions join in v2.** VLOnto v1 is built from the four thuvienphapluat.vn datasets only. The court datasets `anle-toaan-gov-vn` and `cbba-toaan-gov-vn` (court decisions and precedents, with the provisions they apply) are planned for VLOnto v2 (version 2.0.0); the judiciary classes and properties stay in the ontology with a scope note that says so (section 4.2). *Bản án, quyết định của Tòa án và án lệ sẽ được bổ sung trong VLOnto v2.*
+**Court decisions join in v3.** VLOnto v2 is built from the four thuvienphapluat.vn datasets only. The court datasets `anle-toaan-gov-vn` and `cbba-toaan-gov-vn` (court decisions and precedents, with the provisions they apply) are planned for VLOnto v3 (version 3.0.0); the judiciary classes and properties stay in the ontology with a scope note that says so (section 4.2). *Bản án, quyết định của Tòa án và án lệ sẽ được bổ sung trong VLOnto v3.*
 
 **Who this is for.** Engineers who build legal search, question answering or agents over Vietnamese law and need structured validity, citation and Q&A-usage data; legal-technology practitioners who want to query that data without building it; and maintainers who rebuild and release VLOnto. The playbook assumes working knowledge of Python and SQL; SPARQL and OWL are introduced where they are used.
 
 **What it covers.** How to open the offline website and query the files (section 2), how the data flows from the source datasets to the outputs of the build (section 3), the ontology (section 4), how to rebuild the graph (section 5) and how it was validated (section 6), query recipes with their real results (section 7), how to use VLOnto inside the Vietnamese legal assistant agent (section 8), the website (section 9), reproducibility and maintenance (sections 10 and 11) and the known limits (section 12). How to cite VLOnto is in section 1.1, and the references follow section 12. The appendices are generated from the ontology file, the data dictionary and the licence policy.
 
-**Where the numbers come from.** Every number in this playbook is read from the build reports of 2026-11-12 by `playbook/tools/gather_facts.py`, which also runs every query recipe and code example against that build and stores their output; `playbook/tools/render_md.py` then fills this text. No number is typed by hand, so a rebuild of the graph followed by a rebuild of the playbook updates all of them. All of them describe VLOnto v1 (1.0.0), this release.
+**Where the numbers come from.** Every number in this playbook is read from the build reports of 2026-11-12 by `playbook/tools/gather_facts.py`, which also runs every query recipe and code example against that build and stores their output; `playbook/tools/render_md.py` then fills this text. No number is typed by hand, so a rebuild of the graph followed by a rebuild of the playbook updates all of them. All of them describe VLOnto v2 (2.0.0), this release. VLOnto v2 (2.0.0) has the content of VLOnto v1 (1.0.0) under the identifier base `https://tmquan.github.io/ViLeOn/`: counts, timings, check results and query outputs are those of the build of 2026-11-12; identifiers, release stamps, file sizes and checksums are those of the files of this release.
 
 > **Not legal advice.** VLOnto is a research and engineering resource. It is not an official legal text and not legal advice. Its relations are extracted automatically from public sources and can be wrong; the validity of 28,660 of the 40,816 documents (70.2%) is unknown. Read the source document (every document, Q&A and term keeps its source URL) and ask a qualified Vietnamese lawyer before relying on any legal conclusion.
 
 ### 1.1 How to cite
 
-The approach is described in the paper *Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it* (Bui and Tran Minh, 2026, [arXiv:2611.11426](https://arxiv.org/abs/2611.11426); see References). Numbers in this playbook are computed from the VLOnto v1 (1.0.0) release and can differ from the paper's. Cite the paper with this BibTeX entry; the repository also has a `CITATION.cff` file:
+The approach is described in the paper *Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it* (Bui and Tran Minh, 2026, [arXiv:2611.11426](https://arxiv.org/abs/2611.11426); see References). Numbers in this playbook are computed from the VLOnto v2 (2.0.0) release and can differ from the paper's. Cite the paper with this BibTeX entry; the repository also has a `CITATION.cff` file:
 
 ```bibtex
 @misc{bui2026vietnamese,
@@ -39,9 +39,9 @@ The approach is described in the paper *Vietnamese Legal Ontology: Every legal a
 
 ### 2.1 Open the offline playground
 
-The website is published at <https://tmquan.github.io/VLOnto/>. It also runs from a folder on disk, without a server and without network access:
+The website is published at <https://tmquan.github.io/ViLeOn/>. It also runs from a folder on disk, without a server and without network access:
 
-1. Clone the repository <https://github.com/tmquan/VLOnto> or download it as a ZIP file.
+1. Clone the repository <https://github.com/tmquan/ViLeOn> or download it as a ZIP file.
 2. Double-click `site/index.html` in the repository folder: it opens the 3D ontology playground as a `file://` URL. The overview of VLOnto, with the key counts of the build, is `site/about.html`.
 3. The other pages are the legal-network playground, the SPARQL playground, the dashboard, the question traces, the ontology documentation, this playbook and the downloads page; section 9 lists every page with its file name.
 
@@ -49,7 +49,7 @@ All scripts, fonts and data are inside the folder; the pages load no external re
 
 ### 2.2 Get the code and the data
 
-VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tmquan/VLOnto> holds the build code (`vlonto/`), the corpus pipeline (`pipeline/`), the ontology (`ontology/`), this playbook (`playbook/`) and the website (`site/`), which GitHub Pages serves at <https://tmquan.github.io/VLOnto/>. The data comes from the four source datasets on Hugging Face (section 3): `python -m vlonto.cli all` builds the knowledge graph from them on your machine (section 5) and writes the parquet tables to `build/kg/` and the RDF dumps to `build/rdf/`. The build reads the processed corpus of the vn-legal project (section 5.1), which `pipeline/` produces from the source datasets (see `pipeline/README.md`). The ontology and the browser subset need no build: the website's downloads page offers them.
+VLOnto is published as code and a website, not as a data release. The GitHub repository <https://github.com/tmquan/ViLeOn> holds the build code (`vlonto/`), the corpus pipeline (`pipeline/`), the ontology (`ontology/`), this playbook (`playbook/`) and the website (`site/`), which GitHub Pages serves at <https://tmquan.github.io/ViLeOn/>. The data comes from the four source datasets on Hugging Face (section 3): `python -m vlonto.cli all` builds the knowledge graph from them on your machine (section 5) and writes the parquet tables to `build/kg/` and the RDF dumps to `build/rdf/`. The build reads the processed corpus of the vn-legal project (section 5.1), which `pipeline/` produces from the source datasets (see `pipeline/README.md`). The ontology and the browser subset need no build: the website's downloads page offers them.
 
 | File | Size | Where to get it |
 |:--------------------------------------|-------------:|:--------------------------------------------------------------|
@@ -60,9 +60,9 @@ VLOnto is published as code and a website, not as a data release. The GitHub rep
 | `ontology/vlonto.ttl` | 122 kB | repository, `ontology/`; downloads page |
 | `ontology/vlonto-shapes.ttl` | 13 kB | repository, `ontology/`; downloads page |
 | `ontology/vlonto-context.jsonld` | 7 kB | repository, `ontology/`; downloads page |
-| `ontology/vlonto.html` | 680 kB | repository, `ontology/`; the website's ontology page |
+| `ontology/vlonto.html` | 681 kB | repository, `ontology/`; the website's ontology page |
 
-Sizes are those of the reference build of 2026-11-12 (section 10.4). `rdf/vlonto-kg.nt.gz` is the whole graph as gzip-compressed N-Triples; `rdf/vlonto-core.ttl` is the subset the browser loads (section 9); `ontology/` holds the OWL ontology, its SHACL shapes, a JSON-LD context and the HTML documentation; `kg/` holds the tables documented in Appendix C. The downloads page also offers the website's JSON data, the licence policy, the attribution text, the figures and this playbook as PDF and Markdown. The local-only table `article_text` (436,309 rows of article text) is written for local use only and is never shared (Appendix D).
+Sizes are those of the files of this release (section 10.4). `rdf/vlonto-kg.nt.gz` is the whole graph as gzip-compressed N-Triples; `rdf/vlonto-core.ttl` is the subset the browser loads (section 9); `ontology/` holds the OWL ontology, its SHACL shapes, a JSON-LD context and the HTML documentation; `kg/` holds the tables documented in Appendix C. The downloads page also offers the website's JSON data, the licence policy, the attribution text, the figures and this playbook as PDF and Markdown. The local-only table `article_text` (436,309 rows of article text) is written for local use only and is never shared (Appendix D).
 
 ### 2.3 Install the query libraries
 
@@ -154,7 +154,7 @@ store.load(path="rdf/vlonto-core.ttl", format=RdfFormat.TURTLE)
 print(f"{len(store):,} triples")
 
 QUERY = """
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?number ?title WHERE {
   ?code a vlo:Code ; vlo:title ?title ; vlo:isInForce true .
   OPTIONAL { ?code vlo:documentNumber ?number }
@@ -207,7 +207,7 @@ The build loaded the same dump into Oxigraph in 8.0 s (6,963,753 triples). After
 
 ![Data flow: the four source datasets, the processed corpus of the vn-legal project, the knowledge-graph build, the tables and RDF dumps it writes, and their uses.](figures/architecture.svg)
 
-**Source datasets.** Four datasets published on Hugging Face by `tmquan` are the data home of VLOnto v1; each is at `https://huggingface.co/datasets/tmquan/<dataset>` (the names in the table are links), pinned to a fixed revision:
+**Source datasets.** Four datasets published on Hugging Face by `tmquan` are the data home of VLOnto v2; each is at `https://huggingface.co/datasets/tmquan/<dataset>` (the names in the table are links), pinned to a fixed revision:
 
 | Dataset | Content | Source | Revision | Licence |
 |:----------------------------|:----------------------|:------------------------------|:---------------|:---------------|
@@ -216,7 +216,7 @@ The build loaded the same dump into Oxigraph in 8.0 s (6,963,753 triples). After
 | [`thuvienphapluat-vn-tnpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-tnpl) | legal terminology | thuvienphapluat.vn/tnpl | `f94d1e24852f` | other |
 | [`thuvienphapluat-vn-vbpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl) | legal documents | thuvienphapluat.vn | `705ade585384` | cc-by-4.0 |
 
-The court datasets [`anle-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/anle-toaan-gov-vn) and [`cbba-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/cbba-toaan-gov-vn) are not read by VLOnto v1; they join in VLOnto v2.
+The court datasets [`anle-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/anle-toaan-gov-vn) and [`cbba-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/cbba-toaan-gov-vn) are not read by VLOnto v2; they join in VLOnto v3.
 
 **Processed corpus.** The vn-legal project (the data pipeline of the Vietnamese legal assistant, section 8) downloads the pinned revisions, cleans and scopes the documents, splits them into articles and extracts the validity map from the text of newer documents (validity rules v7). VLOnto reads its outputs instead of re-parsing the sources:
 
@@ -241,7 +241,7 @@ From the vbpl snapshot, 40,816 documents are in scope (the normative documents k
 
 ## 4. The ontology
 
-VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, 2,061 triples) with 47 classes, 46 object properties, 35 datatype properties, 3 annotation properties and 13 SKOS concept schemes. Every VLOnto term has an English and a Vietnamese label and an English definition (the completeness check of section 6), and 47 of the 131 terms also have a Vietnamese definition. Namespace: `https://tmquan.github.io/VLOnto/ontology#` (prefix `vlo:`); instances: `https://tmquan.github.io/VLOnto/id/` (prefix `vlid:`).
+VLOnto is an OWL 2 ontology in Turtle (`ontology/vlonto.ttl`, 2,061 triples) with 47 classes, 46 object properties, 35 datatype properties, 3 annotation properties and 13 SKOS concept schemes. Every VLOnto term has an English and a Vietnamese label and an English definition (the completeness check of section 6), and 47 of the 131 terms also have a Vietnamese definition. Namespace: `https://tmquan.github.io/ViLeOn/ontology#` (prefix `vlo:`); instances: `https://tmquan.github.io/ViLeOn/id/` (prefix `vlid:`).
 
 ### 4.1 Modules
 
@@ -256,7 +256,7 @@ Each term belongs to one of 11 thematic modules (annotation `vlo:module`); the 3
 | `agents` | chủ thể | Public authorities that issue documents or decide cases. | 3 | 1 | 1 |
 | `validity-change` | hiệu lực và thay đổi | Validity status of documents and the dated events that replace, amend, repeal or terminate them. | 3 | 16 | 10 |
 | `citation-basis` | trích dẫn và căn cứ | Legal-basis and citation links between legal resources and from other works to legal resources. | 0 | 5 | 0 |
-| `judiciary` | tư pháp | Court decisions, judgments, precedents and their classification. No data in VLOnto v1; populated from v2 (section 4.2). | 8 | 9 | 4 |
+| `judiciary` | tư pháp | Court decisions, judgments, precedents and their classification. No data in VLOnto v2; populated from v3 (section 4.2). | 8 | 9 | 4 |
 | `qa` | hỏi đáp pháp luật | Published legal questions and their answers. | 2 | 3 | 1 |
 | `terminology` | thuật ngữ | Legal terms organised as SKOS concepts. | 1 | 1 | 2 |
 | `news` | tin tức | Legal news and policy articles that mention legal documents. | 2 | 2 | 0 |
@@ -285,7 +285,7 @@ Each term belongs to one of 11 thematic modules (annotation `vlo:module`); the 3
 
 Documents are typed by 10 subclasses of `vlo:NormativeLegalDocument`, one per document type, each linked to its concept in the document-type scheme: `vlo:Constitution` (*Hiến pháp*), `vlo:Code` (*Bộ luật*), `vlo:Law` (*Luật*), `vlo:Ordinance` (*Pháp lệnh*), `vlo:Resolution` (*Nghị quyết*), `vlo:JointResolution` (*Nghị quyết liên tịch*), `vlo:Decree` (*Nghị định*), `vlo:Decision` (*Quyết định*), `vlo:Circular` (*Thông tư*), `vlo:JointCircular` (*Thông tư liên tịch*). Structural units: `vlo:Part`, `vlo:Chapter`, `vlo:Section` and `vlo:Appendix`.
 
-**Judiciary terms (v2).** The judiciary module keeps its 21 terms in the ontology, among them `vlo:CourtDecision`, `vlo:Judgment`, `vlo:CourtRuling`, `vlo:Precedent`, and the properties `vlo:decidedBy`, `vlo:appliesProvision` and `vlo:citesCase` (Appendix B.6). They, the module's concept schemes and the class `vlo:Court` carry a scope note in English and Vietnamese (26 terms, schemes and modules), which says that they are populated from VLOnto v2; the module's note reads: *The terms of this module are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no court data.* (*Các khái niệm của mô-đun này có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu tòa án.*)
+**Judiciary terms (v3).** The judiciary module keeps its 21 terms in the ontology, among them `vlo:CourtDecision`, `vlo:Judgment`, `vlo:CourtRuling`, `vlo:Precedent`, and the properties `vlo:decidedBy`, `vlo:appliesProvision` and `vlo:citesCase` (Appendix B.6). They, the module's concept schemes and the class `vlo:Court` carry a scope note in English and Vietnamese (26 terms, schemes and modules), which says that they are populated from VLOnto v3; the module's note reads: *The terms of this module are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no court data.* (*Các khái niệm của mô-đun này có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu tòa án.*)
 
 ### 4.3 Key properties
 
@@ -344,11 +344,11 @@ Instance IRIs are built from the source identifiers, so they are stable across r
 | area, issuer | `vlid:area/<slug>`, `vlid:issuer/<code>` | curated codes |
 | source, edge set, build | `vlid:source/<dataset>`, `vlid:edgeset/<name>` | provenance nodes |
 
-The namespaces are under the website address `https://tmquan.github.io/VLOnto/`. GitHub Pages serves static files without content negotiation, so a client that dereferences an IRI gets a web page or nothing, not RDF: load the Turtle file or the dump instead of dereferencing IRIs.
+The namespaces are under the website address `https://tmquan.github.io/ViLeOn/`. GitHub Pages serves static files without content negotiation, so a client that dereferences an IRI gets a web page or nothing, not RDF: load the Turtle file or the dump instead of dereferencing IRIs.
 
 ### 4.6 Versioning
 
-The ontology header carries `owl:versionInfo "1.0.0"`, `owl:versionIRI <https://tmquan.github.io/VLOnto/ontology/1.0.0>`, `owl:priorVersion <https://tmquan.github.io/VLOnto/ontology/0.1.0>`, `dcterms:created` and `dcterms:modified` (2026-11-12) and the licence `<https://creativecommons.org/licenses/by/4.0/>`. Release v1 is version 1.0.0 of the ontology and of the build. Every knowledge-graph build records the same version and its validity date (`vlo:softwareVersion` and `vlo:validityAsOf` on the build activity node). Proposed release policy for the repository, semantic versioning: a patch release changes labels, definitions or data only; a minor release adds classes or properties; a major release renames or removes terms or changes the IRI scheme. Each release keeps its version IRI, so data can state which version it conforms to.
+The ontology header carries `owl:versionInfo "2.0.0"`, `owl:versionIRI <https://tmquan.github.io/ViLeOn/ontology/2.0.0>`, `owl:priorVersion <https://tmquan.github.io/VLOnto/ontology/1.0.0>`, `dcterms:created` and `dcterms:modified` (2026-12-02) and the licence `<https://creativecommons.org/licenses/by/4.0/>`. Release v2 is version 2.0.0 of the ontology and of the build. Every knowledge-graph build records the same version and its validity date (`vlo:softwareVersion` and `vlo:validityAsOf` on the build activity node). Proposed release policy for the repository, semantic versioning: a patch release changes labels, definitions or data only; a minor release adds classes or properties; a major release renames or removes terms or changes the IRI scheme. Each release keeps its version IRI, so data can state which version it conforms to.
 
 ## 5. Building the knowledge graph
 
@@ -366,7 +366,9 @@ $V/envs/kg/bin/python -m vlonto.cli build          # or one step at a time
 $V/envs/kg/bin/python -m vlonto.cli report         # regenerate kg_report.md only
 ```
 
-Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the browser subset), `--no-article-text` (skip the local-only article text table) and `--with-article-text` (copy article text into the articles table; a licence decision before the tables are shared, Appendix D). `layout` recomputes only the 3D layout of the legal network. `--with-courts` (or `VLONTO_INCLUDE_COURTS=1`) also reads the court datasets; it is for the work on v2 and is not part of VLOnto v1.
+Options: `--workers N` (worker processes of the RDF export), `--core-max-rank N` (legal-force ranks in the browser subset), `--no-article-text` (skip the local-only article text table) and `--with-article-text` (copy article text into the articles table; a licence decision before the tables are shared, Appendix D). `layout` recomputes only the 3D layout of the legal network. `--with-courts` (or `VLONTO_INCLUDE_COURTS=1`) also reads the court datasets; it is for the work on v3 and is not part of VLOnto v2.
+
+**Tables of VLOnto v2.** VLOnto v2 (2.0.0) did not run `build` on the corpus again. `python -m vlonto.cli rebase --from-kg <kg folder of 1.0.0>` reads the tables of VLOnto v1, computes their IRI columns again with the identifier base of `config.py` (each value is checked against the earlier one), keeps every other value, writes the tables as `build` does and writes the data dictionary; `export`, `core` and `site` then run on these tables.
 
 ### 5.3 Steps and expected output
 
@@ -406,7 +408,7 @@ Wall times are those of the reference build (macOS, arm64, 2026-11-12); `-` mean
 | `news` | 681 | Legal news articles from htpl (no title or text). |
 | `edges_news_document` | 1,484 | News article -\> mentioned document. |
 | `news_categories` | 7 | News categories. |
-| `sources` | 4 | Source datasets of this build with revision, licence and policy (release v1: the four thuvienphapluat.vn datasets). |
+| `sources` | 4 | Source datasets of this build with revision, licence and policy (release v2: the four thuvienphapluat.vn datasets). |
 
 Every edge table keeps a `method` column (how the edge was found: `docnum-key`, `law-name-year`, `preamble-citation`, `answer-text-name` and so on) and, where the source has one, the raw reference as written, so that any edge can be traced and re-judged. The columns of every table are listed in Appendix C.
 
@@ -420,7 +422,7 @@ Every edge table keeps a `method` column (how the edge was found: `docnum-key`, 
 |-----:|:-------------------------------------------|:--------|:--------------------------------------------------------|
 | 1 | Ontology completeness (en+vi labels, en definition, module for every VLOnto term) | pass | `0 problems; terms by kind {'class': 47, 'object_property': 46, 'datatype_property': 35, 'annotation_property': 3}` |
 | 2 | Ontology has no dangling references | pass | `dangling=[]` |
-| 3 | Ontology release metadata (owl:versionInfo 1.0.0, owl:versionIRI https://tmquan.github.io/VLOnto/ontology/1.0.0, dcterms:modified = build date 2026-11-12) | pass | `versionInfo 1.0.0, versionIRI https://tmquan.github.io/VLOnto/ontology/1.0.0, priorVersion https://tmquan.github.io/VLOnto/ontology/0.1.0, modified 2026-11-12; dcterms:source 4 datasets (match: True); judiciary terms with a v2 scope note 26/26` |
+| 3 | Ontology release metadata (owl:versionInfo 2.0.0, owl:versionIRI https://tmquan.github.io/ViLeOn/ontology/2.0.0, dcterms:modified = build date 2026-12-02) | pass | `versionInfo 2.0.0, versionIRI https://tmquan.github.io/ViLeOn/ontology/2.0.0, priorVersion https://tmquan.github.io/VLOnto/ontology/1.0.0, modified 2026-12-02; dcterms:source 4 datasets (match: True); judiciary terms with a v3 scope note 26/26` |
 | 4 | ELI terms used by VLOnto exist in the ELI ontology | pass | `124 ELI terms defined; missing []` |
 | 5 | OWL-RL on fixtures (expected inferences present, planted disjointness and functional clash detected) | pass | `27 expected inferences, missing []; negative: 2 inconsistencies` |
 | 6 | SHACL on fixtures (positive conforms, all planted errors reported) | pass | `positive results 0; planted found ['bad-article:inDocument', 'bad-article:provisionNumber', 'bad-change:actingDocument', 'bad-change:evidenceText', 'bad-doc:documentType', 'bad-term:definition'], missed []` |
@@ -432,11 +434,11 @@ Every edge table keeps a `method` column (how the edge was found: `docnum-key`, 
 | 12 | Every VLOnto instance IRI used as an object is typed in the dump | pass | `312,524 object IRIs, 0 untyped` |
 | 13 | SHACL on a stratified sample of the KG (up to 150 nodes per class or kind) | pass | `3,066 nodes / 42,857 triples; violations 0` |
 | 14 | OWL-RL closure of the KG sample is consistent | pass | `25,681 -> 91,886 triples; inconsistencies 0, sameAs between distinct nodes 0` |
-| 15 | Release v1 scope: no court data (no court table, no court/decision/precedent node, no court-source statement); sources = the 4 thuvienphapluat datasets | pass | `court tables present []; typed court nodes in RDF {'Court': 0, 'CourtDecision': 0, 'Judgment': 0, 'CourtRuling': 0, 'Precedent': 0, 'JudicialDocument': 0}; dump lines mentioning court IRIs or court sources 0; source datasets ['thuvienphapluat-vn-vbpl', 'thuvienphapluat-vn-hdpl', 'thuvienphapluat-vn-tnpl', 'thuvienphapluat-vn-htpl']` |
+| 15 | Release v2 scope: no court data (no court table, no court/decision/precedent node, no court-source statement); sources = the 4 thuvienphapluat datasets | pass | `court tables present []; typed court nodes in RDF {'Court': 0, 'CourtDecision': 0, 'Judgment': 0, 'CourtRuling': 0, 'Precedent': 0, 'JudicialDocument': 0}; dump lines mentioning court IRIs or court sources 0; source datasets ['thuvienphapluat-vn-vbpl', 'thuvienphapluat-vn-hdpl', 'thuvienphapluat-vn-tnpl', 'thuvienphapluat-vn-htpl']` |
 | 16 | Spot checks: 10 random edges per edge type read and judged (criterion: at least 8 correct per 10 for every edge type) | pass | `127/130 judged correct, 1 judged wrong, 2 not verifiable from the record; edge types below the criterion: []` |
 | 17 | Site bundles within 20 MB, each with a file:// .js twin | pass | `15 files, 9 js twins, over 20 MB: []` |
 | 18 | 0 non-NFC strings in every published output (Unicode NFC) | pass | `0 non-NFC strings in 47 files {'kg': 21, 'rdf': 2, 'site_data': 16, 'ontology': 4, 'docs': 4}; kg_report.md and checks.json are written in NFC by the report step` |
-| 19 | No link to a VLOnto Hugging Face dataset or Space in any published output (release = GitHub repository + website) | pass | `49 files scanned; forbidden hits: links to a Hugging Face VLOnto dataset 0, links to a Space 0, Space path segments 0, wording that calls a VLOnto document a card 0; kept: 44 links to the tmquan source datasets on Hugging Face (4 sources of this build, 2 planned for v2), 7 to the GitHub repository, 7 to the paper (arXiv:2611.11426)` |
+| 19 | No link to a VLOnto Hugging Face dataset or Space in any published output (release = GitHub repository + website) | pass | `49 files scanned; forbidden hits: links to a Hugging Face VLOnto dataset 0, links to a Space 0, Space path segments 0, wording that calls a VLOnto document a card 0; kept: 44 links to the tmquan source datasets on Hugging Face (4 sources of this build, 2 planned for v3), 7 to the GitHub repository, 7 to the paper (arXiv:2611.11426)` |
 | 20 | No absolute build-machine path or host name in any published output (paths relative to the VLOnto root) | pass | `49 files scanned; build-node home paths 0, build-node host names 0, macOS home paths 0` |
 
 ### 6.2 Reconciliation with the processed corpus
@@ -529,7 +531,7 @@ The complete list of limitations is in section 12.
 
 ## 7. Recipes
 
-Each recipe answers one question twice: in SQL over the parquet tables (DuckDB) and in SPARQL over the RDF. Every query below was run against the build of 2026-11-12; the outputs are printed as they were returned (long results are cut to their first rows). The SQL runs in the folder that contains `kg/`; the SPARQL runs on the full dump loaded as in section 2.6, and the row count on the browser subset is given where the subset can answer.
+Each recipe answers one question twice: in SQL over the parquet tables (DuckDB) and in SPARQL over the RDF. Every query below was run against the build of 2026-11-12; the outputs are printed as they were returned, with the identifiers of this release (long results are cut to their first rows). The SQL runs in the folder that contains `kg/`; the SPARQL runs on the full dump loaded as in section 2.6, and the row count on the browser subset is given where the subset can answer.
 
 ### 7.1 What replaced an act?
 
@@ -560,7 +562,7 @@ Output (1 row):
 SPARQL (`playbook/recipes/r1_replaced_by.rq`):
 
 ```sparql
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 # What replaced the Labour Code 10/2012/QH13?
 SELECT ?number ?date ?evidence WHERE {
   ?old vlo:documentNumber "10/2012/QH13" .
@@ -618,7 +620,7 @@ Output (8 rows):
 SPARQL (`playbook/recipes/r2_amendment_history.rq`):
 
 ```sparql
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Amendment history of the Land Law 31/2024/QH15
 SELECT ?date ?number ?kind WHERE {
@@ -696,7 +698,7 @@ Output (first 12 of 16 rows):
 SPARQL (`playbook/recipes/r3_legal_basis_chain.rq`):
 
 ```sparql
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 # Every document reachable from 99/2025/TT-BTC by vlo:legalBasis (any depth)
 SELECT DISTINCT ?number ?title WHERE {
   ?doc vlo:documentNumber "99/2025/TT-BTC" ;
@@ -761,7 +763,7 @@ Output (10 rows):
 SPARQL (`playbook/recipes/r4_qa_articles.rq`):
 
 ```sparql
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # Articles cited by the most Q&A answers; a clause or point target is
 # rolled up to its article with vlo:isPartOf*.
@@ -839,11 +841,11 @@ Output (12 rows):
 SPARQL (`playbook/recipes/r5_qa_citing_article.rq`):
 
 ```sparql
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 # Q&As whose answer cites Article 35 of 45/2019/QH14 or one of its
 # clauses or points (newest first)
 SELECT DISTINCT ?id ?date WHERE {
-  BIND (<https://tmquan.github.io/VLOnto/id/document/333670/dieu-35> AS ?art)
+  BIND (<https://tmquan.github.io/ViLeOn/id/document/333670/dieu-35> AS ?art)
   ?target vlo:isPartOf* ?art .
   ?answer vlo:answerCitesProvision ?target .
   ?question vlo:hasAnswer ?answer ;
@@ -902,7 +904,7 @@ Output (first 10 of 246 rows):
 SPARQL (`playbook/recipes/r6_terms_of_area.rq`):
 
 ```sparql
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Legal terms of the area labelled 'Labour and wages' (vi, en)
 SELECT ?vi ?en WHERE {
@@ -940,7 +942,7 @@ The SPARQL playground of the website offers 10 bilingual example queries, all ru
 | Laws that cite the Civil Code 2015 | 22 | vlid:document/621341 · Luật Công nghiệp công nghệ số |
 | Change events by kind | 5 | amended · 257 |
 | Documents issued by the Standing Committee of the National Assembly | 2 | PL · 145 |
-| Superclasses of a Law (ontology) | 4 | vlo:LegalDocument |
+| Superclasses of a Law (ontology) | 4 | http://data.europa.eu/eli/ontology\#LegalResource |
 | Source datasets and licences | 4 | tmquan/thuvienphapluat-vn-vbpl · 705ade585384108ded5fc30f40a06fe110bdff22 · cc-by-4.0 |
 
 ## 8. Using VLOnto with the Vietnamese legal assistant agent
@@ -973,8 +975,8 @@ Three read-only functions over the VLOnto parquet tables (DuckDB, in process):
 
 Each function returns a plain dict; to_text() turns it into the short text an
 agent tool returns to the model. Co-citation is a usage signal, not a statement
-that two provisions are legally related. VLOnto v1 has no court decisions (they
-join in v2), so the usage signals come from the published Q&As.
+that two provisions are legally related. VLOnto v2 has no court decisions (they
+join in v3), so the usage signals come from the published Q&As.
 """
 import textwrap
 
@@ -1243,7 +1245,7 @@ if __name__ == "__main__":
 
 ## 9. The website and the 3D playgrounds
 
-The website is a set of static pages generated from the build's data bundles. It is published at <https://tmquan.github.io/VLOnto/>, which opens the 3D ontology playground, and it also opens from disk (section 2.1).
+The website is a set of static pages generated from the build's data bundles. It is published at <https://tmquan.github.io/ViLeOn/>, which opens the 3D ontology playground, and it also opens from disk (section 2.1).
 
 | Page | What it shows | Data |
 |:----------------------|:----------------------------------------------------------------|:---------------------------|
@@ -1321,17 +1323,17 @@ Typst runs with `--font-path typst/fonts --ignore-system-fonts --ignore-embedded
 
 ### 10.4 Checksums of the reference build
 
-`playbook/data/SHA256SUMS` records the sha256 of the outputs of the reference build of 2026-11-12 that this playbook describes: the tables and RDF dumps (paths relative to the build folder) and the ontology files (relative to the repository). The first 16 hexadecimal digits are:
+`playbook/data/SHA256SUMS` records the sha256 of the outputs of this release (2026-12-02) that this playbook describes: the tables and RDF dumps (paths relative to the build folder) and the ontology files (relative to the repository). The first 16 hexadecimal digits are:
 
 | File | Size | sha256 (prefix) |
 |:-----------------------------------------------------------|------------------:|:------------------------------------|
-| `kg/areas.parquet` | 7 kB | `d2991b4c9328458f` |
-| `kg/articles.parquet` | 9.3 MB | `1b4f587a82a88dc6` |
-| `kg/changes.parquet` | 1.3 MB | `8ac8c354d628c083` |
-| `kg/data_dictionary.json` | 29 kB | `a1cebf64f35c5dbd` |
-| `kg/data_dictionary.md` | 15 kB | `1694da8bdfdd485d` |
+| `kg/areas.parquet` | 7 kB | `5c07b1b75820f2f3` |
+| `kg/articles.parquet` | 9.3 MB | `ff7cb09754903dea` |
+| `kg/changes.parquet` | 1.3 MB | `01977356e7b0925d` |
+| `kg/data_dictionary.json` | 29 kB | `fa0db3a846fec69c` |
+| `kg/data_dictionary.md` | 15 kB | `6a15ebf0d8026d81` |
 | `kg/doc_types.parquet` | 3 kB | `4492320fcc76b562` |
-| `kg/documents.parquet` | 4.9 MB | `9fa21cf00c273965` |
+| `kg/documents.parquet` | 4.9 MB | `b1b0785018946538` |
 | `kg/edges_change.parquet` | 230 kB | `6c020502418fe78e` |
 | `kg/edges_citation.parquet` | 3.1 MB | `680a38acc145bbd4` |
 | `kg/edges_legal_basis.parquet` | 667 kB | `f243d3f950ca9e75` |
@@ -1339,23 +1341,23 @@ Typst runs with `--font-path typst/fonts --ignore-system-fonts --ignore-embedded
 | `kg/edges_qa_article.parquet` | 461 kB | `12afaab65c4a4640` |
 | `kg/edges_qa_document.parquet` | 806 kB | `8844ff35b0e289f3` |
 | `kg/edges_term_related.parquet` | 75 kB | `b8d838592da46701` |
-| `kg/issuers.parquet` | 7 kB | `93504e8c6f7326c5` |
+| `kg/issuers.parquet` | 7 kB | `4d20ebd3a7c2a2df` |
 | `kg/legal_force_ranks.parquet` | 3 kB | `ffe962e40c5851c9` |
-| `kg/news.parquet` | 31 kB | `6696aed7dc3fe639` |
-| `kg/news_categories.parquet` | 3 kB | `0fa3a472c5b03aa1` |
-| `kg/provisions_ref.parquet` | 1.0 MB | `4f310ecb270f06de` |
-| `kg/qas.parquet` | 3.9 MB | `c412cf700967d0e4` |
-| `kg/sources.parquet` | 5 kB | `04bd4d6ee590815c` |
-| `kg/structure.parquet` | 1.6 MB | `392381bc225cfbf8` |
-| `kg/terms.parquet` | 481 kB | `9a4a119e87567e5e` |
-| `ontology/vlonto-context.jsonld` | 7 kB | `a7d3f1b413e398a9` |
-| `ontology/vlonto-shapes.ttl` | 13 kB | `8aec3dc3d0462985` |
-| `ontology/vlonto.html` | 680 kB | `b57be5456912b0c5` |
-| `ontology/vlonto.ttl` | 122 kB | `5c49e90eac33eb0d` |
-| `rdf/vlonto-core.ttl` | 2.6 MB | `b7c503b0dc5cbd36` |
-| `rdf/vlonto-kg.nt.gz` | 48.2 MB | `781db886ced8468d` |
+| `kg/news.parquet` | 31 kB | `607ac9a9b683b304` |
+| `kg/news_categories.parquet` | 3 kB | `a06ef19e6fffef29` |
+| `kg/provisions_ref.parquet` | 1.0 MB | `3f813beee77e800e` |
+| `kg/qas.parquet` | 3.9 MB | `757082364fbb9c92` |
+| `kg/sources.parquet` | 5 kB | `ca7cf509228b5855` |
+| `kg/structure.parquet` | 1.6 MB | `96c10cdd5d14dbfe` |
+| `kg/terms.parquet` | 481 kB | `c69c54d57b20cfe9` |
+| `ontology/vlonto-context.jsonld` | 7 kB | `b17f038f1956bd19` |
+| `ontology/vlonto-shapes.ttl` | 13 kB | `0359e22c4eb4e5d9` |
+| `ontology/vlonto.html` | 681 kB | `919cdb04adcfdc54` |
+| `ontology/vlonto.ttl` | 122 kB | `e56fb3fbbb2eed96` |
+| `rdf/vlonto-core.ttl` | 2.6 MB | `ec1c55520f59c6ab` |
+| `rdf/vlonto-kg.nt.gz` | 48.2 MB | `85296a88a118c69f` |
 
-The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these files; check a download with `sha256sum` against this list. `bash scripts/build_pdf.sh --check-files` (`playbook/tools/check_files.py`) compares every size and sha256 printed in this playbook, and the triple counts of section 5.3, with the files of the build folder, the repository and the downloads page. A local rebuild is checked by its counts (section 6.2) rather than by these bytes: byte equality of rebuilt tables and dumps is not tested.
+The ontology files, `rdf/vlonto-core.ttl` and the data dictionary on the website's downloads page are these files; check a download with `sha256sum` against this list. `bash scripts/build_pdf.sh --check-files` (`playbook/tools/check_files.py`) compares every size and sha256 printed in this playbook, and the triple counts of section 5.3, with the files of the build folder, the repository and the downloads page. A local rebuild is checked by its counts (section 6.2) rather than by these bytes: byte equality of rebuilt tables and dumps is not tested. The size and checksum of `rdf/vlonto-kg.nt.gz` are those of the file that the export of 2026-12-02 wrote; another export of the same tables has the same triples with other blank-node labels, so its bytes differ.
 
 ## 11. Maintenance runbook
 
@@ -1380,9 +1382,9 @@ The validity map belongs to the vn-legal project (`$R/data/validity/relations.pa
 
 ### 11.3 Releasing
 
-1. Set the version (`__version__`) and the release name (`RELEASE`, for example `v1`) in `vlonto/vlonto/__init__.py` and `BUILD_DATE` in `vlonto/vlonto/config.py` (or `VLONTO_BUILD_DATE`); update `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion` and `dcterms:modified` in `ontology/vlonto.ttl` following the policy of section 4.6.
+1. Set the version (`__version__`) and the release name (`RELEASE`, for example `v2`) in `vlonto/vlonto/__init__.py` and `BUILD_DATE` in `vlonto/vlonto/config.py` (or `VLONTO_BUILD_DATE`); update `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion` and `dcterms:modified` in `ontology/vlonto.ttl` following the policy of section 4.6.
 2. Rebuild the graph, the website data and the playbook; all checks must pass.
-3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's downloads folder and its `SHA256SUMS.txt` (the GitHub Pages workflow checks that list with `sha256sum -c`), run `bash scripts/build_pdf.sh --check-files`, push the repository to <https://github.com/tmquan/VLOnto> so that GitHub Pages publishes the website at <https://tmquan.github.io/VLOnto/>, and tag the repository with the release name (`v1`). No data is uploaded: the source datasets stay the data home, and users build the knowledge graph locally.
+3. Regenerate `playbook/data/SHA256SUMS` (`bash scripts/build_pdf.sh --facts`), refresh the website's downloads folder and its `SHA256SUMS.txt` (the GitHub Pages workflow checks that list with `sha256sum -c`), run `bash scripts/build_pdf.sh --check-files`, push the repository to <https://github.com/tmquan/ViLeOn> so that GitHub Pages publishes the website at <https://tmquan.github.io/ViLeOn/>, and tag the repository with the release name (`v2`). No data is uploaded: the source datasets stay the data home, and users build the knowledge graph locally.
 4. Keep the ontology file of the previous version available; its version IRI must keep resolving.
 
 ## 12. Limitations and roadmap
@@ -1412,7 +1414,7 @@ From the build report of 2026-11-12:
 
 1. Close the validity gap: add official validity sources and consolidated texts as evidence, and measure recall of the change events.
 2. Measure precision with larger, stratified samples and with legal review, starting with Q&A article labels and legal-basis links.
-3. VLOnto v2: add the court datasets `anle-toaan-gov-vn` and `cbba-toaan-gov-vn` (court decisions, precedents and the provisions they apply).
+3. VLOnto v3: add the court datasets `anle-toaan-gov-vn` and `cbba-toaan-gov-vn` (court decisions, precedents and the provisions they apply).
 4. Resolve joint issuers that have no curated code.
 5. Publish the agent tools as an MCP server package and evaluate them in the agent's test set.
 6. Serve the RDF with content negotiation and a public SPARQL endpoint.
@@ -1425,8 +1427,8 @@ From the build report of 2026-11-12:
 
 | Prefix | Namespace |
 |:------------------|:------------------------------------------------------------------------------------------------|
-| `vlo:` | `https://tmquan.github.io/VLOnto/ontology#` |
-| `vlid:` | `https://tmquan.github.io/VLOnto/id/` |
+| `vlo:` | `https://tmquan.github.io/ViLeOn/ontology#` |
+| `vlid:` | `https://tmquan.github.io/ViLeOn/id/` |
 | `eli:` | `http://data.europa.eu/eli/ontology#` |
 | `skos:` | `http://www.w3.org/2004/02/skos/core#` |
 | `dcterms:` | `http://purl.org/dc/terms/` |
@@ -1441,7 +1443,7 @@ From the build report of 2026-11-12:
 
 ## Appendix B. Ontology reference
 
-Generated from `ontology/vlonto.ttl` (version 1.0.0, 2,061 triples): every class, property and concept scheme of VLOnto by module, with its English and Vietnamese labels, its axioms, its English definition and, where it has one, its English scope note.
+Generated from `ontology/vlonto.ttl` (version 2.0.0, 2,061 triples): every class, property and concept scheme of VLOnto by module, with its English and Vietnamese labels, its axioms, its English definition and, where it has one, its English scope note.
 
 ### B.1 Module documents (*văn bản*)
 
@@ -1506,7 +1508,7 @@ Public authorities that issue documents or decide cases.
 
 **Classes**
 
-- **`vlo:Court`** · Court · *Tòa án*. Subclass of `vlo:PublicAuthority`. A people's court or military court that decides cases; identified by its official name, for example Tòa án nhân dân tỉnh Cà Mau. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
+- **`vlo:Court`** · Court · *Tòa án*. Subclass of `vlo:PublicAuthority`. A people's court or military court that decides cases; identified by its official name, for example Tòa án nhân dân tỉnh Cà Mau. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
 - **`vlo:IssuingBody`** · Issuing body · *Cơ quan ban hành*. Subclass of `vlo:PublicAuthority`. A public authority that issues legal documents, identified in the knowledge graph by the issuer code used in document numbers (for example BTC for the Ministry of Finance).
 - **`vlo:PublicAuthority`** · Public authority · *Cơ quan nhà nước*. Subclass of `org:Organization`. A state organisation or office holder acting for the State, such as the National Assembly, the Government, a ministry, the Prime Minister or a court.
 
@@ -1583,43 +1585,43 @@ Legal-basis and citation links between legal resources and from other works to l
 
 ### B.6 Module judiciary (*tư pháp*)
 
-Court decisions, judgments, precedents and their classification. *The terms of this module are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no court data.* (*Các khái niệm của mô-đun này có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu tòa án.*)
+Court decisions, judgments, precedents and their classification. *The terms of this module are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no court data.* (*Các khái niệm của mô-đun này có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu tòa án.*)
 
 **Classes**
 
-- **`vlo:CaseCategory`** · Case category · *Loại vụ việc*. Subclass of `skos:Concept`. The legal domain of a case: civil, criminal, administrative, commercial, labour, marriage and family, bankruptcy or economic. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
-- **`vlo:CourtDecision`** · Court decision · *Bản án, quyết định của Tòa án*. Subclass of `vlo:JudicialDocument`; disjoint with `vlo:Precedent`. A judgment or ruling issued by a court in a specific case, identified by its decision number (for example 38/2021/DS-PT), court and date. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:CourtLevel`** · Court level · *Cấp Tòa án*. Subclass of `skos:Concept`. The level of a court in the court system: supreme, high, provincial, district or military. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
-- **`vlo:CourtRuling`** · Court ruling · *Quyết định của Tòa án*. Subclass of `vlo:CourtDecision`. A decision of a court other than a judgment, for example recognising the parties' agreement or suspending a case. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:InstanceLevel`** · Instance level · *Cấp xét xử*. Subclass of `skos:Concept`. The procedural stage at which a decision is made: first instance, appeal, cassation review or retrial review. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
-- **`vlo:Judgment`** · Judgment · *Bản án*. Subclass of `vlo:CourtDecision`; disjoint with `vlo:CourtRuling`. A court decision that settles a case on its merits after a hearing (first instance, appeal, cassation or retrial). *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:JudicialDocument`** · Judicial document · *Văn bản của Tòa án*. Subclass of `schema:CreativeWork`; disjoint with `vlo:LegalDocument`. A document produced in the judicial system: a court decision in a case or a published case-law precedent. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:Precedent`** · Precedent · *Án lệ*. Subclass of `vlo:JudicialDocument`. Reasoning or a ruling in a court decision that the Council of Judges of the Supreme People's Court has selected and the Chief Justice has published as a precedent for courts to follow; identified by its number, for example 04/2016/AL. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
+- **`vlo:CaseCategory`** · Case category · *Loại vụ việc*. Subclass of `skos:Concept`. The legal domain of a case: civil, criminal, administrative, commercial, labour, marriage and family, bankruptcy or economic. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
+- **`vlo:CourtDecision`** · Court decision · *Bản án, quyết định của Tòa án*. Subclass of `vlo:JudicialDocument`; disjoint with `vlo:Precedent`. A judgment or ruling issued by a court in a specific case, identified by its decision number (for example 38/2021/DS-PT), court and date. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:CourtLevel`** · Court level · *Cấp Tòa án*. Subclass of `skos:Concept`. The level of a court in the court system: supreme, high, provincial, district or military. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
+- **`vlo:CourtRuling`** · Court ruling · *Quyết định của Tòa án*. Subclass of `vlo:CourtDecision`. A decision of a court other than a judgment, for example recognising the parties' agreement or suspending a case. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:InstanceLevel`** · Instance level · *Cấp xét xử*. Subclass of `skos:Concept`. The procedural stage at which a decision is made: first instance, appeal, cassation review or retrial review. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
+- **`vlo:Judgment`** · Judgment · *Bản án*. Subclass of `vlo:CourtDecision`; disjoint with `vlo:CourtRuling`. A court decision that settles a case on its merits after a hearing (first instance, appeal, cassation or retrial). *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:JudicialDocument`** · Judicial document · *Văn bản của Tòa án*. Subclass of `schema:CreativeWork`; disjoint with `vlo:LegalDocument`. A document produced in the judicial system: a court decision in a case or a published case-law precedent. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:Precedent`** · Precedent · *Án lệ*. Subclass of `vlo:JudicialDocument`. Reasoning or a ruling in a court decision that the Council of Judges of the Supreme People's Court has selected and the Chief Justice has published as a precedent for courts to follow; identified by its number, for example 04/2016/AL. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
 
 **Object properties**
 
-- **`vlo:appliesDocument`** · applies document · *áp dụng văn bản*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:LegalDocument`. A court decision cites a legal document as a whole, or a provision of it that is not available as an article node. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:appliesPrecedent`** · applies precedent · *áp dụng án lệ*. Sub-property of `vlo:citesCase`; domain `vlo:JudicialDocument`; range `vlo:Precedent`. A court decision cites a precedent by its number. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:appliesProvision`** · applies provision · *áp dụng điều khoản*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:Provision`. A court decision cites an article, clause or point of a legal document as applied or relied on. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:caseCategory`** · case category · *loại vụ việc*. domain `vlo:JudicialDocument`; range `vlo:CaseCategory`. The legal domain of the case decided or of the precedent. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:citesCase`** · cites case · *viện dẫn bản án*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:JudicialDocument`. A court decision refers to another court decision (for example the first-instance judgment under appeal) or to a precedent. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:courtLevel`** · court level · *cấp Tòa án*. range `vlo:CourtLevel`. The level of the court that issued a decision, or of a court. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:decidedBy`** · decided by · *Tòa án ban hành*. Sub-property of `dcterms:creator`; domain `vlo:CourtDecision`; range `vlo:Court`. The court that issued a court decision. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:instanceLevel`** · instance level · *cấp xét xử*. domain `vlo:CourtDecision`; range `vlo:InstanceLevel`. The procedural stage at which a court decision was made. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:selectedFrom`** · selected from · *được lựa chọn từ*. Sub-property of `prov:wasDerivedFrom`; domain `vlo:Precedent`; range `vlo:CourtDecision`. The court decision whose reasoning or ruling was selected as the precedent. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
+- **`vlo:appliesDocument`** · applies document · *áp dụng văn bản*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:LegalDocument`. A court decision cites a legal document as a whole, or a provision of it that is not available as an article node. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:appliesPrecedent`** · applies precedent · *áp dụng án lệ*. Sub-property of `vlo:citesCase`; domain `vlo:JudicialDocument`; range `vlo:Precedent`. A court decision cites a precedent by its number. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:appliesProvision`** · applies provision · *áp dụng điều khoản*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:Provision`. A court decision cites an article, clause or point of a legal document as applied or relied on. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:caseCategory`** · case category · *loại vụ việc*. domain `vlo:JudicialDocument`; range `vlo:CaseCategory`. The legal domain of the case decided or of the precedent. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:citesCase`** · cites case · *viện dẫn bản án*. Sub-property of `vlo:refersTo`; domain `vlo:JudicialDocument`; range `vlo:JudicialDocument`. A court decision refers to another court decision (for example the first-instance judgment under appeal) or to a precedent. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:courtLevel`** · court level · *cấp Tòa án*. range `vlo:CourtLevel`. The level of the court that issued a decision, or of a court. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:decidedBy`** · decided by · *Tòa án ban hành*. Sub-property of `dcterms:creator`; domain `vlo:CourtDecision`; range `vlo:Court`. The court that issued a court decision. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:instanceLevel`** · instance level · *cấp xét xử*. domain `vlo:CourtDecision`; range `vlo:InstanceLevel`. The procedural stage at which a court decision was made. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:selectedFrom`** · selected from · *được lựa chọn từ*. Sub-property of `prov:wasDerivedFrom`; domain `vlo:Precedent`; range `vlo:CourtDecision`. The court decision whose reasoning or ruling was selected as the precedent. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
 
 **Datatype properties**
 
-- **`vlo:decisionCode`** · decision code · *ký hiệu bản án, quyết định*. domain `vlo:CourtDecision`; range `xsd:string`. The symbol part of a decision number that encodes case domain and stage, for example DS-PT (civil, appeal) or QĐST-HNGĐ (first-instance ruling, marriage and family). *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:decisionDate`** · decision date · *ngày tuyên án, ra quyết định*. Sub-property of `dcterms:date`; domain `vlo:CourtDecision`; range `xsd:date`. The date on which a court decision was issued. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:decisionNumber`** · decision number · *số bản án, quyết định*. Sub-property of `dcterms:identifier`; domain `vlo:CourtDecision`; range `xsd:string`. The number of a court decision as issued, for example 38/2021/DS-PT. Numbers are unique only within one court. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
-- **`vlo:precedentNumber`** · precedent number · *số án lệ*. Sub-property of `dcterms:identifier`; domain `vlo:Precedent`; range `xsd:string`. The national number of a precedent, for example 04/2016/AL. *Scope: Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.*
+- **`vlo:decisionCode`** · decision code · *ký hiệu bản án, quyết định*. domain `vlo:CourtDecision`; range `xsd:string`. The symbol part of a decision number that encodes case domain and stage, for example DS-PT (civil, appeal) or QĐST-HNGĐ (first-instance ruling, marriage and family). *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:decisionDate`** · decision date · *ngày tuyên án, ra quyết định*. Sub-property of `dcterms:date`; domain `vlo:CourtDecision`; range `xsd:date`. The date on which a court decision was issued. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:decisionNumber`** · decision number · *số bản án, quyết định*. Sub-property of `dcterms:identifier`; domain `vlo:CourtDecision`; range `xsd:string`. The number of a court decision as issued, for example 38/2021/DS-PT. Numbers are unique only within one court. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
+- **`vlo:precedentNumber`** · precedent number · *số án lệ*. Sub-property of `dcterms:identifier`; domain `vlo:Precedent`; range `xsd:string`. The national number of a precedent, for example 04/2016/AL. *Scope: Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.*
 
 **Concept schemes**
 
-- **`vlo:CaseCategoryScheme`** · Case categories · *Loại vụ việc*. Legal domains of cases as recorded by the court-decision datasets. Concepts: administrative; bankruptcy; civil; business and commercial; criminal; economic; labour; marriage and family. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
-- **`vlo:CourtLevelScheme`** · Court levels · *Cấp Tòa án*. Levels of the Vietnamese court system as recorded by the court-decision datasets. Concepts: district court; High People's Court; military court; provincial court; Supreme People's Court. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
-- **`vlo:InstanceLevelScheme`** · Instance levels · *Cấp xét xử*. Procedural stages at which court decisions are made. Concepts: appeal; cassation review; first instance; retrial review. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.*
+- **`vlo:CaseCategoryScheme`** · Case categories · *Loại vụ việc*. Legal domains of cases as recorded by the court-decision datasets. Concepts: administrative; bankruptcy; civil; business and commercial; criminal; economic; labour; marriage and family. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
+- **`vlo:CourtLevelScheme`** · Court levels · *Cấp Tòa án*. Levels of the Vietnamese court system as recorded by the court-decision datasets. Concepts: district court; High People's Court; military court; provincial court; Supreme People's Court. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
+- **`vlo:InstanceLevelScheme`** · Instance levels · *Cấp xét xử*. Procedural stages at which court decisions are made. Concepts: appeal; cassation review; first instance; retrial review. *Scope: Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.*
 
 ### B.7 Module legal Q&A (*hỏi đáp pháp luật*)
 
@@ -2083,7 +2085,7 @@ News categories.
 
 ### C.21 `sources` (4 rows)
 
-Source datasets of this build with revision, licence and policy (release v1: the four thuvienphapluat.vn datasets).
+Source datasets of this build with revision, licence and policy (release v2: the four thuvienphapluat.vn datasets).
 
 | Column | Type | Non-null | Description |
 |:------------------------------|:---------------|-------------:|:------------------------------------------------------|
@@ -2105,7 +2107,7 @@ Source datasets of this build with revision, licence and policy (release v1: the
 
 ## Appendix D. Licences and attribution
 
-**Sources.** Licence policy version 1.0.0 (release v1). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v2: v1 reads nothing from them, and their rules (policy section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`). The policy is `docs/licence_policy.md`; it is a reading of the dataset cards by the build, not legal advice.
+**Sources.** Licence policy version 2.0.0 (release v2). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only; release v2 (2026-12-02) has the same sources and content under the identifier base https://tmquan.github.io/ViLeOn/. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v3: v2 reads nothing from them, and their rules (policy section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`). The policy is `docs/licence_policy.md`; it is a reading of the dataset cards by the build, not legal advice.
 
 | Dataset | Card licence | Original source |
 |:--------------------------------------------------|:----------------------|:-----------------------------------------|
@@ -2121,7 +2123,7 @@ Source datasets of this build with revision, licence and policy (release v1: the
 - Ontology (`vlonto.ttl`, `vlonto-shapes.ttl`, documentation): **CC BY 4.0**, creator tmquan.
 - Website Traces page data (`site/data/traces/`): VLOnto's traces, scores and drawings under **CC BY 4.0**; the titles of the 538 traced questions it holds remain subject to the source terms of thuvienphapluat.vn (see policy section 2.2).
 - Knowledge-graph tables and RDF dumps: VLOnto's own contributions (resolution, structure, derived edges, validity) are released under **CC BY 4.0**; records derived from the `other`-licensed sources (`hdpl`, `tnpl`, `htpl`) contain only identifiers, links, dates, categories, short labels and derived edges, and remain subject to the source terms of thuvienphapluat.vn.
-- Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v1 describes the four thuvienphapluat.vn datasets; the court datasets appear from v2.
+- Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v2 describes the four thuvienphapluat.vn datasets; the court datasets appear from v3.
 
 **Attribution** (use on the website, in the repository and in derived work):
 

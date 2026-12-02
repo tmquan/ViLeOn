@@ -1,4 +1,4 @@
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 # Every document reachable from 99/2025/TT-BTC by vlo:legalBasis (any depth)
 SELECT DISTINCT ?number ?title WHERE {
   ?doc vlo:documentNumber "99/2025/TT-BTC" ;

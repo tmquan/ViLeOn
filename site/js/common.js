@@ -12,15 +12,15 @@
   M.t0 = Math.round(performance.now());
   window.__VLONTO_READY = false;
 
-  /* The release. VL.VERSION is the machine-readable version (stats.version of the v1 build); the site names the release
-     only through VL.releaseLabel() ('VLOnto v1' for every 1.x.y). Static pages carry <span data-vl-release> and
+  /* The release. VL.VERSION is the machine-readable version (stats.version of the v2 build); the site names the release
+     only through VL.releaseLabel() ('VLOnto v2' for every 2.x.y). Static pages carry <span data-vl-release> and
      <span data-vl-version> placeholders that VL.chrome() fills in; scripts/site/build_site.py reads VL.VERSION from here. */
-  VL.VERSION = '1.0.0';
+  VL.VERSION = '2.0.0';
   VL.releaseLabel = function () { return 'VLOnto v' + VL.VERSION.split('.')[0]; };
   /* ------------------------------------------------------------------ release scope
      The ontology defines every term, but a release's knowledge graph has data for only some of them. A term whose scope
-     note says that it is populated from a later release ("Populated from VLOnto 2.0 ...", "... which are populated from
-     VLOnto 2.0 ...") is left out of the views of this release (3D playground, its query overlay, the CONSTRUCT view);
+     note says that it is populated from a later release ("Populated from VLOnto 3.0 ...", "... which are populated from
+     VLOnto 3.0 ...") is left out of the views of this release (3D playground, its query overlay, the CONSTRUCT view);
      the ontology page and its pyLODE reference keep it, with that note. release: major version (default: this site's). */
   VL.laterRelease = function (note, release) {
     var m = /populated from VLOnto (\d+)/i.exec(String(note || ''));
@@ -83,7 +83,7 @@
     quads.forEach(function (q) { if (!named(q.subject) && !named(q.predicate) && !named(q.object)) kept.push(q); });
     return { quads: kept, hidden: quads.length - kept.length };
   };
-  /* "Tư pháp (tòa án) · Judiciary: from v2" (envi), "Judiciary: from v2" (en), "Tư pháp (tòa án): từ v2" (vi) for each
+  /* "Tư pháp (tòa án) · Judiciary: from v3" (envi), "Judiciary: from v3" (en), "Tư pháp (tòa án): từ v3" (vi) for each
      module of a later release (release scope above) */
   VL.laterModulesNote = function (later) {
     return VL.MODULES.filter(function (m) { return later[m.id]; }).map(function (m) {
@@ -92,13 +92,13 @@
     }).join('<br>');
   };
   VL.NS = {
-    vlo: 'https://tmquan.github.io/VLOnto/ontology#',
-    id: 'https://tmquan.github.io/VLOnto/id/'
+    vlo: 'https://tmquan.github.io/ViLeOn/ontology#',
+    id: 'https://tmquan.github.io/ViLeOn/id/'
   };
   VL.PREFIXES = [
-    ['vlo', 'https://tmquan.github.io/VLOnto/ontology#'],
-    ['doc', 'https://tmquan.github.io/VLOnto/id/document/'],
-    ['vlid', 'https://tmquan.github.io/VLOnto/id/'],
+    ['vlo', 'https://tmquan.github.io/ViLeOn/ontology#'],
+    ['doc', 'https://tmquan.github.io/ViLeOn/id/document/'],
+    ['vlid', 'https://tmquan.github.io/ViLeOn/id/'],
     ['eli', 'http://data.europa.eu/eli/ontology#'],
     ['skos', 'http://www.w3.org/2004/02/skos/core#'],
     ['prov', 'http://www.w3.org/ns/prov#'],

@@ -6,7 +6,7 @@ store.load(path="rdf/vlonto-core.ttl", format=RdfFormat.TURTLE)
 print(f"{len(store):,} triples")
 
 QUERY = """
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?number ?title WHERE {
   ?code a vlo:Code ; vlo:title ?title ; vlo:isInForce true .
   OPTIONAL { ?code vlo:documentNumber ?number }

@@ -12,7 +12,7 @@ never deploys.
 | Push to a preview branch | `git push origin HEAD:preview/<topic>` | Any branch matching `preview/**`. The pushed commit must contain `.github/workflows/preview.yml`. A newer push to the same branch cancels the running check of the older one. |
 | By hand | Actions → *preview-site-check* → *Run workflow*, pick the branch and `parallel` | Needs the workflow file on the default branch (`main`) first; until then use the push trigger. |
 | GitHub CLI | `gh workflow run preview.yml --ref preview/<topic> -f parallel=3` | Same as by hand. |
-| REST API | `POST /repos/tmquan/VLOnto/actions/workflows/preview.yml/dispatches` with `{"ref": "preview/<topic>", "inputs": {"parallel": "3"}}` | Token with `actions: write`. |
+| REST API | `POST /repos/tmquan/ViLeOn/actions/workflows/preview.yml/dispatches` with `{"ref": "preview/<topic>", "inputs": {"parallel": "3"}}` | Token with `actions: write`. |
 
 `parallel` (manual runs only; pushes use 3) is the number of checks — browser processes — run at the same time.
 The node started all six at once on a many-core machine; a GitHub-hosted runner has 4 vCPUs. Choose `1` to rule

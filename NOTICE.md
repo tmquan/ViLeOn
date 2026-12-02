@@ -1,8 +1,12 @@
 # Notices
 
+Release 2.0.0 (2026-12-02): the repository was renamed from tmquan/VLOnto to tmquan/ViLeOn and the identifier base moved from
+https://tmquan.github.io/VLOnto/ to https://tmquan.github.io/ViLeOn/. The content, the sources and their pinned revisions are
+those of release 1.0.0, so the attribution below is unchanged. Court data is now planned for v3.
+
 ## Attribution
 
-Release v1 (1.0.0):
+Release v2 (2.0.0):
 
 > VLOnto is derived from four datasets published on Hugging Face by TMQuan: `thuvienphapluat-vn-vbpl` (metadata CC BY 4.0; source thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` and `thuvienphapluat-vn-htpl` (source thuvienphapluat.vn and thuvienphapluat.vn/tnpl/; only identifiers, links, dates, categories, term names and derived links are used). English term labels from `tnpl` are machine translations. Extracted relations are produced automatically and may be wrong. VLOnto is not an official legal text and is not legal advice.
 
@@ -10,11 +14,11 @@ Vietnamese:
 
 > VLOnto được xây dựng từ bốn bộ dữ liệu do TMQuan công bố trên Hugging Face: `thuvienphapluat-vn-vbpl` (siêu dữ liệu theo CC BY 4.0; nguồn thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` và `thuvienphapluat-vn-htpl` (nguồn thuvienphapluat.vn; chỉ dùng mã định danh, liên kết, ngày, lĩnh vực, tên thuật ngữ và các liên kết suy ra). Tên tiếng Anh của thuật ngữ là bản dịch máy. Các quan hệ được trích xuất tự động và có thể sai. VLOnto không phải văn bản pháp luật chính thức và không phải tư vấn pháp lý.
 
-From v2 the court datasets `anle-toaan-gov-vn` (CC BY 4.0; source anle.toaan.gov.vn, Supreme People's Court of Viet Nam) and `cbba-toaan-gov-vn` (CC BY 4.0; source congbobanan.toaan.gov.vn, Supreme People's Court of Viet Nam) are added to this attribution (as in release 0.1.0).
+From v3 the court datasets `anle-toaan-gov-vn` (CC BY 4.0; source anle.toaan.gov.vn, Supreme People's Court of Viet Nam) and `cbba-toaan-gov-vn` (CC BY 4.0; source congbobanan.toaan.gov.vn, Supreme People's Court of Viet Nam) are added to this attribution (as in release 0.1.0).
 
 ## Source datasets
 
-Release v1 (1.0.0):
+Release v2 (2.0.0):
 
 
 | Dataset | Revision | Licence |
@@ -24,7 +28,7 @@ Release v1 (1.0.0):
 | [`tmquan/thuvienphapluat-vn-tnpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-tnpl) | `f94d1e2485` | other |
 | [`tmquan/thuvienphapluat-vn-htpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-htpl) | `043c8f2988` | other |
 
-Planned for v2 (not used by release v1):
+Planned for v3 (not used by release v2):
 
 | Dataset | Revision | Licence |
 |---|---|---|

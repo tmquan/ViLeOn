@@ -1,7 +1,7 @@
 /* VLOnto - dashboard (ECharts 6, canvas renderer). Filters (document type, issue-year range, legal area) are applied in the
    browser to per-document columns (data/dash_extra.js) so every document chart, the change chart and the most-cited tables
    stay linked; Q&A, term and news charts use the aggregates of data/dashboard.js and apply the dimensions they have.
-   Release v1 has no court data (court decisions join in v2): no court chart, KPI or citing source is drawn, whether or not
+   Release v2 has no court data (court decisions join in v3): no court chart, KPI or citing source is drawn, whether or not
    the data files still carry court fields.
    Language (docs/i18n.md; texts in js/i18n-pages.js, dash.*): headings, captions and notes in one language (English in
    EN–VI); chart content in the mode: legends "Tiếng Việt · English" in EN–VI, category labels with the Vietnamese line above
@@ -597,7 +597,7 @@
   }
 
   /* ------------------------------------------------------------------ most-cited tables */
-  /* citing sources of release v1 (court decisions join in v2) */
+  /* citing sources of release v2 (court decisions join in v3) */
   var SRC = [['vbpl_citations', 'dash.src.documents'], ['qa', 'dash.src.qa']];
   var UNIT = { vbpl_citations: 'dash.unit.documents', qa: 'dash.unit.qa' };
   var tab = { docs: 'vbpl_citations', arts: 'qa' };

@@ -1,12 +1,12 @@
 # VLOnto source licences and inclusion policy
 
-Version 1.0.0 (release v1). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v2: v1 reads nothing from them, and their rules (section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`).
+Version 2.0.0 (release v2). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only; release v2 (2026-12-02) has the same sources and content under the identifier base https://tmquan.github.io/ViLeOn/. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v3: v2 reads nothing from them, and their rules (section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`).
 Card copies: `build/cards/<dataset>.README.md` (relative to the VLOnto root).
 This is a reading of the cards by the build agent, not legal advice. Items marked **(user decision)** are judgement calls the project owner should confirm before publishing.
 
 ## 1. Sources
 
-Sources of release v1:
+Sources of release v2:
 
 | Dataset (Hugging Face, owner `tmquan`) | Revision | Card licence | What the card grants or asks | Card sha256 (first 12) |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Sources of release v1:
 | `thuvienphapluat-vn-tnpl` | `f94d1e24852f233e85330c6d5093f43adbddde29` | `other` (`vietnamese-public-legal-terminology`) | Community-authored content without a formal open licence. Expectations: (1) attribute `thuvienphapluat.vn/tnpl/`; (2) keep the translation-provenance columns and do not present the English text as official statute; (3) treat `updated_by_*` as low-sensitivity PII; (4) Vietnamese law and source terms apply. | `9d00fdc58089` |
 | `thuvienphapluat-vn-htpl` | `043c8f2988e248f1123ead53a54e3cbf83a02e44` | `other` | No grant stated; content from thuvienphapluat.vn. | `31a356568370` |
 
-Planned for v2 (not read by the v1 build; cards as read for 0.1.0):
+Planned for v3 (not read by the v2 build; cards as read for 0.1.0):
 
 | Dataset (Hugging Face, owner `tmquan`) | Revision | Card licence | What the card grants or asks | Card sha256 (first 12) |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Planned for v2 (not read by the v1 build; cards as read for 0.1.0):
 
 General rules, all sources:
 
-1. **No person names.** Fields that hold names of people are never read into KG tables: `vbpl.signer`, `hdpl.author`, `tnpl.updated_by_vi/_en`, and (from v2) the judgment bodies (`markdown`) of `anle`/`cbba`, which contain names of judges, prosecutors, clerks and (anonymised) parties. Issuing-body names (and, from v2, court names) are institution names and are kept.
+1. **No person names.** Fields that hold names of people are never read into KG tables: `vbpl.signer`, `hdpl.author`, `tnpl.updated_by_vi/_en`, and (from v3) the judgment bodies (`markdown`) of `anle`/`cbba`, which contain names of judges, prosecutors, clerks and (anonymised) parties. Issuing-body names (and, from v3, court names) are institution names and are kept.
 2. **No body text from `other`-licensed sources.** For `hdpl`, `tnpl` and `htpl` the KG keeps identifiers, URLs, dates, categories/areas and derived edges only.
 3. **Derived edges are VLOnto's own work.** Resolved citation, legal-basis, change and mention edges, with the method that produced them, are released with VLOnto.
 4. **Full statutory text is not redistributed** (see 2.1). Each document and provision keeps its source URL so that users read the text at the source.
@@ -73,9 +73,9 @@ Term names are kept because they are short labels (one legal term each) that ide
 | article id, source URL, category, published date | `title`, `summary`, `body` |
 | derived document-mention edges (document numbers found in title/body by regex, resolved to in-scope documents) | |
 
-### 2.5 `anle` and `cbba` — court documents (CC BY 4.0; planned for v2, not in release v1)
+### 2.5 `anle` and `cbba` — court documents (CC BY 4.0; planned for v3, not in release v2)
 
-Release v1 has no court data. The rules below were applied in 0.1.0 and apply again when the court datasets are added in v2.
+Release v2 has no court data. The rules below were applied in 0.1.0 and apply again when the court datasets are added in v3.
 
 | Included | Excluded |
 |---|---|
@@ -90,15 +90,15 @@ Judgment text could be redistributed under the cards, but VLOnto does not need i
 * Ontology (`vlonto.ttl`, `vlonto-shapes.ttl`, documentation): **CC BY 4.0**, creator tmquan.
 * Website Traces page data (`site/data/traces/`): VLOnto's traces, scores and drawings under **CC BY 4.0**; the titles of the 538 traced questions it holds remain subject to the source terms of thuvienphapluat.vn (see 2.2).
 * Knowledge-graph tables and RDF dumps: VLOnto's own contributions (resolution, structure, derived edges, validity) are released under **CC BY 4.0**; records derived from the `other`-licensed sources (`hdpl`, `tnpl`, `htpl`) contain only identifiers, links, dates, categories, short labels and derived edges, and remain subject to the source terms of thuvienphapluat.vn.
-* Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v1 describes the four thuvienphapluat.vn datasets; the court datasets appear from v2.
+* Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v2 describes the four thuvienphapluat.vn datasets; the court datasets appear from v3.
 
 ## 4. Attribution text (use on the website, in the GitHub repository and in the playbook)
 
-Release v1 (1.0.0):
+Release v2 (2.0.0):
 
 > VLOnto is derived from four datasets published on Hugging Face by TMQuan: `thuvienphapluat-vn-vbpl` (metadata CC BY 4.0; source thuvienphapluat.vn), `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl` and `thuvienphapluat-vn-htpl` (source thuvienphapluat.vn and thuvienphapluat.vn/tnpl/; only identifiers, links, dates, categories, term names and derived links are used). English term labels from `tnpl` are machine translations. Extracted relations are produced automatically and may be wrong. VLOnto is not an official legal text and is not legal advice.
 
-From v2 the court datasets are added to the attribution: `anle-toaan-gov-vn` (CC BY 4.0; source anle.toaan.gov.vn, Supreme People's Court of Viet Nam) and `cbba-toaan-gov-vn` (CC BY 4.0; source congbobanan.toaan.gov.vn, Supreme People's Court of Viet Nam).
+From v3 the court datasets are added to the attribution: `anle-toaan-gov-vn` (CC BY 4.0; source anle.toaan.gov.vn, Supreme People's Court of Viet Nam) and `cbba-toaan-gov-vn` (CC BY 4.0; source congbobanan.toaan.gov.vn, Supreme People's Court of Viet Nam).
 
 Vietnamese:
 

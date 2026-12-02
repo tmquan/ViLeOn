@@ -473,7 +473,7 @@
   /* call-out placement (js/paper3d.js VL.Callouts): throttled while the camera moves or the layout ticks */
   function cull() { if (G && callouts) callouts.schedule(); }
 
-  /* ------------------------------------------------------------------ self-test over the examples (EX: 10 in v1) */
+  /* ------------------------------------------------------------------ self-test over the examples (EX: 10 in v2) */
   var lastSelf = null;
   function exCell(x) {
     if (VL.lang() === 'envi') return VL.esc(x.title) + '<div class="sub" lang="vi">' + VL.esc(x.vi) + '</div>';

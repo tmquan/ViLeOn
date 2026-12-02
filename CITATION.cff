@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use VLOnto, please cite it as below."
 title: "VLOnto: Vietnamese Legal Ontology and Knowledge Graph"
 type: dataset
-version: "1.0.0"
-date-released: "2026-11-12"
+version: "2.0.0"
+date-released: "2026-12-02"
 authors:
   - alias: "tmquan"
     website: "https://huggingface.co/tmquan"
-repository-code: "https://github.com/tmquan/VLOnto"
-url: "https://tmquan.github.io/VLOnto/"
+repository-code: "https://github.com/tmquan/ViLeOn"
+url: "https://tmquan.github.io/ViLeOn/"
 license:
   - Apache-2.0
   - CC-BY-4.0

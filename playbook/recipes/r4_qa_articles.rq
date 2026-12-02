@@ -1,4 +1,4 @@
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # Articles cited by the most Q&A answers; a clause or point target is
 # rolled up to its article with vlo:isPartOf*.

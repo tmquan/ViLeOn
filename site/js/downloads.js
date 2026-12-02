@@ -48,7 +48,7 @@
   var LINKS = {
     sums: href('#dl-lead', 0, 'downloads/SHA256SUMS.txt'), lic: href('#dl-vendor-text', 0, 'vendor/THIRD_PARTY_LICENSES.md'),
     ofl1: href('#dl-vendor-text', 1, 'fonts/OFL-Libertinus.txt'), ofl2: href('#dl-vendor-text', 2, 'fonts/OFL-BeVietnamPro.txt'),
-    repo: href('#dl-full-text', 0, 'https://github.com/tmquan/VLOnto')
+    repo: href('#dl-full-text', 0, 'https://github.com/tmquan/ViLeOn')
   };
 
   function render() {

@@ -37,7 +37,7 @@
 
   function render() {
     VL.$('#onto-lead').innerHTML = VL.UH('ontp.lead', null, { html: {
-      ns: '<span class="mono">https://tmquan.github.io/<wbr>VLOnto/<wbr>ontology#</span>', prefix: '<span class="mono nowrap">vlo:</span>',
+      ns: '<span class="mono">https://tmquan.github.io/<wbr>ViLeOn/<wbr>ontology#</span>', prefix: '<span class="mono nowrap">vlo:</span>',
       release: '<span data-vl-release>' + esc(VL.releaseLabel()) + '</span>', version: '<span id="ver">' + esc(VERSION) + '</span>' } });
 
     VL.$('#dl-buttons').innerHTML = [

@@ -1,4 +1,4 @@
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Legal terms of the area labelled 'Labour and wages' (vi, en)
 SELECT ?vi ?en WHERE {

@@ -1,4 +1,4 @@
-PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Amendment history of the Land Law 31/2024/QH15
 SELECT ?date ?number ?kind WHERE {

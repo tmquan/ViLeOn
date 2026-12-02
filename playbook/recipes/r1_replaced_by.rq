@@ -1,4 +1,4 @@
-PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 # What replaced the Labour Code 10/2012/QH13?
 SELECT ?number ?date ?evidence WHERE {
   ?old vlo:documentNumber "10/2012/QH13" .

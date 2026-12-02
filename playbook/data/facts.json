@@ -13,7 +13,7 @@
   "articles_appendix": 10417,
   "articles_main": 425892,
   "articles_total": 436309,
-  "build_date": "2026-11-12",
+  "build_date": "2026-12-02",
   "changes": 15035,
   "changes_duplicate_id_suffixes": 0,
   "changes_evidence_truncated": 959,
@@ -341,7 +341,7 @@
   },
   "relations_rows": 15035,
   "relations_unresolved_rows": 0,
-  "release": "v1",
+  "release": "v2",
   "sources": [
    "thuvienphapluat-vn-vbpl",
    "thuvienphapluat-vn-hdpl",
@@ -386,7 +386,7 @@
   "validity_rows": 40816,
   "vbpl_files": 96,
   "vbpl_inscope_rows": 40816,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "wall_articles_s": 8.3,
   "wall_documents_s": 0.5,
   "wall_links_s": 8.2,
@@ -404,8 +404,8 @@
    "result": "pass"
   },
   {
-   "evidence": "versionInfo 1.0.0, versionIRI https://tmquan.github.io/VLOnto/ontology/1.0.0, priorVersion https://tmquan.github.io/VLOnto/ontology/0.1.0, modified 2026-11-12; dcterms:source 4 datasets (match: True); judiciary terms with a v2 scope note 26/26",
-   "name": "Ontology release metadata (owl:versionInfo 1.0.0, owl:versionIRI https://tmquan.github.io/VLOnto/ontology/1.0.0, dcterms:modified = build date 2026-11-12)",
+   "evidence": "versionInfo 2.0.0, versionIRI https://tmquan.github.io/ViLeOn/ontology/2.0.0, priorVersion https://tmquan.github.io/VLOnto/ontology/1.0.0, modified 2026-12-02; dcterms:source 4 datasets (match: True); judiciary terms with a v3 scope note 26/26",
+   "name": "Ontology release metadata (owl:versionInfo 2.0.0, owl:versionIRI https://tmquan.github.io/ViLeOn/ontology/2.0.0, dcterms:modified = build date 2026-12-02)",
    "result": "pass"
   },
   {
@@ -465,7 +465,7 @@
   },
   {
    "evidence": "court tables present []; typed court nodes in RDF {'Court': 0, 'CourtDecision': 0, 'Judgment': 0, 'CourtRuling': 0, 'Precedent': 0, 'JudicialDocument': 0}; dump lines mentioning court IRIs or court sources 0; source datasets ['thuvienphapluat-vn-vbpl', 'thuvienphapluat-vn-hdpl', 'thuvienphapluat-vn-tnpl', 'thuvienphapluat-vn-htpl']",
-   "name": "Release v1 scope: no court data (no court table, no court/decision/precedent node, no court-source statement); sources = the 4 thuvienphapluat datasets",
+   "name": "Release v2 scope: no court data (no court table, no court/decision/precedent node, no court-source statement); sources = the 4 thuvienphapluat datasets",
    "result": "pass"
   },
   {
@@ -484,7 +484,7 @@
    "result": "pass"
   },
   {
-   "evidence": "49 files scanned; forbidden hits: links to a Hugging Face VLOnto dataset 0, links to a Space 0, Space path segments 0, wording that calls a VLOnto document a card 0; kept: 44 links to the tmquan source datasets on Hugging Face (4 sources of this build, 2 planned for v2), 7 to the GitHub repository, 7 to the paper (arXiv:2611.11426)",
+   "evidence": "49 files scanned; forbidden hits: links to a Hugging Face VLOnto dataset 0, links to a Space 0, Space path segments 0, wording that calls a VLOnto document a card 0; kept: 44 links to the tmquan source datasets on Hugging Face (4 sources of this build, 2 planned for v3), 7 to the GitHub repository, 7 to the paper (arXiv:2611.11426)",
    "name": "No link to a VLOnto Hugging Face dataset or Space in any published output (release = GitHub repository + website)",
    "result": "pass"
   },
@@ -498,27 +498,27 @@
   {
    "bytes": 7204,
    "path": "kg/areas.parquet",
-   "sha256": "d2991b4c9328458fd6f239a10b36c644b671935e63be37dc13752c4f450e0a83"
+   "sha256": "5c07b1b75820f2f38c32e7e27ab3299c52af9023b3e36b5183ce6caa7a68353d"
   },
   {
-   "bytes": 9261260,
+   "bytes": 9261277,
    "path": "kg/articles.parquet",
-   "sha256": "1b4f587a82a88dc6cd225e7e0ec071376fb754a435fcc6146ead7b023595734c"
+   "sha256": "ff7cb09754903dea999ea811601cacd1925849c019472776fcd82e82a0d409b2"
   },
   {
-   "bytes": 1293970,
+   "bytes": 1293968,
    "path": "kg/changes.parquet",
-   "sha256": "8ac8c354d628c083533d8b5fa316674aa1477dea15f1a0b8893a2c20d26c23fb"
+   "sha256": "01977356e7b0925d78f53b5e944321fc54c9c6e1b40ed709a9404d66939d1269"
   },
   {
    "bytes": 28762,
    "path": "kg/data_dictionary.json",
-   "sha256": "a1cebf64f35c5dbd3fe3596520057a15eb8c5fbabe2e3d4ed511acb843c295d2"
+   "sha256": "fa0db3a846fec69c59e3b31031c87c02c0af4b872a759a3676a2bb863855bddc"
   },
   {
    "bytes": 15496,
    "path": "kg/data_dictionary.md",
-   "sha256": "1694da8bdfdd485d40442b29577cdc5a25c25a96d38680e459e996808dcf320c"
+   "sha256": "6a15ebf0d8026d815f9178919e3efb59904e3e8f196311dc9a0134a5e8ee96bc"
   },
   {
    "bytes": 3023,
@@ -526,9 +526,9 @@
    "sha256": "4492320fcc76b56224d8914614b4cdd210629bfae75c3b632c7331fb59df1eaa"
   },
   {
-   "bytes": 4949787,
+   "bytes": 4949784,
    "path": "kg/documents.parquet",
-   "sha256": "9fa21cf00c273965802ff91d337b1964f6e4ab6d2d17657507d900fecc4e9899"
+   "sha256": "b1b078501894653856def694956b3ddb37a2f2a15dc223549facb6a6a7f4713e"
   },
   {
    "bytes": 229626,
@@ -568,7 +568,7 @@
   {
    "bytes": 6719,
    "path": "kg/issuers.parquet",
-   "sha256": "93504e8c6f7326c57e89fec70dbe0e824eb0ae0dec8cefb01d611674f41c71a0"
+   "sha256": "4d20ebd3a7c2a2df66356ea51bdc1c7c32333d84faaa34e674c81248b95fa724"
   },
   {
    "bytes": 3009,
@@ -578,90 +578,90 @@
   {
    "bytes": 30852,
    "path": "kg/news.parquet",
-   "sha256": "6696aed7dc3fe6399edc72737743fc90c163e82f05f0c85a2ea6b22eccd70582"
+   "sha256": "607ac9a9b683b3047a370ffa65569e7e04dbb4cc0187b4f1f724e936de0e2121"
   },
   {
-   "bytes": 3078,
+   "bytes": 3080,
    "path": "kg/news_categories.parquet",
-   "sha256": "0fa3a472c5b03aa1ecb25d2471280ffab55436b96766de47e0b010e2256be28b"
+   "sha256": "a06ef19e6fffef294d021701a7564f2ee52ad9ed87368af33160d81b9f7305ba"
   },
   {
-   "bytes": 1017641,
+   "bytes": 1017637,
    "path": "kg/provisions_ref.parquet",
-   "sha256": "4f310ecb270f06dec0cdcb6e89f73d231f22bd8859894c0fe6136a17ab91b63a"
+   "sha256": "3f813beee77e800e10a3803e8ede212cc9f69175cc55900e74b79921ed651138"
   },
   {
-   "bytes": 3887352,
+   "bytes": 3887375,
    "path": "kg/qas.parquet",
-   "sha256": "c412cf700967d0e4717b9dc61951e7b92beee12b067473a50fdc96a63ffbcd75"
+   "sha256": "757082364fbb9c92f45523b3b7bd587968afd7e2bfa4cc799db7db2ff7c8f5ea"
   },
   {
    "bytes": 5425,
    "path": "kg/sources.parquet",
-   "sha256": "04bd4d6ee590815cf4aa62a7785001a725c845a35cd6a80f31669117124e4ca6"
+   "sha256": "ca7cf509228b5855754698b2f52c3984898eda5dc518959eb6929a5335847191"
   },
   {
-   "bytes": 1590888,
+   "bytes": 1590886,
    "path": "kg/structure.parquet",
-   "sha256": "392381bc225cfbf85b82f035c567d96ee0e39b1f1e2627aa11181c7934c48f0f"
+   "sha256": "96c10cdd5d14dbfe08dc54130014adf29a8869a86b126ee69a518ee96202df26"
   },
   {
    "bytes": 480605,
    "path": "kg/terms.parquet",
-   "sha256": "9a4a119e87567e5e274c0d49f886c84bfa1def1deb0e3a42ccd0d23e38aca18d"
+   "sha256": "c69c54d57b20cfe948a5af74731018fe8c0efdc9816860d7d7e26750010139e6"
   },
   {
    "bytes": 6858,
    "path": "ontology/vlonto-context.jsonld",
-   "sha256": "a7d3f1b413e398a95b535040599218ff7a48a3ed03ef6e9a8bc391cb1f07845c"
+   "sha256": "b17f038f1956bd19220ca94e66275889e58d7990ec5523a0c537562830683f24"
   },
   {
    "bytes": 12698,
    "path": "ontology/vlonto-shapes.ttl",
-   "sha256": "8aec3dc3d0462985f6dcdd167531b6ce85ae24661111718a32d09e29d8f2d2b0"
+   "sha256": "0359e22c4eb4e5d9c36a6bdf6360af3993ccf8968566ddf85766c95ff1f2a350"
   },
   {
-   "bytes": 680464,
+   "bytes": 680843,
    "path": "ontology/vlonto.html",
-   "sha256": "b57be5456912b0c530a154d1923b2a69ce9d965ba37a217cb14ef07bdea11fc8"
+   "sha256": "919cdb04adcfdc54e72703fd1dbec1d64f069e2eeabc370ed1e6fb467d62eb6d"
   },
   {
-   "bytes": 121592,
+   "bytes": 121971,
    "path": "ontology/vlonto.ttl",
-   "sha256": "5c49e90eac33eb0d2dd55c5c29b50ad6c7b0e764b06b33d3bbc20fbf1ecf1b84"
+   "sha256": "e56fb3fbbb2eed9649b8146f8b2c82f11859e04bb6307eac5f54b4de8ab34e75"
   },
   {
-   "bytes": 2623114,
+   "bytes": 2623631,
    "path": "rdf/vlonto-core.ttl",
-   "sha256": "b7c503b0dc5cbd36e4d768d610728a4d9a1d295e66bb95645b2b889260ac27b6"
+   "sha256": "ec1c55520f59c6ab7a4e93af971a7b90d5fb76b8cd263e3c1738cd188a3e9883"
   },
   {
-   "bytes": 48202351,
+   "bytes": 48202832,
    "path": "rdf/vlonto-kg.nt.gz",
-   "sha256": "781db886ced8468d8a95798e73977a1188072501d54054e60679fa69cc39b991"
+   "sha256": "85296a88a118c69f1d78f4d5a1c21dcbd36555b74d534cb16592142961ead924"
   }
  ],
  "config": {
-  "build_date": "2026-11-12",
+  "build_date": "2026-12-02",
   "courts_included": false,
   "deferred_sources": {
    "anle-toaan-gov-vn": {
     "kind": "court documents and precedents",
     "licence": "cc-by-4.0",
     "publisher": "anle.toaan.gov.vn",
-    "release": "2.0.0 (planned)",
+    "release": "3.0.0 (planned)",
     "revision": "d6124923ddcba618811644f433de7c748a291e22"
    },
    "cbba-toaan-gov-vn": {
     "kind": "court judgments and rulings",
     "licence": "cc-by-4.0",
     "publisher": "congbobanan.toaan.gov.vn",
-    "release": "2.0.0 (planned)",
+    "release": "3.0.0 (planned)",
     "revision": "8ace3afc9c974afd51e12dccbefd4b3ba54ce1ec"
    }
   },
-  "instance_base": "https://tmquan.github.io/VLOnto/id/",
-  "namespace": "https://tmquan.github.io/VLOnto/ontology#",
+  "instance_base": "https://tmquan.github.io/ViLeOn/id/",
+  "namespace": "https://tmquan.github.io/ViLeOn/ontology#",
   "processed": {
    "chunks": "$R/data/chunks/chunks.parquet",
    "doc_struct": "$R/data/chunks/doc_struct.parquet",
@@ -670,46 +670,46 @@
    "relations": "$R/data/validity/relations.parquet",
    "validity": "$R/data/validity/validity.parquet"
   },
-  "release": "v1",
+  "release": "v2",
   "sources": {
    "thuvienphapluat-vn-hdpl": {
     "kind": "legal Q&A",
     "licence": "other",
     "publisher": "thuvienphapluat.vn",
-    "release": "1.0.0",
+    "release": "2.0.0",
     "revision": "e814ecbfa1a1c0c32727c2f2ad2498d52f04b8bd"
    },
    "thuvienphapluat-vn-htpl": {
     "kind": "legal news",
     "licence": "other",
     "publisher": "thuvienphapluat.vn",
-    "release": "1.0.0",
+    "release": "2.0.0",
     "revision": "043c8f2988e248f1123ead53a54e3cbf83a02e44"
    },
    "thuvienphapluat-vn-tnpl": {
     "kind": "legal terminology",
     "licence": "other",
     "publisher": "thuvienphapluat.vn/tnpl",
-    "release": "1.0.0",
+    "release": "2.0.0",
     "revision": "f94d1e24852f233e85330c6d5093f43adbddde29"
    },
    "thuvienphapluat-vn-vbpl": {
     "kind": "legal documents",
     "licence": "cc-by-4.0",
     "publisher": "thuvienphapluat.vn",
-    "release": "1.0.0",
+    "release": "2.0.0",
     "revision": "705ade585384108ded5fc30f40a06fe110bdff22"
    }
   },
   "validity_as_of": "2026-11-08",
-  "version": "1.0.0"
+  "version": "2.0.0"
  },
  "core": {
   "2": {
    "documents": 1781,
    "instance_triples": 47785
   },
-  "bytes": 2623114,
+  "bytes": 2623631,
   "changes": 612,
   "chosen_max_rank": 2,
   "citation_edges_doc_level": 6198,
@@ -2375,7 +2375,7 @@
  },
  "data_dictionary": [
   {
-   "bytes": 4949787,
+   "bytes": 4949784,
    "columns": [
     {
      "description": "vbpl document id (primary key)",
@@ -2594,7 +2594,7 @@
    "rows": 40816
   },
   {
-   "bytes": 9261260,
+   "bytes": 9261277,
    "columns": [
     {
      "description": "<doc_id>::dieu-<n> or <doc_id>::att<s>-dieu-<n> (chunk unit id)",
@@ -2681,7 +2681,7 @@
    "rows": 436309
   },
   {
-   "bytes": 1590888,
+   "bytes": 1590886,
    "columns": [
     {
      "description": "<doc_id>::<path> e.g. 333670::chuong-iii/muc-3",
@@ -2744,7 +2744,7 @@
    "rows": 73925
   },
   {
-   "bytes": 1017641,
+   "bytes": 1017637,
    "columns": [
     {
      "description": "<article_id>::khoan-<k>[::diem-<p>] or <article_id>::diem-<p>",
@@ -3011,7 +3011,7 @@
    "rows": 6
   },
   {
-   "bytes": 1293970,
+   "bytes": 1293968,
    "columns": [
     {
      "description": "<acting>-<kind>-<affected>",
@@ -3269,7 +3269,7 @@
    "rows": 268563
   },
   {
-   "bytes": 3887352,
+   "bytes": 3887375,
    "columns": [
     {
      "description": "hdpl id",
@@ -3650,7 +3650,7 @@
    "rows": 1484
   },
   {
-   "bytes": 3078,
+   "bytes": 3080,
    "columns": [
     {
      "description": "",
@@ -3740,7 +3740,7 @@
      "type": "String"
     }
    ],
-   "description": "Source datasets of this build with revision, licence and policy (release v1: the four thuvienphapluat.vn datasets).",
+   "description": "Source datasets of this build with revision, licence and policy (release v2: the four thuvienphapluat.vn datasets).",
    "local_only": false,
    "name": "sources",
    "rows": 4
@@ -3828,18 +3828,18 @@
    "output": "333670 | Bộ luật Lao động | 2019-11-20 | in_force_amended\nĐiều 1: Phạm vi điều chỉnh\nĐiều 2: Đối tượng áp dụng\nĐiều 3: Giải thích từ ngữ\nĐiều 4: Chính sách của Nhà nước về lao động"
   },
   "quickstart_sparql.py": {
-   "code": "\"\"\"Load the browser-sized Turtle subset into pyoxigraph and run SPARQL.\"\"\"\nfrom pyoxigraph import RdfFormat, Store\n\nstore = Store()  # in memory\nstore.load(path=\"rdf/vlonto-core.ttl\", format=RdfFormat.TURTLE)\nprint(f\"{len(store):,} triples\")\n\nQUERY = \"\"\"\nPREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?number ?title WHERE {\n  ?code a vlo:Code ; vlo:title ?title ; vlo:isInForce true .\n  OPTIONAL { ?code vlo:documentNumber ?number }\n}\nORDER BY ?number\n\"\"\"\nfor row in store.query(QUERY):\n    number = row[\"number\"].value if row[\"number\"] else \"-\"\n    print(number, row[\"title\"].value)\n",
+   "code": "\"\"\"Load the browser-sized Turtle subset into pyoxigraph and run SPARQL.\"\"\"\nfrom pyoxigraph import RdfFormat, Store\n\nstore = Store()  # in memory\nstore.load(path=\"rdf/vlonto-core.ttl\", format=RdfFormat.TURTLE)\nprint(f\"{len(store):,} triples\")\n\nQUERY = \"\"\"\nPREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?number ?title WHERE {\n  ?code a vlo:Code ; vlo:title ?title ; vlo:isInForce true .\n  OPTIONAL { ?code vlo:documentNumber ?number }\n}\nORDER BY ?number\n\"\"\"\nfor row in store.query(QUERY):\n    number = row[\"number\"].value if row[\"number\"] else \"-\"\n    print(number, row[\"title\"].value)\n",
    "file": "examples/quickstart_sparql.py",
    "output": "49,846 triples\n100/2015/QH13 Bộ luật Hình sự\n101/2015/QH13 Bộ luật Tố tụng hình sự\n45/2019/QH14 Bộ luật Lao động\n74/2006/QH11 Bộ luật 74/2006/QH11\n84/2007/QH11 Bộ luật 84/2007/QH11\n91/2015/QH13 Bộ luật Dân sự\n92/2015/QH13 Bộ luật Tố tụng dân sự\n95/2015/QH13 Bộ luật Hàng hải Việt Nam"
   },
   "vlonto_tools.py": {
-   "code": "\"\"\"Knowledge-graph tools for the Vietnamese legal assistant agent.\n\nThree read-only functions over the VLOnto parquet tables (DuckDB, in process):\n\n  check_validity(doc_number)                  validity, replacing acts and\n                                              amendments with their evidence\n  expand_citations(doc_number, article_no)    what an article cites, what cites\n                                              it, how many Q&A answers cite it\n  related_provisions(doc_number, article_no)  articles cited together with\n                                              it in Q&A answers\n\nEach function returns a plain dict; to_text() turns it into the short text an\nagent tool returns to the model. Co-citation is a usage signal, not a statement\nthat two provisions are legally related. VLOnto v1 has no court decisions (they\njoin in v2), so the usage signals come from the published Q&As.\n\"\"\"\nimport textwrap\n\nimport duckdb\n\nTABLES = (\"documents\", \"articles\", \"changes\", \"edges_citation\",\n          \"edges_qa_article\")\nSUPERSEDING = (\"replaced\", \"repealed\")\n\n# co-citation: articles cited in the same Q&A answers as article ?, scored by\n# shared * ln(N / df) so that articles cited almost everywhere rank low\nRELATED_SQL = \"\"\"\nWITH s AS (SELECT DISTINCT {unit} FROM {table} WHERE dst_article_id = ?),\nco AS (SELECT e.dst_article_id AS aid, count(DISTINCT e.{unit}) AS shared\n       FROM {table} e JOIN s USING ({unit})\n       WHERE e.dst_article_id <> ?\n       GROUP BY 1 HAVING count(DISTINCT e.{unit}) >= ?),\ndf AS (SELECT dst_article_id AS aid, count(DISTINCT {unit}) AS df\n       FROM {table} WHERE dst_article_id IN (SELECT aid FROM co) GROUP BY 1),\nn AS (SELECT count(DISTINCT {unit}) AS n FROM {table}\n      WHERE dst_article_id IS NOT NULL)\nSELECT d.doc_number, a.article_no, a.heading, co.shared, df.df,\n       round(co.shared * ln(n.n / df.df), 1) AS score\nFROM co JOIN df USING (aid) CROSS JOIN n\nJOIN articles a ON a.article_id = co.aid\nJOIN documents d ON d.doc_id = a.doc_id\nORDER BY score DESC, d.doc_number, a.article_no\nLIMIT ?\n\"\"\"\n\n\nCITES_SQL = \"\"\"\nSELECT d.doc_number, t.article_no, sum(e.n_mentions) AS mentions\nFROM edges_citation e\nJOIN documents d ON d.doc_id = e.dst_doc_id\nLEFT JOIN articles t ON t.article_id = e.dst_article_id\nWHERE e.src_article_id = ?\nGROUP BY ALL\nORDER BY mentions DESC, d.doc_number, t.article_no\nLIMIT ?\n\"\"\"\n\nCITED_BY_SQL = \"\"\"\nSELECT DISTINCT d.doc_number, s.article_no, d.issue_date\nFROM edges_citation e\nJOIN documents d ON d.doc_id = e.src_doc_id\nLEFT JOIN articles s ON s.article_id = e.src_article_id\nWHERE e.dst_article_id = ?\nORDER BY d.issue_date DESC NULLS LAST, d.doc_number, s.article_no\n\"\"\"\n\n\nclass VLOntoTools:\n    def __init__(self, kg_dir=\"kg\"):\n        self.con = duckdb.connect()\n        for t in TABLES:\n            path = f\"{kg_dir}/{t}.parquet\"\n            self.con.execute(\n                f\"CREATE VIEW {t} AS SELECT * FROM read_parquet('{path}')\")\n\n    def _rows(self, sql, params=()):\n        cur = self.con.execute(sql, list(params))\n        cols = [c[0] for c in cur.description]\n        return [dict(zip(cols, r)) for r in cur.fetchall()]\n\n    def _count(self, table, unit, aid):\n        sql = (f\"SELECT count(DISTINCT {unit}) AS n FROM {table} \"\n               \"WHERE dst_article_id = ?\")\n        return self._rows(sql, [aid])[0][\"n\"]\n\n    def _article(self, doc_number, article_no):\n        rows = self._rows(\n            \"SELECT a.article_id, a.heading FROM articles a \"\n            \"JOIN documents d USING (doc_id) \"\n            \"WHERE d.doc_number = ? AND a.article_no = ? \"\n            \"AND a.segment = 'main' ORDER BY a.article_id\",\n            [doc_number, str(article_no)])\n        if not rows:\n            raise KeyError(f\"{doc_number} Điều {article_no}: not in the graph\")\n        return rows[0]\n\n    def check_validity(self, doc_number):\n        docs = self._rows(\n            \"SELECT doc_id, title_vi, validity, in_force, expiry_date \"\n            \"FROM documents WHERE doc_number = ? ORDER BY doc_id\", [doc_number])\n        if not docs:\n            return {\"doc_number\": doc_number, \"found\": False}\n        d = docs[0]\n        events = self._rows(\n            \"SELECT c.kind, c.effective_date, a.doc_number AS by_number, \"\n            \"c.evidence FROM changes c \"\n            \"JOIN documents a ON a.doc_id = c.acting_doc_id \"\n            \"WHERE c.affected_doc_id = ? \"\n            \"ORDER BY c.effective_date NULLS LAST, by_number, c.kind\",\n            [d[\"doc_id\"]])\n        return {\n            \"doc_number\": doc_number, \"found\": True, \"title\": d[\"title_vi\"],\n            \"validity\": d[\"validity\"], \"in_force\": d[\"in_force\"],\n            \"expiry_date\": d[\"expiry_date\"],\n            \"superseded_by\": [e for e in events if e[\"kind\"] in SUPERSEDING],\n            \"amended_by\": [e for e in events if e[\"kind\"] not in SUPERSEDING],\n            \"same_number_documents\": len(docs),\n        }\n\n    def expand_citations(self, doc_number, article_no, limit=3):\n        art = self._article(doc_number, article_no)\n        aid = art[\"article_id\"]\n        cited_by = self._rows(CITED_BY_SQL, [aid])\n        return {\n            \"article\": f\"{doc_number} Điều {article_no}\",\n            \"heading\": art[\"heading\"],\n            \"cites\": self._rows(CITES_SQL, [aid, limit]),\n            \"cited_by_count\": len(cited_by),\n            \"cited_by\": cited_by[:limit],\n            \"qas\": self._count(\"edges_qa_article\", \"qa_id\", aid),\n        }\n\n    def related_provisions(self, doc_number, article_no, limit=3,\n                           min_shared=2):\n        \"\"\"Articles cited in the same Q&A answers, ranked by\n        shared * ln(N / df): the number of shared Q&As weighted by how rare\n        the other article is, so that articles cited in almost every answer\n        do not dominate.\"\"\"\n        aid = self._article(doc_number, article_no)[\"article_id\"]\n        sql = RELATED_SQL.format(table=\"edges_qa_article\", unit=\"qa_id\")\n        return {\"article\": f\"{doc_number} Điều {article_no}\",\n                \"in_qas\": self._rows(sql, [aid, aid, min_shared, limit])}\n\n\ndef _wrap(text, indent=\"    \", width=78):\n    return textwrap.fill(str(text), width=width, initial_indent=indent,\n                         subsequent_indent=indent)\n\n\ndef _art(no):\n    return f\" Điều {no}\" if no else \"\"\n\n\ndef to_text(result):\n    \"\"\"Render a tool result as the short text a tool returns to the model.\"\"\"\n    lines = []\n    if \"validity\" in result:\n        lines.append(f\"{result['doc_number']} ({result['title']}): \"\n                     f\"validity {result['validity']}, \"\n                     f\"in force: {result['in_force']}\")\n        for e in result[\"superseded_by\"]:\n            lines.append(f\"  {e['kind']} by {e['by_number']} \"\n                         f\"from {e['effective_date']}\")\n            lines.append(_wrap(f\"evidence: {e['evidence']}\"))\n        for e in result[\"amended_by\"][-3:]:\n            lines.append(f\"  {e['kind']} by {e['by_number']} \"\n                         f\"from {e['effective_date']}\")\n        hidden = len(result[\"amended_by\"]) - 3\n        if hidden > 0:\n            lines.append(f\"  ({hidden} earlier amendments not shown)\")\n    elif \"cites\" in result:\n        lines.append(f\"{result['article']}: {result['heading']}\")\n        for c in result[\"cites\"]:\n            lines.append(f\"  cites {c['doc_number']}{_art(c['article_no'])}\")\n        lines.append(f\"  cited by {result['cited_by_count']} documents or \"\n                     f\"articles, newest first:\")\n        for c in result[\"cited_by\"]:\n            lines.append(f\"    {c['doc_number']}{_art(c['article_no'])} \"\n                         f\"(issued {c['issue_date']})\")\n        lines.append(f\"  cited in {result['qas']:,} Q&A answers\")\n    else:\n        lines.append(f\"{result['article']}: provisions cited together with it\")\n        lines.append(\"  in Q&As (shared / all citing it / score):\")\n        for r in result[\"in_qas\"]:\n            head = textwrap.shorten(r[\"heading\"] or \"-\", width=52,\n                                    placeholder=\" …\")\n            lines.append(f\"    {r['doc_number']}{_art(r['article_no'])}: \"\n                         f\"{head}\")\n            lines.append(f\"      {r['shared']:,} / {r['df']:,} / \"\n                         f\"{r['score']}\")\n    return \"\\n\".join(lines)\n",
+   "code": "\"\"\"Knowledge-graph tools for the Vietnamese legal assistant agent.\n\nThree read-only functions over the VLOnto parquet tables (DuckDB, in process):\n\n  check_validity(doc_number)                  validity, replacing acts and\n                                              amendments with their evidence\n  expand_citations(doc_number, article_no)    what an article cites, what cites\n                                              it, how many Q&A answers cite it\n  related_provisions(doc_number, article_no)  articles cited together with\n                                              it in Q&A answers\n\nEach function returns a plain dict; to_text() turns it into the short text an\nagent tool returns to the model. Co-citation is a usage signal, not a statement\nthat two provisions are legally related. VLOnto v2 has no court decisions (they\njoin in v3), so the usage signals come from the published Q&As.\n\"\"\"\nimport textwrap\n\nimport duckdb\n\nTABLES = (\"documents\", \"articles\", \"changes\", \"edges_citation\",\n          \"edges_qa_article\")\nSUPERSEDING = (\"replaced\", \"repealed\")\n\n# co-citation: articles cited in the same Q&A answers as article ?, scored by\n# shared * ln(N / df) so that articles cited almost everywhere rank low\nRELATED_SQL = \"\"\"\nWITH s AS (SELECT DISTINCT {unit} FROM {table} WHERE dst_article_id = ?),\nco AS (SELECT e.dst_article_id AS aid, count(DISTINCT e.{unit}) AS shared\n       FROM {table} e JOIN s USING ({unit})\n       WHERE e.dst_article_id <> ?\n       GROUP BY 1 HAVING count(DISTINCT e.{unit}) >= ?),\ndf AS (SELECT dst_article_id AS aid, count(DISTINCT {unit}) AS df\n       FROM {table} WHERE dst_article_id IN (SELECT aid FROM co) GROUP BY 1),\nn AS (SELECT count(DISTINCT {unit}) AS n FROM {table}\n      WHERE dst_article_id IS NOT NULL)\nSELECT d.doc_number, a.article_no, a.heading, co.shared, df.df,\n       round(co.shared * ln(n.n / df.df), 1) AS score\nFROM co JOIN df USING (aid) CROSS JOIN n\nJOIN articles a ON a.article_id = co.aid\nJOIN documents d ON d.doc_id = a.doc_id\nORDER BY score DESC, d.doc_number, a.article_no\nLIMIT ?\n\"\"\"\n\n\nCITES_SQL = \"\"\"\nSELECT d.doc_number, t.article_no, sum(e.n_mentions) AS mentions\nFROM edges_citation e\nJOIN documents d ON d.doc_id = e.dst_doc_id\nLEFT JOIN articles t ON t.article_id = e.dst_article_id\nWHERE e.src_article_id = ?\nGROUP BY ALL\nORDER BY mentions DESC, d.doc_number, t.article_no\nLIMIT ?\n\"\"\"\n\nCITED_BY_SQL = \"\"\"\nSELECT DISTINCT d.doc_number, s.article_no, d.issue_date\nFROM edges_citation e\nJOIN documents d ON d.doc_id = e.src_doc_id\nLEFT JOIN articles s ON s.article_id = e.src_article_id\nWHERE e.dst_article_id = ?\nORDER BY d.issue_date DESC NULLS LAST, d.doc_number, s.article_no\n\"\"\"\n\n\nclass VLOntoTools:\n    def __init__(self, kg_dir=\"kg\"):\n        self.con = duckdb.connect()\n        for t in TABLES:\n            path = f\"{kg_dir}/{t}.parquet\"\n            self.con.execute(\n                f\"CREATE VIEW {t} AS SELECT * FROM read_parquet('{path}')\")\n\n    def _rows(self, sql, params=()):\n        cur = self.con.execute(sql, list(params))\n        cols = [c[0] for c in cur.description]\n        return [dict(zip(cols, r)) for r in cur.fetchall()]\n\n    def _count(self, table, unit, aid):\n        sql = (f\"SELECT count(DISTINCT {unit}) AS n FROM {table} \"\n               \"WHERE dst_article_id = ?\")\n        return self._rows(sql, [aid])[0][\"n\"]\n\n    def _article(self, doc_number, article_no):\n        rows = self._rows(\n            \"SELECT a.article_id, a.heading FROM articles a \"\n            \"JOIN documents d USING (doc_id) \"\n            \"WHERE d.doc_number = ? AND a.article_no = ? \"\n            \"AND a.segment = 'main' ORDER BY a.article_id\",\n            [doc_number, str(article_no)])\n        if not rows:\n            raise KeyError(f\"{doc_number} Điều {article_no}: not in the graph\")\n        return rows[0]\n\n    def check_validity(self, doc_number):\n        docs = self._rows(\n            \"SELECT doc_id, title_vi, validity, in_force, expiry_date \"\n            \"FROM documents WHERE doc_number = ? ORDER BY doc_id\", [doc_number])\n        if not docs:\n            return {\"doc_number\": doc_number, \"found\": False}\n        d = docs[0]\n        events = self._rows(\n            \"SELECT c.kind, c.effective_date, a.doc_number AS by_number, \"\n            \"c.evidence FROM changes c \"\n            \"JOIN documents a ON a.doc_id = c.acting_doc_id \"\n            \"WHERE c.affected_doc_id = ? \"\n            \"ORDER BY c.effective_date NULLS LAST, by_number, c.kind\",\n            [d[\"doc_id\"]])\n        return {\n            \"doc_number\": doc_number, \"found\": True, \"title\": d[\"title_vi\"],\n            \"validity\": d[\"validity\"], \"in_force\": d[\"in_force\"],\n            \"expiry_date\": d[\"expiry_date\"],\n            \"superseded_by\": [e for e in events if e[\"kind\"] in SUPERSEDING],\n            \"amended_by\": [e for e in events if e[\"kind\"] not in SUPERSEDING],\n            \"same_number_documents\": len(docs),\n        }\n\n    def expand_citations(self, doc_number, article_no, limit=3):\n        art = self._article(doc_number, article_no)\n        aid = art[\"article_id\"]\n        cited_by = self._rows(CITED_BY_SQL, [aid])\n        return {\n            \"article\": f\"{doc_number} Điều {article_no}\",\n            \"heading\": art[\"heading\"],\n            \"cites\": self._rows(CITES_SQL, [aid, limit]),\n            \"cited_by_count\": len(cited_by),\n            \"cited_by\": cited_by[:limit],\n            \"qas\": self._count(\"edges_qa_article\", \"qa_id\", aid),\n        }\n\n    def related_provisions(self, doc_number, article_no, limit=3,\n                           min_shared=2):\n        \"\"\"Articles cited in the same Q&A answers, ranked by\n        shared * ln(N / df): the number of shared Q&As weighted by how rare\n        the other article is, so that articles cited in almost every answer\n        do not dominate.\"\"\"\n        aid = self._article(doc_number, article_no)[\"article_id\"]\n        sql = RELATED_SQL.format(table=\"edges_qa_article\", unit=\"qa_id\")\n        return {\"article\": f\"{doc_number} Điều {article_no}\",\n                \"in_qas\": self._rows(sql, [aid, aid, min_shared, limit])}\n\n\ndef _wrap(text, indent=\"    \", width=78):\n    return textwrap.fill(str(text), width=width, initial_indent=indent,\n                         subsequent_indent=indent)\n\n\ndef _art(no):\n    return f\" Điều {no}\" if no else \"\"\n\n\ndef to_text(result):\n    \"\"\"Render a tool result as the short text a tool returns to the model.\"\"\"\n    lines = []\n    if \"validity\" in result:\n        lines.append(f\"{result['doc_number']} ({result['title']}): \"\n                     f\"validity {result['validity']}, \"\n                     f\"in force: {result['in_force']}\")\n        for e in result[\"superseded_by\"]:\n            lines.append(f\"  {e['kind']} by {e['by_number']} \"\n                         f\"from {e['effective_date']}\")\n            lines.append(_wrap(f\"evidence: {e['evidence']}\"))\n        for e in result[\"amended_by\"][-3:]:\n            lines.append(f\"  {e['kind']} by {e['by_number']} \"\n                         f\"from {e['effective_date']}\")\n        hidden = len(result[\"amended_by\"]) - 3\n        if hidden > 0:\n            lines.append(f\"  ({hidden} earlier amendments not shown)\")\n    elif \"cites\" in result:\n        lines.append(f\"{result['article']}: {result['heading']}\")\n        for c in result[\"cites\"]:\n            lines.append(f\"  cites {c['doc_number']}{_art(c['article_no'])}\")\n        lines.append(f\"  cited by {result['cited_by_count']} documents or \"\n                     f\"articles, newest first:\")\n        for c in result[\"cited_by\"]:\n            lines.append(f\"    {c['doc_number']}{_art(c['article_no'])} \"\n                         f\"(issued {c['issue_date']})\")\n        lines.append(f\"  cited in {result['qas']:,} Q&A answers\")\n    else:\n        lines.append(f\"{result['article']}: provisions cited together with it\")\n        lines.append(\"  in Q&As (shared / all citing it / score):\")\n        for r in result[\"in_qas\"]:\n            head = textwrap.shorten(r[\"heading\"] or \"-\", width=52,\n                                    placeholder=\" …\")\n            lines.append(f\"    {r['doc_number']}{_art(r['article_no'])}: \"\n                         f\"{head}\")\n            lines.append(f\"      {r['shared']:,} / {r['df']:,} / \"\n                         f\"{r['score']}\")\n    return \"\\n\".join(lines)\n",
    "file": "examples/vlonto_tools.py",
    "output": null
   }
  },
  "export": {
-  "nt_gz_bytes": 48202351,
+  "nt_gz_bytes": 48202832,
   "part_wall_s": {
    "areas": 0.0,
    "articles": 6.9,
@@ -3881,19 +3881,19 @@
    "terms": 215633
   },
   "release": {
-   "build_date": "2026-11-12",
+   "build_date": "2026-12-02",
    "courts_included": false,
    "deferred_sources": {
     "anle-toaan-gov-vn": {
-     "planned_release": "2.0.0",
+     "planned_release": "3.0.0",
      "revision": "d6124923ddcba618811644f433de7c748a291e22"
     },
     "cbba-toaan-gov-vn": {
-     "planned_release": "2.0.0",
+     "planned_release": "3.0.0",
      "revision": "8ace3afc9c974afd51e12dccbefd4b3ba54ce1ec"
     }
    },
-   "release": "v1",
+   "release": "v2",
    "sources": [
     "thuvienphapluat-vn-vbpl",
     "thuvienphapluat-vn-hdpl",
@@ -3901,7 +3901,7 @@
     "thuvienphapluat-vn-htpl"
    ],
    "validity_as_of": "2026-11-08",
-   "version": "1.0.0"
+   "version": "2.0.0"
   },
   "triples_total": 6963753,
   "wall_s": 7.2,
@@ -3942,107 +3942,107 @@
    "Ontology (`vlonto.ttl`, `vlonto-shapes.ttl`, documentation): **CC BY 4.0**, creator tmquan.",
    "Website Traces page data (`site/data/traces/`): VLOnto's traces, scores and drawings under **CC BY 4.0**; the titles of the 538 traced questions it holds remain subject to the source terms of thuvienphapluat.vn (see 2.2).",
    "Knowledge-graph tables and RDF dumps: VLOnto's own contributions (resolution, structure, derived edges, validity) are released under **CC BY 4.0**; records derived from the `other`-licensed sources (`hdpl`, `tnpl`, `htpl`) contain only identifiers, links, dates, categories, short labels and derived edges, and remain subject to the source terms of thuvienphapluat.vn.",
-   "Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v1 describes the four thuvienphapluat.vn datasets; the court datasets appear from v2."
+   "Every source dataset of the build is described in the graph as a `vlo:SourceDataset` with revision, licence IRI and attribution text, and every node carries `vlo:sourceDataset`. Release v2 describes the four thuvienphapluat.vn datasets; the court datasets appear from v3."
   ],
-  "policy_version_line": "Version 1.0.0 (release v1). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v2: v1 reads nothing from them, and their rules (section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`)."
+  "policy_version_line": "Version 2.0.0 (release v2). Decided 2026-11-11 for 0.1.0 from the cards (`README.md`) of the source datasets, downloaded at the pinned revisions below; revised 2026-11-12 for release v1, which is built from the four thuvienphapluat.vn datasets only; release v2 (2026-12-02) has the same sources and content under the identifier base https://tmquan.github.io/ViLeOn/. The two court datasets (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) are planned for v3: v2 reads nothing from them, and their rules (section 2.5) apply again when they are added (build switch `VLONTO_INCLUDE_COURTS=1`)."
  },
  "manifest": {
-  "build_date": "2026-11-12",
+  "build_date": "2026-12-02",
   "files": [
    {
     "bytes": 117167,
     "file": "dashboard.json",
-    "sha256": "717fce1459c470f6e49d18484a06bca914073b3bec83837b8b3ad8fe192c416c",
+    "sha256": "7e07359791bcd6696c4250d6d63616d5b24394086412817a45673d060e5b6f23",
     "within_20MB": true
    },
    {
     "bytes": 9889490,
     "file": "legal_network.json",
-    "sha256": "91d797ef11ae193ab80afd86e46dce553e6bce04a6b1f203dafccfbb26c7a7e8",
+    "sha256": "108cfd28bb3e898aea96493ea639452f635b69bf037176a4ba77b1e435e4a145",
     "within_20MB": true
    },
    {
     "bytes": 1875595,
     "file": "legal_network_lite.json",
-    "sha256": "d44bfdae8b41f4a256213e3ada1d9d7b51f64b2107c503d4676589fa5e6f6e6d",
+    "sha256": "2ba1c412daf27ae85753874e0550315d2fe9294cab436c804f107ddc67d3d5b0",
     "within_20MB": true
    },
    {
     "bytes": 117740,
     "file": "ontology_graph.json",
-    "sha256": "2023dd9e873fc897f2e219d284583c86940fa5c7334c0e8a93b57616a320873c",
+    "sha256": "f5dbdb729bc6cf22d91a6e6f50f131e01c62740b35424d660d17bfa7cc9f668d",
     "within_20MB": true
    },
    {
-    "bytes": 6596,
+    "bytes": 6606,
     "file": "sparql_examples.json",
-    "sha256": "cd5a24805c04ec3ae59108c6dd03cb03efe81c85ede5431b104915c467df2a9c",
+    "sha256": "6041f055024e541d4e5553ee156de169ca64a2850e632aca4217151c22ecd803",
     "within_20MB": true
    },
    {
     "bytes": 1856,
     "file": "stats.json",
-    "sha256": "5ef64500e5f10af59c0730f59abc78be4ab7b9bc168af8796ea2d9310a6e8e52",
+    "sha256": "0a1b3c660683439f69f6c62d4ff9ebd0aea4294815e61ac440e1e4a8695bf88c",
     "within_20MB": true
    },
    {
     "bytes": 117235,
     "file": "js/dashboard.js",
-    "sha256": "19e36444724ba26ff35b3a4cb7ab18237e91a7fb0dbfa8688a0cfe7f43728373",
+    "sha256": "fac6d412db4e5d72e8356e08951481ecf9039f24a43359f690dd4690539f48bc",
     "within_20MB": true
    },
    {
     "bytes": 9889562,
     "file": "js/legal_network.js",
-    "sha256": "00db76e6cc0f355c32ccecd926e90914c5eef6a7959cbbc206336a08753dad05",
+    "sha256": "0fe2598e59477b21ff444b6b3afb3e8c33d2bbb3b8cd24541dec72f89a9c7abb",
     "within_20MB": true
    },
    {
     "bytes": 1875672,
     "file": "js/legal_network_lite.js",
-    "sha256": "4b09658c61d39dfc95cb7a9ab6a6fd691d77a8f137c588d1722838d422632285",
+    "sha256": "c94feb3215909c6fe8d353520981876260170548da87aebb3f3eb44f11994a0c",
     "within_20MB": true
    },
    {
-    "bytes": 2785,
+    "bytes": 2758,
     "file": "js/manifest.js",
-    "sha256": "9be87f9ea65daf1f62a3ec7b161028a0576f152decf286d9fcb9b8fcf0850b01",
+    "sha256": "260dcbf99cbf813ff295f5a092b0eafa4ff9998ce8888f8851527a5f4a4791cc",
     "within_20MB": true
    },
    {
     "bytes": 117813,
     "file": "js/ontology_graph.js",
-    "sha256": "351588a06c6fd1d00ec2eee1b91c12316fffb28f2881947581001e7a183eb7bb",
+    "sha256": "7126c977e353125164a971a90ccc91d026c9871a0234deb07c9a55d356aecc3c",
     "within_20MB": true
    },
    {
-    "bytes": 6670,
+    "bytes": 6680,
     "file": "js/sparql_examples.js",
-    "sha256": "78c4b2ed656d30a117d9967afae41de66e2c14f3b9ed04a9dd6a323690bb85fa",
+    "sha256": "5b5706913d87431f185774d1b94bce6e5eba73a888dc6cf8b163e20b1bf54986",
     "within_20MB": true
    },
    {
     "bytes": 1920,
     "file": "js/stats.js",
-    "sha256": "0315b8d42ff78145d4cc1bff5f7a37cd6e6bcf92d186860821e6efe19a9769e4",
+    "sha256": "06c511588b85453828d2494b9bc474ca6aa5d87861610ef8e75443700acdbe94",
     "within_20MB": true
    },
    {
-    "bytes": 2715424,
+    "bytes": 2715941,
     "file": "js/vlonto_core_ttl.js",
-    "sha256": "0e8a4483d2333e6da4103aad5bfe411cebd94eda1c51980ca308807a95910e74",
+    "sha256": "a4e449d0003b7b15d08c513f75162044ad2f57a65ff0fa073e6af8445b4a572e",
     "within_20MB": true
    },
    {
-    "bytes": 124873,
+    "bytes": 125252,
     "file": "js/vlonto_ontology_ttl.js",
-    "sha256": "795945bd0634e1166975617c3f28fc732f8c409188325f19c7b8a41234b7c682",
+    "sha256": "13cc4003f6aeac64141e66cf8453b65acb498ccef9e4a69851be0559b99fe726",
     "within_20MB": true
    }
   ],
   "note": "js/<name>.js twins assign window.VLONTO[name] for file:// use; js/manifest.js is written after this list",
-  "release": "v1",
-  "version": "1.0.0"
+  "release": "v2",
+  "version": "2.0.0"
  },
  "ontology": {
   "alignments": [
@@ -4427,20 +4427,20 @@
   },
   "header": {
    "created": "2026-11-11",
-   "description_en": "VLOnto describes Vietnamese legal documents and their provisions, the bodies that issue them, their validity and the dated events that replace, amend or repeal them, legal-basis and citation links, court decisions and case-law precedents, legal questions and answers, legal terminology, legal news and the classification schemes used to organise them. Terms are aligned with ELI (European Legislation Identifier), SKOS, DCTERMS, PROV-O, schema.org and the W3C Organization ontology by sub-class and sub-property axioms. The VLOnto knowledge graph instantiates the ontology from public datasets of Vietnamese legal material: release 1.0.0 uses the four thuvienphapluat.vn datasets (legal documents, legal Q&As, legal terminology and legal news); court decisions, courts and precedents are modelled by the judiciary module and are populated from release 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn).",
-   "editorial_note_en": "Release 1.0.0 (v1): the knowledge graph is built from the four thuvienphapluat.vn datasets tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl and -htpl. The court datasets tmquan/anle-toaan-gov-vn and tmquan/cbba-toaan-gov-vn are planned for release 2.0; the judiciary classes and properties are kept in the ontology and marked with a scope note.",
-   "editorial_note_vi": "Phiên bản 1.0.0 (v1): đồ thị tri thức được xây dựng từ bốn bộ dữ liệu của thuvienphapluat.vn: tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl và -htpl. Các bộ dữ liệu tòa án tmquan/anle-toaan-gov-vn và tmquan/cbba-toaan-gov-vn được dự kiến đưa vào phiên bản 2.0; các lớp và thuộc tính của mô-đun tư pháp vẫn được giữ trong bản thể và có ghi chú phạm vi.",
-   "instance_base": "https://tmquan.github.io/VLOnto/id/",
-   "iri": "https://tmquan.github.io/VLOnto/ontology",
+   "description_en": "VLOnto describes Vietnamese legal documents and their provisions, the bodies that issue them, their validity and the dated events that replace, amend or repeal them, legal-basis and citation links, court decisions and case-law precedents, legal questions and answers, legal terminology, legal news and the classification schemes used to organise them. Terms are aligned with ELI (European Legislation Identifier), SKOS, DCTERMS, PROV-O, schema.org and the W3C Organization ontology by sub-class and sub-property axioms. The VLOnto knowledge graph instantiates the ontology from public datasets of Vietnamese legal material: release 2.0.0 uses the four thuvienphapluat.vn datasets (legal documents, legal Q&As, legal terminology and legal news); court decisions, courts and precedents are modelled by the judiciary module and are populated from release 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn).",
+   "editorial_note_en": "Release 2.0.0 (v2): the knowledge graph is built from the four thuvienphapluat.vn datasets tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl and -htpl; its content is that of release 1.0.0, and the ontology namespace and the instance identifiers moved from https://tmquan.github.io/VLOnto/ to https://tmquan.github.io/ViLeOn/. The court datasets tmquan/anle-toaan-gov-vn and tmquan/cbba-toaan-gov-vn are planned for release 3.0; the judiciary classes and properties are kept in the ontology and marked with a scope note.",
+   "editorial_note_vi": "Phiên bản 2.0.0 (v2): đồ thị tri thức được xây dựng từ bốn bộ dữ liệu của thuvienphapluat.vn: tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl và -htpl; nội dung giống phiên bản 1.0.0, không gian tên của bản thể và các định danh thực thể được chuyển từ https://tmquan.github.io/VLOnto/ sang https://tmquan.github.io/ViLeOn/. Các bộ dữ liệu tòa án tmquan/anle-toaan-gov-vn và tmquan/cbba-toaan-gov-vn được dự kiến đưa vào phiên bản 3.0; các lớp và thuộc tính của mô-đun tư pháp vẫn được giữ trong bản thể và có ghi chú phạm vi.",
+   "instance_base": "https://tmquan.github.io/ViLeOn/id/",
+   "iri": "https://tmquan.github.io/ViLeOn/ontology",
    "license": "https://creativecommons.org/licenses/by/4.0/",
-   "modified": "2026-11-12",
-   "namespace": "https://tmquan.github.io/VLOnto/ontology#",
-   "prior_version": "https://tmquan.github.io/VLOnto/ontology/0.1.0",
+   "modified": "2026-12-02",
+   "namespace": "https://tmquan.github.io/ViLeOn/ontology#",
+   "prior_version": "https://tmquan.github.io/VLOnto/ontology/1.0.0",
    "title_en": "VLOnto: Vietnamese Legal Ontology",
    "title_vi": "VLOnto: Bản thể học pháp luật Việt Nam",
    "triples": 2061,
-   "version": "1.0.0",
-   "version_iri": "https://tmquan.github.io/VLOnto/ontology/1.0.0"
+   "version": "2.0.0",
+   "version_iri": "https://tmquan.github.io/ViLeOn/ontology/2.0.0"
   },
   "modules": [
    {
@@ -4530,8 +4530,8 @@
     "label_en": "judiciary",
     "label_vi": "tư pháp",
     "notation": "judiciary",
-    "scope_note_en": "The terms of this module are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no court data.",
-    "scope_note_vi": "Các khái niệm của mô-đun này có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu tòa án."
+    "scope_note_en": "The terms of this module are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no court data.",
+    "scope_note_vi": "Các khái niệm của mô-đun này có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu tòa án."
    },
    {
     "counts": {
@@ -4611,11 +4611,11 @@
   ],
   "prefixes": [
    {
-    "namespace": "https://tmquan.github.io/VLOnto/ontology#",
+    "namespace": "https://tmquan.github.io/ViLeOn/ontology#",
     "prefix": "vlo"
    },
    {
-    "namespace": "https://tmquan.github.io/VLOnto/id/",
+    "namespace": "https://tmquan.github.io/ViLeOn/id/",
     "prefix": "vlid"
    },
    {
@@ -4720,8 +4720,8 @@
     "label_en": "Case categories",
     "label_vi": "Loại vụ việc",
     "module": "judiciary",
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."
    },
    {
     "concepts": [
@@ -4802,8 +4802,8 @@
     "label_en": "Court levels",
     "label_vi": "Cấp Tòa án",
     "module": "judiciary",
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."
    },
    {
     "concepts": [
@@ -5027,8 +5027,8 @@
     "label_en": "Instance levels",
     "label_vi": "Cấp xét xử",
     "module": "judiciary",
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."
    },
    {
     "concepts": [],
@@ -5366,8 +5366,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định.",
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định.",
     "super": [
      "skos:Concept"
     ]
@@ -5527,8 +5527,8 @@
     "module": "agents",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:PublicAuthority"
     ]
@@ -5552,8 +5552,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:JudicialDocument"
     ]
@@ -5575,8 +5575,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định.",
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định.",
     "super": [
      "skos:Concept"
     ]
@@ -5598,8 +5598,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:CourtDecision"
     ]
@@ -5738,8 +5738,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions.",
-    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định.",
+    "scope_note_en": "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions.",
+    "scope_note_vi": "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định.",
     "super": [
      "skos:Concept"
     ]
@@ -5832,8 +5832,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:CourtDecision"
     ]
@@ -5857,8 +5857,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "schema:CreativeWork"
     ]
@@ -6230,8 +6230,8 @@
     "module": "judiciary",
     "range": [],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:JudicialDocument"
     ]
@@ -6561,8 +6561,8 @@
      "vlo:LegalDocument"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:refersTo"
     ]
@@ -6588,8 +6588,8 @@
      "vlo:Precedent"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:citesCase"
     ]
@@ -6615,8 +6615,8 @@
      "vlo:Provision"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:refersTo"
     ]
@@ -6642,8 +6642,8 @@
      "vlo:CaseCategory"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": []
    },
    {
@@ -6776,8 +6776,8 @@
      "vlo:JudicialDocument"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "vlo:refersTo"
     ]
@@ -6828,8 +6828,8 @@
      "vlo:CourtLevel"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": []
    },
    {
@@ -6853,8 +6853,8 @@
      "vlo:Court"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "dcterms:creator"
     ]
@@ -7040,8 +7040,8 @@
      "vlo:InstanceLevel"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": []
    },
    {
@@ -7551,8 +7551,8 @@
      "vlo:CourtDecision"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "prov:wasDerivedFrom"
     ]
@@ -7707,8 +7707,8 @@
      "xsd:string"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": []
    },
    {
@@ -7732,8 +7732,8 @@
      "xsd:date"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "dcterms:date"
     ]
@@ -7759,8 +7759,8 @@
      "xsd:string"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "dcterms:identifier"
     ]
@@ -8169,8 +8169,8 @@
      "xsd:string"
     ],
     "restrictions": 0,
-    "scope_note_en": "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term.",
-    "scope_note_vi": "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này.",
+    "scope_note_en": "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term.",
+    "scope_note_vi": "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này.",
     "super": [
      "dcterms:identifier"
     ]
@@ -8611,14 +8611,14 @@
     "disjointness_detected": true,
     "functional_clash_detected": true,
     "inconsistencies": [
-     "Disjoint classes https://tmquan.github.io/VLOnto/ontology#Law and https://tmquan.github.io/VLOnto/ontology#Decree have a common individual https://tmquan.github.io/VLOnto/id/test/bad-doc",
-     "Disjoint classes https://tmquan.github.io/VLOnto/ontology#Law and https://tmquan.github.io/VLOnto/ontology#Decree have a common individual https://tmquan.github.io/VLOnto/id/test/bad-doc-2"
+     "Disjoint classes https://tmquan.github.io/ViLeOn/ontology#Law and https://tmquan.github.io/ViLeOn/ontology#Decree have a common individual https://tmquan.github.io/ViLeOn/id/test/bad-doc",
+     "Disjoint classes https://tmquan.github.io/ViLeOn/ontology#Law and https://tmquan.github.io/ViLeOn/ontology#Decree have a common individual https://tmquan.github.io/ViLeOn/id/test/bad-doc-2"
     ],
     "n_inconsistencies": 2,
     "sameAs_between_test_nodes": [
      [
-      "https://tmquan.github.io/VLOnto/id/test/bad-doc",
-      "https://tmquan.github.io/VLOnto/id/test/bad-doc-2"
+      "https://tmquan.github.io/ViLeOn/id/test/bad-doc",
+      "https://tmquan.github.io/ViLeOn/id/test/bad-doc-2"
      ]
     ]
    },
@@ -8640,8 +8640,8 @@
    "ontology_iri_typed": true,
    "ontology_triples": 2061,
    "shapes_triples": 463,
-   "version": "1.0.0",
-   "versionIRI": "https://tmquan.github.io/VLOnto/ontology/1.0.0"
+   "version": "2.0.0",
+   "versionIRI": "https://tmquan.github.io/ViLeOn/ontology/2.0.0"
   },
   "pass": true,
   "pylode": {
@@ -8660,20 +8660,20 @@
    "court_terms": 26,
    "court_terms_without_note": [],
    "expected": {
-    "modified": "2026-11-12",
+    "modified": "2026-12-02",
     "sources": [
      "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-hdpl",
      "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-htpl",
      "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-tnpl",
      "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl"
     ],
-    "versionIRI": "https://tmquan.github.io/VLOnto/ontology/1.0.0",
-    "versionInfo": "1.0.0"
+    "versionIRI": "https://tmquan.github.io/ViLeOn/ontology/2.0.0",
+    "versionInfo": "2.0.0"
    },
-   "modified": "2026-11-12",
+   "modified": "2026-12-02",
    "n_sources": 4,
    "pass": true,
-   "priorVersion": "https://tmquan.github.io/VLOnto/ontology/0.1.0",
+   "priorVersion": "https://tmquan.github.io/VLOnto/ontology/1.0.0",
    "scope_notes": 26,
    "sources": [
     "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-hdpl",
@@ -8682,19 +8682,19 @@
     "https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl"
    ],
    "sources_match": true,
-   "versionIRI": "https://tmquan.github.io/VLOnto/ontology/1.0.0",
-   "versionInfo": "1.0.0"
+   "versionIRI": "https://tmquan.github.io/ViLeOn/ontology/2.0.0",
+   "versionInfo": "2.0.0"
   },
   "shacl": {
    "mode": "data graph + shacl_support(ontology); no ont_graph, no inference",
    "negative": {
     "conforms": false,
     "focus_nodes": [
-     "https://tmquan.github.io/VLOnto/id/test/bad-article",
-     "https://tmquan.github.io/VLOnto/id/test/bad-change",
-     "https://tmquan.github.io/VLOnto/id/test/bad-doc",
-     "https://tmquan.github.io/VLOnto/id/test/bad-doc-2",
-     "https://tmquan.github.io/VLOnto/id/test/bad-term"
+     "https://tmquan.github.io/ViLeOn/id/test/bad-article",
+     "https://tmquan.github.io/ViLeOn/id/test/bad-change",
+     "https://tmquan.github.io/ViLeOn/id/test/bad-doc",
+     "https://tmquan.github.io/ViLeOn/id/test/bad-doc-2",
+     "https://tmquan.github.io/ViLeOn/id/test/bad-term"
     ],
     "focus_path_pairs": [
      "bad-article:inDocument",
@@ -8992,7 +8992,7 @@
  },
  "pipeline_log": null,
  "provenance": {
-  "$V/build/kg/data_dictionary.json": "a1cebf64f35c5dbd3fe3596520057a15eb8c5fbabe2e3d4ed511acb843c295d2",
+  "$V/build/kg/data_dictionary.json": "fa0db3a846fec69c59e3b31031c87c02c0af4b872a759a3676a2bb863855bddc",
   "$V/build/kg/doc_types.parquet": "4492320fcc76b56224d8914614b4cdd210629bfae75c3b632c7331fb59df1eaa",
   "$V/build/playbook/inputs/data_report.md": "1635fa70cb768011d2030764142ff55d4ca415af2523baaf80554c27100a795e",
   "$V/build/playbook/inputs/vn_legal_agent_guide.md": "75eef44980837904e309ba1cf33be5fc72832a85f7c1788bde6af5ef07f8a72c",
@@ -9003,35 +9003,35 @@
   "$V/build/reports/kg_report.md": "8d65ff0c19d806d130671c9e1c785c5d443a04cb408480de6d44154e18de493c",
   "$V/build/reports/ontology_check.json": "fba92b6e0532f5d6214d6f49710112ca4d5159926404d556d596436ade9d2b91",
   "$V/build/reports/validation.json": "31f30e75f2ac252d1e7ef457308fdce0adbddae02ebdb02109b256fa293f9c7a",
-  "$V/build/site_data/dashboard.json": "717fce1459c470f6e49d18484a06bca914073b3bec83837b8b3ad8fe192c416c",
-  "$V/build/site_data/legal_network.json": "91d797ef11ae193ab80afd86e46dce553e6bce04a6b1f203dafccfbb26c7a7e8",
-  "$V/build/site_data/legal_network_lite.json": "d44bfdae8b41f4a256213e3ada1d9d7b51f64b2107c503d4676589fa5e6f6e6d",
-  "$V/build/site_data/manifest.json": "1eaa4f935b5f9139eeaa06b8b33b093b30ab174e5de0d670acead5852116f9e4",
-  "$V/build/site_data/ontology_graph.json": "2023dd9e873fc897f2e219d284583c86940fa5c7334c0e8a93b57616a320873c",
-  "$V/build/site_data/sparql_examples.json": "cd5a24805c04ec3ae59108c6dd03cb03efe81c85ede5431b104915c467df2a9c",
-  "$V/build/site_data/stats.json": "5ef64500e5f10af59c0730f59abc78be4ab7b9bc168af8796ea2d9310a6e8e52",
+  "$V/build/site_data/dashboard.json": "7e07359791bcd6696c4250d6d63616d5b24394086412817a45673d060e5b6f23",
+  "$V/build/site_data/legal_network.json": "108cfd28bb3e898aea96493ea639452f635b69bf037176a4ba77b1e435e4a145",
+  "$V/build/site_data/legal_network_lite.json": "2ba1c412daf27ae85753874e0550315d2fe9294cab436c804f107ddc67d3d5b0",
+  "$V/build/site_data/manifest.json": "249d012723d7c01f4243843b5a2bf3fc251ac941f9db2f6bb570d2c11cea7ac1",
+  "$V/build/site_data/ontology_graph.json": "f5dbdb729bc6cf22d91a6e6f50f131e01c62740b35424d660d17bfa7cc9f668d",
+  "$V/build/site_data/sparql_examples.json": "6041f055024e541d4e5553ee156de169ca64a2850e632aca4217151c22ecd803",
+  "$V/build/site_data/stats.json": "0a1b3c660683439f69f6c62d4ff9ebd0aea4294815e61ac440e1e4a8695bf88c",
   "$V/build/traces/index.json": "e8ed286bd43291a86e7422b7c1eaad50086903ba191b9404cfb670c040deb4e5",
-  "$V/repo/docs/licence_policy.md": "04ee4df52639c3bfebe3181c225a888012d5c529777e415a946eef4c270270ac",
-  "$V/repo/docs/spot_check_review.json": "a8f41275cbf074755d46789ccdfeb62d67d2c12fea323b127e7a75d4233f22b2",
-  "$V/repo/ontology/vlonto-shapes.ttl": "8aec3dc3d0462985f6dcdd167531b6ce85ae24661111718a32d09e29d8f2d2b0",
-  "$V/repo/ontology/vlonto.ttl": "5c49e90eac33eb0d2dd55c5c29b50ad6c7b0e764b06b33d3bbc20fbf1ecf1b84",
+  "$V/repo/docs/licence_policy.md": "4617c6ef76635f0c6171e6ce0082b97c8a4ae2fab801bf00bdbba2b8c0a38301",
+  "$V/repo/docs/spot_check_review.json": "cb0bd0135dfc1b064f745ed7ac6b43bbc50beb1ac0adbfec5534f11eff8dc0bc",
+  "$V/repo/ontology/vlonto-shapes.ttl": "0359e22c4eb4e5d9c36a6bdf6360af3993ccf8968566ddf85766c95ff1f2a350",
+  "$V/repo/ontology/vlonto.ttl": "e56fb3fbbb2eed9649b8146f8b2c82f11859e04bb6307eac5f54b4de8ab34e75",
   "$V/repo/playbook/examples/agent_demo.py": "18431f0925687fef925eb84a6aafc27fbc5573cdc8e37f9bf78f1f2498a52b0d",
   "$V/repo/playbook/examples/load_full_dump.py": "d45957261dee1b5bdd217075e21a79398bf4867f77a5022480b2f6dd65a34fe8",
   "$V/repo/playbook/examples/quickstart_duckdb.py": "b80093faf871d279c85258462ba5798fb9c2046fc6b32be304408666b630a01e",
   "$V/repo/playbook/examples/quickstart_polars.py": "9748ca6b18d1a30009cb1fc7732f1b0910451a8cb8cd9dea9174ed845738ab79",
-  "$V/repo/playbook/examples/quickstart_sparql.py": "ad071d112fd959fda2c33face5130b6828d355da26c9b5d073126a182cee32dd",
-  "$V/repo/playbook/examples/vlonto_tools.py": "ae99efbfe2135fd8d259c164606670ab938e2bd1ff20e20b957440b873e4cdb7",
-  "$V/repo/playbook/recipes/r1_replaced_by.rq": "09688ec2111d84c11f0dae3c68315e7823f18aaeec9d7eef74312caf48b8cd57",
+  "$V/repo/playbook/examples/quickstart_sparql.py": "8b288a6ffce61d5b93a26821ced8aa839397c9848bca6843a1ba64fd9fbcb83b",
+  "$V/repo/playbook/examples/vlonto_tools.py": "063a3cefca0c3ff31ba0c5c51286e2bf8006abbba62819a7c11a4c0eda33a85a",
+  "$V/repo/playbook/recipes/r1_replaced_by.rq": "b3af41aac56861342c3c77c0bd995f0bfb64499dc51f5b8c9e3b19182a3b370c",
   "$V/repo/playbook/recipes/r1_replaced_by.sql": "ace071329f8b8162da1cd1e168588f1f636a2803fe10e98ebc8c83c659d7144d",
-  "$V/repo/playbook/recipes/r2_amendment_history.rq": "32656b85df61c97cfc438be3ba7339ec40737303150aaf68766105c59bdc7d26",
+  "$V/repo/playbook/recipes/r2_amendment_history.rq": "2468da89979c6f5775d811602c05af6cf6907fdd596ce5da8568f9950a673275",
   "$V/repo/playbook/recipes/r2_amendment_history.sql": "a8d82954c3dc5ec3b760ccd74e531a7226513a7f99b1ac7363effeea67240943",
-  "$V/repo/playbook/recipes/r3_legal_basis_chain.rq": "24a62875a2efa67def8eafa7867fa7d549cd569bc21f4f8305a1a355e38b6a62",
+  "$V/repo/playbook/recipes/r3_legal_basis_chain.rq": "0658cdaa95f241adf4956addf98288c3919a407a6e592f6695ff77e4528c1fef",
   "$V/repo/playbook/recipes/r3_legal_basis_chain.sql": "1abba21ed1e220e1bc694827edb7b3282f5d9e4eca0af2f436044b5cb947c547",
-  "$V/repo/playbook/recipes/r4_qa_articles.rq": "5a654e4fecc649586a4e38ab632beb010e909c03dfb09d8f5bd0fa5bf00ba103",
+  "$V/repo/playbook/recipes/r4_qa_articles.rq": "6d99dea54bd5d75c30b81ebd09a7bc940dabc70af9a5fc039e5934d1a09de20a",
   "$V/repo/playbook/recipes/r4_qa_articles.sql": "f51ef1822c72394932fb610c8f2d896bda27a320ad3b621fecdbd066c59359de",
-  "$V/repo/playbook/recipes/r5_qa_citing_article.rq": "73b472a5989d7a721a96ed1133a4c9239a275264a866cba8f106e6010d76fa8f",
+  "$V/repo/playbook/recipes/r5_qa_citing_article.rq": "65b16d03dea3e8c4f1e833b77e282d20294a25d7df04f0c21d978a4609716709",
   "$V/repo/playbook/recipes/r5_qa_citing_article.sql": "9587679d6da6e27749282ed9269af7d2280aa5c77eb664c781d37c70d88ec994",
-  "$V/repo/playbook/recipes/r6_terms_of_area.rq": "7fa094af33542a545c32c7e5e9452326d98ce188e6fab866c01e798a94cae038",
+  "$V/repo/playbook/recipes/r6_terms_of_area.rq": "d026a0042ff090903c72db6dd2d3c9bdd3e193589dce2b2465cb62ac1bb2e98f",
   "$V/repo/playbook/recipes/r6_terms_of_area.sql": "db1d5ad98ad2ecff758b476ed795aa4ecd0d68cb4fee536fba4cec7d8d56d198",
   "$V/repo/tools/requirements-web.lock": "d8178a495ad2413ed19a39fb6a6bb89d95343c3074013f39552daea9135ed2d4",
   "$V/repo/tools/vendor.lock.json": "5468fb7317279e03ab38ebf69411aa04d4e0cb4f19b732f56f6abc27bac2b1b2",
@@ -9041,7 +9041,7 @@
   {
    "id": "r1",
    "rq_file": "recipes/r1_replaced_by.rq",
-   "sparql": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n# What replaced the Labour Code 10/2012/QH13?\nSELECT ?number ?date ?evidence WHERE {\n  ?old vlo:documentNumber \"10/2012/QH13\" .\n  ?change vlo:affectedDocument ?old ;\n          vlo:changeKind vlo:change-replaced ;\n          vlo:actingDocument ?new ;\n          vlo:evidenceText ?evidence .\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?new vlo:documentNumber ?number .\n}\nORDER BY ?date ?number\n",
+   "sparql": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n# What replaced the Labour Code 10/2012/QH13?\nSELECT ?number ?date ?evidence WHERE {\n  ?old vlo:documentNumber \"10/2012/QH13\" .\n  ?change vlo:affectedDocument ?old ;\n          vlo:changeKind vlo:change-replaced ;\n          vlo:actingDocument ?new ;\n          vlo:evidenceText ?evidence .\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?new vlo:documentNumber ?number .\n}\nORDER BY ?date ?number\n",
    "sparql_result": {
     "core": {
      "columns": [
@@ -9098,7 +9098,7 @@
   {
    "id": "r2",
    "rq_file": "recipes/r2_amendment_history.rq",
-   "sparql": "PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n# Amendment history of the Land Law 31/2024/QH15\nSELECT ?date ?number ?kind WHERE {\n  ?law vlo:documentNumber \"31/2024/QH15\" .\n  ?change vlo:affectedDocument ?law ;\n          vlo:actingDocument ?by ;\n          vlo:changeKind ?k .\n  ?k skos:prefLabel ?kind FILTER (lang(?kind) = \"en\")\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?by vlo:documentNumber ?number .\n}\nORDER BY ?date ?number ?kind\n",
+   "sparql": "PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n# Amendment history of the Land Law 31/2024/QH15\nSELECT ?date ?number ?kind WHERE {\n  ?law vlo:documentNumber \"31/2024/QH15\" .\n  ?change vlo:affectedDocument ?law ;\n          vlo:actingDocument ?by ;\n          vlo:changeKind ?k .\n  ?k skos:prefLabel ?kind FILTER (lang(?kind) = \"en\")\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?by vlo:documentNumber ?number .\n}\nORDER BY ?date ?number ?kind\n",
    "sparql_result": {
     "core": {
      "columns": [
@@ -9267,7 +9267,7 @@
   {
    "id": "r3",
    "rq_file": "recipes/r3_legal_basis_chain.rq",
-   "sparql": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n# Every document reachable from 99/2025/TT-BTC by vlo:legalBasis (any depth)\nSELECT DISTINCT ?number ?title WHERE {\n  ?doc vlo:documentNumber \"99/2025/TT-BTC\" ;\n       vlo:legalBasis+ ?basis .\n  ?basis vlo:title ?title .\n  OPTIONAL { ?basis vlo:documentNumber ?number }\n}\nORDER BY ?number ?title\n",
+   "sparql": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n# Every document reachable from 99/2025/TT-BTC by vlo:legalBasis (any depth)\nSELECT DISTINCT ?number ?title WHERE {\n  ?doc vlo:documentNumber \"99/2025/TT-BTC\" ;\n       vlo:legalBasis+ ?basis .\n  ?basis vlo:title ?title .\n  OPTIONAL { ?basis vlo:documentNumber ?number }\n}\nORDER BY ?number ?title\n",
    "sparql_result": {
     "core": {
      "columns": [
@@ -9425,7 +9425,7 @@
   {
    "id": "r4",
    "rq_file": "recipes/r4_qa_articles.rq",
-   "sparql": "PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n# Articles cited by the most Q&A answers; a clause or point target is\n# rolled up to its article with vlo:isPartOf*.\nSELECT ?label (COUNT(DISTINCT ?question) AS ?qas) WHERE {\n  ?question vlo:hasAnswer ?answer .\n  ?answer vlo:answerCitesProvision ?target .\n  ?target vlo:isPartOf* ?article .\n  ?article a vlo:Article ;\n           rdfs:label ?label .\n}\nGROUP BY ?article ?label\nORDER BY DESC(?qas) ?label\nLIMIT 10\n",
+   "sparql": "PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n# Articles cited by the most Q&A answers; a clause or point target is\n# rolled up to its article with vlo:isPartOf*.\nSELECT ?label (COUNT(DISTINCT ?question) AS ?qas) WHERE {\n  ?question vlo:hasAnswer ?answer .\n  ?answer vlo:answerCitesProvision ?target .\n  ?target vlo:isPartOf* ?article .\n  ?article a vlo:Article ;\n           rdfs:label ?label .\n}\nGROUP BY ?article ?label\nORDER BY DESC(?qas) ?label\nLIMIT 10\n",
    "sparql_result": {
     "full": {
      "columns": [
@@ -9555,7 +9555,7 @@
   {
    "id": "r5",
    "rq_file": "recipes/r5_qa_citing_article.rq",
-   "sparql": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\n# Q&As whose answer cites Article 35 of 45/2019/QH14 or one of its\n# clauses or points (newest first)\nSELECT DISTINCT ?id ?date WHERE {\n  BIND (<https://tmquan.github.io/VLOnto/id/document/333670/dieu-35> AS ?art)\n  ?target vlo:isPartOf* ?art .\n  ?answer vlo:answerCitesProvision ?target .\n  ?question vlo:hasAnswer ?answer ;\n            vlo:sourceId ?id .\n  OPTIONAL { ?question vlo:publishedDate ?date }\n}\nORDER BY DESC(?date) ?id\n",
+   "sparql": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\n# Q&As whose answer cites Article 35 of 45/2019/QH14 or one of its\n# clauses or points (newest first)\nSELECT DISTINCT ?id ?date WHERE {\n  BIND (<https://tmquan.github.io/ViLeOn/id/document/333670/dieu-35> AS ?art)\n  ?target vlo:isPartOf* ?art .\n  ?answer vlo:answerCitesProvision ?target .\n  ?question vlo:hasAnswer ?answer ;\n            vlo:sourceId ?id .\n  OPTIONAL { ?question vlo:publishedDate ?date }\n}\nORDER BY DESC(?date) ?id\n",
    "sparql_result": {
     "full": {
      "columns": [
@@ -9718,7 +9718,7 @@
   {
    "id": "r6",
    "rq_file": "recipes/r6_terms_of_area.rq",
-   "sparql": "PREFIX vlo:  <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n# Legal terms of the area labelled 'Labour and wages' (vi, en)\nSELECT ?vi ?en WHERE {\n  ?area skos:prefLabel \"Labour and wages\"@en .\n  ?term a vlo:LegalTerm ;\n        vlo:legalArea ?area ;\n        skos:prefLabel ?vi FILTER (lang(?vi) = \"vi\")\n  OPTIONAL { ?term skos:prefLabel ?en FILTER (lang(?en) = \"en\") }\n}\nORDER BY ?vi ?en\n",
+   "sparql": "PREFIX vlo:  <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n# Legal terms of the area labelled 'Labour and wages' (vi, en)\nSELECT ?vi ?en WHERE {\n  ?area skos:prefLabel \"Labour and wages\"@en .\n  ?term a vlo:LegalTerm ;\n        vlo:legalArea ?area ;\n        skos:prefLabel ?vi FILTER (lang(?vi) = \"vi\")\n  OPTIONAL { ?term skos:prefLabel ?en FILTER (lang(?en) = \"en\") }\n}\nORDER BY ?vi ?en\n",
    "sparql_result": {
     "full": {
      "columns": [
@@ -9853,6 +9853,12 @@
    "title": "Terms of a legal area"
   }
  ],
+ "reference_build": {
+  "build_date": "2026-11-12",
+  "note": "Release 2.0.0 has the content of the 1.0.0 build: counts, timings, check results and query outputs are those of that build; identifiers, release stamps, file sizes and checksums are those of the 2.0.0 files.",
+  "release": "v1",
+  "version": "1.0.0"
+ },
  "site_bundles": {
   "legal_network": {
    "bytes": 9889490,
@@ -9938,9 +9944,9 @@
     "validity": 8
    },
    "scalars": {
-    "generated": "2026-11-12",
+    "generated": "2026-12-02",
     "name": "VLOnto legal network",
-    "version": "1.0.0"
+    "version": "2.0.0"
    },
    "subsetting": "Node rows are arrays in the order of 'fields'; type/issuer/area/validity are indexes into the lookup lists (-1 = none). To subset in the browser, filter nodes (e.g. rank <= 3, a type, an area, degree >= k) and keep edges whose two endpoint indexes survive, re-indexing them; legal_network_lite.json is such a subset (all documents of rank <= 2 plus the highest-degree documents up to the node budget)."
   },
@@ -10029,9 +10035,9 @@
     "validity": 8
    },
    "scalars": {
-    "generated": "2026-11-12",
+    "generated": "2026-12-02",
     "name": "VLOnto legal network",
-    "version": "1.0.0"
+    "version": "2.0.0"
    },
    "subsetting": "Node rows are arrays in the order of 'fields'; type/issuer/area/validity are indexes into the lookup lists (-1 = none). To subset in the browser, filter nodes (e.g. rank <= 3, a type, an area, degree >= k) and keep edges whose two endpoint indexes survive, re-indexing them; legal_network_lite.json is such a subset (all documents of rank <= 2 plus the highest-degree documents up to the node budget)."
   },
@@ -10142,13 +10148,13 @@
      "label_vi": "khái niệm ngoài được liên kết"
     }
    ],
-   "notes": "instances = number of knowledge-graph nodes of the class (including subclasses for LegalDocument, Provision, CourtDecision, JudicialDocument); examples are up to 5 instances. Release v1 has no court data: the judiciary classes (and vlo:Court) have no instances; they are populated from v2 (scope_note_en).",
+   "notes": "instances = number of knowledge-graph nodes of the class (including subclasses for LegalDocument, Provision, CourtDecision, JudicialDocument); examples are up to 5 instances. Release v2 has no court data: the judiciary classes (and vlo:Court) have no instances; they are populated from v3 (scope_note_en).",
    "scalars": {
     "name": "VLOnto ontology graph",
-    "ontology_iri": "https://tmquan.github.io/VLOnto/ontology",
-    "ontology_version_iri": "https://tmquan.github.io/VLOnto/ontology/1.0.0",
-    "release": "v1",
-    "version": "1.0.0"
+    "ontology_iri": "https://tmquan.github.io/ViLeOn/ontology",
+    "ontology_version_iri": "https://tmquan.github.io/ViLeOn/ontology/2.0.0",
+    "release": "v2",
+    "version": "2.0.0"
    }
   }
  },
@@ -10160,12 +10166,12 @@
      {
       "date": "2021-01-01",
       "evidence": "Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực.",
-      "new": "https://tmquan.github.io/VLOnto/id/document/333670",
+      "new": "https://tmquan.github.io/ViLeOn/id/document/333670",
       "number": "45/2019/QH14"
      }
     ],
-    "ms": 3.4,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?new ?number ?date ?evidence WHERE {\n  ?old vlo:documentNumber \"10/2012/QH13\" .\n  ?change vlo:affectedDocument ?old ; vlo:changeKind vlo:change-replaced ; vlo:actingDocument ?new ; vlo:evidenceText ?evidence .\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?new vlo:documentNumber ?number .\n}",
+    "ms": 12.1,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?new ?number ?date ?evidence WHERE {\n  ?old vlo:documentNumber \"10/2012/QH13\" .\n  ?change vlo:affectedDocument ?old ; vlo:changeKind vlo:change-replaced ; vlo:actingDocument ?new ; vlo:evidenceText ?evidence .\n  OPTIONAL { ?change vlo:changeEffectiveDate ?date }\n  ?new vlo:documentNumber ?number .\n}",
     "rows_on_core": 1,
     "title_en": "What replaced the 2012 Labour Code?",
     "title_vi": "Văn bản nào thay thế Bộ luật Lao động 2012?",
@@ -10191,8 +10197,8 @@
       "laws": "15"
      }
     ],
-    "ms": 0.6,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?area (COUNT(?d) AS ?laws) WHERE {\n  ?d a vlo:Law ; vlo:isInForce true ; vlo:legalArea ?a .\n  ?a skos:prefLabel ?area FILTER(lang(?area) = \"en\")\n} GROUP BY ?area ORDER BY DESC(?laws)",
+    "ms": 2.3,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?area (COUNT(?d) AS ?laws) WHERE {\n  ?d a vlo:Law ; vlo:isInForce true ; vlo:legalArea ?a .\n  ?a skos:prefLabel ?area FILTER(lang(?area) = \"en\")\n} GROUP BY ?area ORDER BY DESC(?laws)",
     "rows_on_core": 27,
     "title_en": "Laws in force by area",
     "title_vi": "Số luật còn hiệu lực theo lĩnh vực",
@@ -10219,8 +10225,8 @@
       "title": "Bộ luật 35-L/CTN"
      }
     ],
-    "ms": 0.1,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?title ?number ?status WHERE {\n  ?d a vlo:Code ; vlo:title ?title ; vlo:validityStatus ?v .\n  OPTIONAL { ?d vlo:documentNumber ?number }\n  ?v skos:prefLabel ?status FILTER(lang(?status) = \"en\")\n} ORDER BY ?title",
+    "ms": 0.5,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?title ?number ?status WHERE {\n  ?d a vlo:Code ; vlo:title ?title ; vlo:validityStatus ?v .\n  OPTIONAL { ?d vlo:documentNumber ?number }\n  ?v skos:prefLabel ?status FILTER(lang(?status) = \"en\")\n} ORDER BY ?title",
     "rows_on_core": 30,
     "title_en": "Codes and their validity",
     "title_vi": "Các bộ luật và tình trạng hiệu lực",
@@ -10248,8 +10254,8 @@
       "title": "Luật Đất đai"
      }
     ],
-    "ms": 0.3,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?title ?number (COUNT(?by) AS ?amendments) WHERE {\n  ?by vlo:amends ?d . ?d vlo:title ?title . OPTIONAL { ?d vlo:documentNumber ?number }\n} GROUP BY ?title ?number ORDER BY DESC(?amendments) LIMIT 20",
+    "ms": 1.5,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?title ?number (COUNT(?by) AS ?amendments) WHERE {\n  ?by vlo:amends ?d . ?d vlo:title ?title . OPTIONAL { ?d vlo:documentNumber ?number }\n} GROUP BY ?title ?number ORDER BY DESC(?amendments) LIMIT 20",
     "rows_on_core": 20,
     "title_en": "Most amended laws",
     "title_vi": "Các luật được sửa đổi nhiều nhất",
@@ -10262,12 +10268,12 @@
    {
     "first_rows": [
      {
-      "basis": "https://tmquan.github.io/VLOnto/id/document/215627",
+      "basis": "https://tmquan.github.io/ViLeOn/id/document/215627",
       "title": "Hiến pháp Nước cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
      }
     ],
-    "ms": 0.0,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?basis ?title WHERE {\n  ?d vlo:documentNumber \"31/2024/QH15\" ; vlo:legalBasis ?basis . ?basis vlo:title ?title .\n}",
+    "ms": 0.1,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?basis ?title WHERE {\n  ?d vlo:documentNumber \"31/2024/QH15\" ; vlo:legalBasis ?basis . ?basis vlo:title ?title .\n}",
     "rows_on_core": 1,
     "title_en": "Legal basis of the 2024 Land Law",
     "title_vi": "Căn cứ pháp lý của Luật Đất đai 2024",
@@ -10279,20 +10285,20 @@
    {
     "first_rows": [
      {
-      "citing": "https://tmquan.github.io/VLOnto/id/document/621341",
+      "citing": "https://tmquan.github.io/ViLeOn/id/document/621341",
       "title": "Luật Công nghiệp công nghệ số"
      },
      {
-      "citing": "https://tmquan.github.io/VLOnto/id/document/583769",
+      "citing": "https://tmquan.github.io/ViLeOn/id/document/583769",
       "title": "Luật Di sản văn hóa"
      },
      {
-      "citing": "https://tmquan.github.io/VLOnto/id/document/372143",
+      "citing": "https://tmquan.github.io/ViLeOn/id/document/372143",
       "title": "Luật Khám bệnh, chữa bệnh"
      }
     ],
-    "ms": 0.0,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?citing ?title WHERE {\n  ?code vlo:documentNumber \"91/2015/QH13\" .\n  ?citing vlo:cites ?code ; vlo:title ?title .\n} LIMIT 50",
+    "ms": 0.1,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?citing ?title WHERE {\n  ?code vlo:documentNumber \"91/2015/QH13\" .\n  ?citing vlo:cites ?code ; vlo:title ?title .\n} LIMIT 50",
     "rows_on_core": 22,
     "title_en": "Laws that cite the Civil Code 2015",
     "title_vi": "Các văn bản trích dẫn Bộ luật Dân sự 2015",
@@ -10316,8 +10322,8 @@
       "n": "79"
      }
     ],
-    "ms": 0.6,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?kind (COUNT(?c) AS ?n) WHERE { ?c a vlo:LegalChange ; vlo:changeKind ?k . ?k skos:prefLabel ?kind FILTER(lang(?kind) = \"en\") }\nGROUP BY ?kind ORDER BY DESC(?n)",
+    "ms": 2.3,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?kind (COUNT(?c) AS ?n) WHERE { ?c a vlo:LegalChange ; vlo:changeKind ?k . ?k skos:prefLabel ?kind FILTER(lang(?kind) = \"en\") }\nGROUP BY ?kind ORDER BY DESC(?n)",
     "rows_on_core": 5,
     "title_en": "Change events by kind",
     "title_vi": "Số sự kiện thay đổi theo loại",
@@ -10337,8 +10343,8 @@
       "type": "NQ"
      }
     ],
-    "ms": 0.5,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?type (COUNT(?d) AS ?n) WHERE {\n  ?d vlo:issuedBy ?b ; vlo:documentType ?t . ?b vlo:issuerCode \"UBTVQH\" . ?t <http://www.w3.org/2004/02/skos/core#notation> ?type\n} GROUP BY ?type",
+    "ms": 1.7,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?type (COUNT(?d) AS ?n) WHERE {\n  ?d vlo:issuedBy ?b ; vlo:documentType ?t . ?b vlo:issuerCode \"UBTVQH\" . ?t <http://www.w3.org/2004/02/skos/core#notation> ?type\n} GROUP BY ?type",
     "rows_on_core": 2,
     "title_en": "Documents issued by the Standing Committee of the National Assembly",
     "title_vi": "Văn bản do Ủy ban Thường vụ Quốc hội ban hành",
@@ -10350,17 +10356,17 @@
    {
     "first_rows": [
      {
-      "super": "https://tmquan.github.io/VLOnto/ontology#LegalDocument"
-     },
-     {
       "super": "http://data.europa.eu/eli/ontology#LegalResource"
      },
      {
       "super": "https://schema.org/Legislation"
+     },
+     {
+      "super": "https://tmquan.github.io/ViLeOn/ontology#NormativeLegalDocument"
      }
     ],
-    "ms": 0.0,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?super WHERE { vlo:Law rdfs:subClassOf+ ?super }",
+    "ms": 0.1,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?super WHERE { vlo:Law rdfs:subClassOf+ ?super }",
     "rows_on_core": 4,
     "title_en": "Superclasses of a Law (ontology)",
     "title_vi": "Các lớp cha của Luật (bản thể)",
@@ -10386,8 +10392,8 @@
       "revision": "f94d1e24852f233e85330c6d5093f43adbddde29"
      }
     ],
-    "ms": 0.0,
-    "query": "PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?name ?revision ?licence WHERE { ?s a vlo:SourceDataset ; rdfs:label ?name ; vlo:datasetRevision ?revision ; vlo:licenceLabel ?licence }",
+    "ms": 0.1,
+    "query": "PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?name ?revision ?licence WHERE { ?s a vlo:SourceDataset ; rdfs:label ?name ; vlo:datasetRevision ?revision ; vlo:licenceLabel ?licence }",
     "rows_on_core": 4,
     "title_en": "Source datasets and licences",
     "title_vi": "Bộ dữ liệu nguồn và giấy phép",
@@ -10405,7 +10411,7 @@
   "correct": 127,
   "method": "For every edge type and resolution method, 10 edges were drawn at random (seed 11) from the final build and judged by reading the document numbers, titles, dates and the raw citation text stored with the edge. 'correct' means the target is the document or article the source text refers to; 'wrong' means it is not; the rest could not be decided from the record (for example truncated evidence). The full sample is in spot_checks.md. Some notes also report samples of earlier 0.1.0 builds.",
   "not_verifiable": 2,
-  "release_note": "Release v1 (1.0.0) has no court data: the court edge types and court limitations (edge_types_courts, limitations_courts) were judged on the 0.1.0 build and apply again from v2. For the 12 other edge types the v1 samples are the same edges as the judged 0.1.0 samples (compared item by item with the 0.1.0 spot_checks.md; the random draws of the court samples are skipped but still consumed). The change sample differs, because the change relations now have a fixed row order, and was judged again for v1.",
+  "release_note": "Release v2 (2.0.0) has the content of release v1 (1.0.0) and no court data; its samples and judgements are those of v1. The court edge types and court limitations (edge_types_courts, limitations_courts) were judged on the 0.1.0 build and apply again from v3. For the 12 other edge types the v1 samples are the same edges as the judged 0.1.0 samples (compared item by item with the 0.1.0 spot_checks.md; the random draws of the court samples are skipped but still consumed). The change sample differs, because the change relations now have a fixed row order, and was judged again for v1.",
   "rows": [
    {
     "checked": 10,
@@ -10518,7 +10524,7 @@
   "articles": 436309,
   "articles_appendix": 10417,
   "articles_main_body": 425892,
-  "build_date": "2026-11-12",
+  "build_date": "2026-12-02",
   "change_events": 15035,
   "change_events_by_kind": {
    "amended": 4678,
@@ -10569,7 +10575,7 @@
   "rdf_nt_gz_bytes": 48202351,
   "rdf_triples": 6963753,
   "rdf_triples_loaded": 6963753,
-  "release": "v1",
+  "release": "v2",
   "sources": {
    "thuvienphapluat-vn-hdpl": {
     "licence": "other",
@@ -10606,7 +10612,7 @@
    "unknown": 28660
   },
   "validity_as_of": "2026-11-08",
-  "version": "1.0.0"
+  "version": "2.0.0"
  },
  "traces": {
   "area_files": 27,
@@ -11191,19 +11197,19 @@
    "wall_s": 0.4
   },
   "release": {
-   "build_date": "2026-11-12",
+   "build_date": "2026-12-02",
    "courts_included": false,
    "deferred_sources": {
     "anle-toaan-gov-vn": {
-     "planned_release": "2.0.0",
+     "planned_release": "3.0.0",
      "revision": "d6124923ddcba618811644f433de7c748a291e22"
     },
     "cbba-toaan-gov-vn": {
-     "planned_release": "2.0.0",
+     "planned_release": "3.0.0",
      "revision": "8ace3afc9c974afd51e12dccbefd4b3ba54ce1ec"
     }
    },
-   "release": "v1",
+   "release": "v2",
    "sources": [
     "thuvienphapluat-vn-vbpl",
     "thuvienphapluat-vn-hdpl",
@@ -11211,7 +11217,7 @@
     "thuvienphapluat-vn-htpl"
    ],
    "validity_as_of": "2026-11-08",
-   "version": "1.0.0"
+   "version": "2.0.0"
   },
   "release_scope": {
    "court_data_examples": [],

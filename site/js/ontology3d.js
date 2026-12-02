@@ -26,7 +26,7 @@
   M.paperStyle = true;
   var PARAMS = VL.params();
 
-  /* release scope (js/common.js VL.releaseScope): the terms populated from a later release (in v1 the judiciary module
+  /* release scope (js/common.js VL.releaseScope): the terms populated from a later release (in v2 the judiciary module
      and vlo:Court) are left out of the playground; a note under the module chips says when they come */
   var OG0 = window.VLONTO.ontology_graph, SCOPE = VL.releaseScope(OG0), OG = {};
   Object.keys(OG0).forEach(function (k) { OG[k] = OG0[k]; });
@@ -1707,10 +1707,10 @@
     else if (b.getAttribute('data-act') === 'close') clearSelection();
     else if (b.getAttribute('data-act') === 'focus' && state.selected) flyTo(state.selected);
     else if (b.getAttribute('data-act') === 'query-class') {
-      openDrawer('PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
+      openDrawer('PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
         'SELECT ?s ?label WHERE {\n  ?s a ' + b.getAttribute('data-cls') + ' .\n  OPTIONAL { ?s vlo:title ?label }\n  OPTIONAL { ?s rdfs:label ?label }\n} LIMIT 50');
     } else if (b.getAttribute('data-act') === 'query-prop') {
-      openDrawer('PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nCONSTRUCT { ?s ' + b.getAttribute('data-prop') + ' ?o }\nWHERE { ?s ' + b.getAttribute('data-prop') + ' ?o }\nLIMIT 60');
+      openDrawer('PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nCONSTRUCT { ?s ' + b.getAttribute('data-prop') + ' ?o }\nWHERE { ?s ' + b.getAttribute('data-prop') + ' ?o }\nLIMIT 60');
     }
   });
 

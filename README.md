@@ -2,21 +2,28 @@
 
 *Ontology và đồ thị tri thức pháp luật Việt Nam*
 
-[3D Ontology Playground](https://tmquan.github.io/VLOnto/) · [3D Legal Network](https://tmquan.github.io/VLOnto/network-3d.html) ·
-[3D Traces](https://tmquan.github.io/VLOnto/traces.html) · [SPARQL Playground](https://tmquan.github.io/VLOnto/sparql.html) · [Dashboard](https://tmquan.github.io/VLOnto/dashboard.html) · [Playbook (PDF)](https://tmquan.github.io/VLOnto/downloads/VLOnto-playbook.pdf)
+[3D Ontology Playground](https://tmquan.github.io/ViLeOn/) · [3D Legal Network](https://tmquan.github.io/ViLeOn/network-3d.html) ·
+[3D Traces](https://tmquan.github.io/ViLeOn/traces.html) · [SPARQL Playground](https://tmquan.github.io/ViLeOn/sparql.html) · [Dashboard](https://tmquan.github.io/ViLeOn/dashboard.html) · [Playbook (PDF)](https://tmquan.github.io/ViLeOn/downloads/VLOnto-playbook.pdf)
 
 **Paper:** [Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it](https://arxiv.org/abs/2611.11426)
 (Khac-Hoai Nam Bui, Quan Tran Minh; arXiv:2611.11426, 2026). The approach is described in the paper; the numbers below
-are computed from the VLOnto 1.0.0 release (v1) in this repository and can differ from the paper's.
+are computed from the VLOnto 2.0.0 release (v2) in this repository and can differ from the paper's.
 
 ![3D ontology playground: VLOnto classes coloured by module, with external alignments](docs/img/ontology-3d.png)
 
-VLOnto 1.0.0 (release v1) is an OWL 2 ontology and a knowledge graph of Vietnamese law. It links legal documents, their
+VLOnto 2.0.0 (release v2) is an OWL 2 ontology and a knowledge graph of Vietnamese law. It links legal documents, their
 articles, the changes between documents (replacement, amendment, repeal), legal bases and citations, legal Q&As and the
-articles they cite, legal terms and legal news. Release v1 is built from the four thuvienphapluat.vn datasets on Hugging
+articles they cite, legal terms and legal news. Release v2 is built from the four thuvienphapluat.vn datasets on Hugging
 Face; court decisions, courts and precedents are modelled in the ontology and will be added from two court datasets in
-v2 (release 0.1.0 already included them). The ontology is aligned to the European Legislation Identifier ontology (ELI),
+v3 (release 0.1.0 already included them). The ontology is aligned to the European Legislation Identifier ontology (ELI),
 SKOS, PROV-O, schema.org, ORG and DCTERMS.
+
+**Release 2.0.0 (2026-12-02).** The repository was renamed from `tmquan/VLOnto` to `tmquan/ViLeOn`, and the website, the
+ontology namespace and the instance identifiers moved from `https://tmquan.github.io/VLOnto/` to
+`https://tmquan.github.io/ViLeOn/` (ontology `https://tmquan.github.io/ViLeOn/ontology#`, instances
+`https://tmquan.github.io/ViLeOn/id/`). The content is that of release 1.0.0: the same sources at the same pinned
+revisions and the same counts; only the identifiers and the release stamps changed. The name VLOnto stays. The court
+data, announced for v2 before, is now planned for v3.
 
 | Content | Count |
 |---|---|
@@ -67,11 +74,11 @@ move. The widths are remembered in the browser like the language choice (one val
 ![3D legal network: documents layered by legal force, with change and legal-basis links](docs/img/network-3d.png)
 
 The site ships the ontology and a browser subset of the graph. The full knowledge graph (parquet tables and the
-N-Triples dump) of release v1 is rebuilt from the four source datasets with `python -m vlonto.cli all` (see Reproduce):
+N-Triples dump) of release v2 is rebuilt from the four source datasets with `python -m vlonto.cli all` (see Reproduce):
 [`tmquan/thuvienphapluat-vn-vbpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl) (revision `705ade5853`),  [`tmquan/thuvienphapluat-vn-hdpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-hdpl) (revision `e814ecbfa1`), 
 [`tmquan/thuvienphapluat-vn-tnpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-tnpl) (revision `f94d1e2485`),  [`tmquan/thuvienphapluat-vn-htpl`](https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-htpl) (revision `043c8f2988`).
 The court datasets [`tmquan/anle-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/anle-toaan-gov-vn) (revision `d6124923dd`) and
-[`tmquan/cbba-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/cbba-toaan-gov-vn) (revision `8ace3afc9c`) are planned for v2; the build reads
+[`tmquan/cbba-toaan-gov-vn`](https://huggingface.co/datasets/tmquan/cbba-toaan-gov-vn) (revision `8ace3afc9c`) are planned for v3; the build reads
 them only with `VLONTO_INCLUDE_COURTS=1`.
 
 
@@ -95,7 +102,10 @@ them only with `VLONTO_INCLUDE_COURTS=1`.
 2. Corpus: run `pipeline/` in the order given in `pipeline/README.md` (source datasets at the pinned revisions in
    `pipeline/download_manifest.json`).
 3. Knowledge graph: `cd vlonto && python -m vlonto.cli all` (build, export, core subset, validation, site data, report);
-   release v1 leaves the court data out by default (`VLONTO_INCLUDE_COURTS=0`).
+   release v2 leaves the court data out by default (`VLONTO_INCLUDE_COURTS=0`).
+   The tables of 2.0.0 itself were not built from the corpus again: `python -m vlonto.cli rebase --from-kg <kg tables of 1.0.0>`
+   computes the IRI columns of the 1.0.0 tables again under the new identifier base, keeps every other value and writes
+   the data dictionary; `export`, `core` and `site` then run on these tables.
 4. Playbook PDF from the committed Typst sources only: `TY=/path/to/typst bash scripts/build_pdf.sh --pdf-only --out VLOnto-playbook.pdf`.
    The result is byte-identical to `site/downloads/VLOnto-playbook.pdf`; the `reproduce-pdf` job in
    `.github/workflows/pages.yml` checks this on every push.
@@ -108,7 +118,7 @@ The playbook (sections 5, 6 and 10) gives every command with its expected output
 - Ontology, documentation and VLOnto's derived data: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Records derived from the
   `thuvienphapluat-vn-hdpl`, `-tnpl` and `-htpl` datasets contain only identifiers, links, dates, categories, term names
   and derived links, and remain subject to the terms of thuvienphapluat.vn.
-- Release v1 uses the four thuvienphapluat.vn datasets only (no court data). No document bodies or article texts, no
+- Release v2 uses the four thuvienphapluat.vn datasets only (no court data). No document bodies or article texts, no
   Q&A or news texts, no glossary definitions and no person names are redistributed; every document and provision keeps
   its source URL. One exception: the Traces page shows the titles of the 538 questions it traces, as published on
   thuvienphapluat.vn, with machine-assisted English glosses, and no answer text. Details: `docs/licence_policy.md`.

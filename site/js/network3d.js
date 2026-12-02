@@ -892,7 +892,7 @@
     h += '<dt>IRI</dt><dd><span class="iri">' + VL.wbr(iri) + '</span></dd></dl>';
     h += '<div class="panel-actions">' + actBtn('focus', 'net.focus') + actBtn('hops', state.hops === 1 ? 'net.show2' : 'net.show1') +
       '<button class="btn btn-xs" type="button" data-copy="' + VL.esc(iri) + '"' + tipAttr('net.copyIri') + '>' + VL.UH('net.copyIri') + '</button>' +
-      (D.rank[i] <= 2 ? '<a class="btn btn-xs" href="sparql.html#q=' + encodeURIComponent('PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>\nSELECT ?p ?o WHERE {\n  <' + iri + '> ?p ?o\n}') + '"' + tipAttr('net.querySparql') + '>' +
+      (D.rank[i] <= 2 ? '<a class="btn btn-xs" href="sparql.html#q=' + encodeURIComponent('PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>\nSELECT ?p ?o WHERE {\n  <' + iri + '> ?p ?o\n}') + '"' + tipAttr('net.querySparql') + '>' +
         VL.UH('net.querySparql') + '</a>' : '') + '</div>';
     return h;
   }

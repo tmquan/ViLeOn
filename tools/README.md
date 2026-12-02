@@ -5,7 +5,7 @@ Pinned, tested build tools for the **Website** and **Playbook** tracks. Everythi
 
 ```bash
 V=/path/to/vlonto   # project root (= $VLONTO_ROOT, parent of the repo)
-cd $V/repo                                                     # the future git tree of tmquan/VLOnto
+cd $V/repo                                                     # the future git tree of tmquan/ViLeOn
 W=$V/envs/web/bin                                              # python, node, npm, npx, pandoc, playwright
 export PATH=$W:$PATH
 ```
@@ -106,7 +106,7 @@ old base64 build. Usage is unchanged:
 ```js
 oxigraphReady.then(ox => {
   const store = new ox.Store();
-  store.load(window.VLONTO.kg_ttl, { format: 'text/turtle', base_iri: 'https://tmquan.github.io/VLOnto/id/' });
+  store.load(window.VLONTO.kg_ttl, { format: 'text/turtle', base_iri: 'https://tmquan.github.io/ViLeOn/id/' });
   for (const row of store.query('SELECT ?s ?o WHERE { ?s ?p ?o } LIMIT 10')) console.log(row.get('s').value);
 });
 ```

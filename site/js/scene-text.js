@@ -23,7 +23,7 @@
     if (!traces) {
       set('play-hint-desk', VL.UH('o3d.hint.desk', null, { html: { key: '<kbd>/</kbd>' } }));
       /* the external vocabularies of the release as the playground found them in the data (js/ontology3d.js
-         VL.playVocabs: ELI, SKOS, PROV-O, ORG, schema.org in v1) */
+         VL.playVocabs: ELI, SKOS, PROV-O, ORG, schema.org in v2) */
       var vocabs = (VL.playVocabs && VL.playVocabs.length ? VL.playVocabs : ['ELI', 'SKOS', 'PROV-O', 'ORG', 'schema.org']).map(esc).join(', ');
       set('play-about', VL.UH('o3d.about.text', null, { html: { vocabs: '<span' + langAttr('en') + '>' + vocabs + '</span>',
         link: '<a href="ontology.html">' + esc(VL.U('play.ontologyPage')) + '</a>' } }));
