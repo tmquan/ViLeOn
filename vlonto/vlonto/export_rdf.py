@@ -8,7 +8,7 @@ vlonto-core.ttl  browser-sized Turtle subset: ontology + documents of legal-forc
                  issuers, areas, precedents (only when court data is included), source datasets, edge sets and the
                  build activity.
 Court parts (courts, decisions, precedents and their edges) are written only when config.INCLUDE_COURTS is on;
-release v1 has none.
+release v2 has none.
 """
 import gzip
 import json
@@ -349,7 +349,7 @@ def release_note():
     if C.INCLUDE_COURTS:
         return f"Release {C.RELEASE} ({C.VERSION}) built from {len(C.SOURCES)} source datasets, court data included."
     return (f"Release {C.RELEASE} ({C.VERSION}) built from the {len(C.SOURCES)} thuvienphapluat.vn datasets "
-            f"({', '.join(C.SOURCES)}); court decisions and precedents ({', '.join(C.DEFERRED_SOURCES)}) are planned for v2.")
+            f"({', '.join(C.SOURCES)}); court decisions and precedents ({', '.join(C.DEFERRED_SOURCES)}) are planned for v3.")
 
 
 def lit_py(s, lang=None, dt=None):
@@ -538,7 +538,7 @@ def core_subset(max_rank=None, max_triples=200_000):
             "document level), issuers, legal areas, " + ("precedents, " if C.INCLUDE_COURTS else "")
             + "source datasets, edge sets and the build activity. Full graph: vlonto-kg.nt.gz.\n"
             + ("" if C.INCLUDE_COURTS else "# Release " + C.RELEASE + ": sources " + ", ".join(C.SOURCES) + "; court data ("
-               + ", ".join(C.DEFERRED_SOURCES) + ") is planned for v2.\n"))
+               + ", ".join(C.DEFERRED_SOURCES) + ") is planned for v3.\n"))
     path = os.path.join(C.RDF_DIR, "vlonto-core.ttl")
     with open(path, "w", encoding="utf-8") as f:
         f.write(nfc(head + ttl))

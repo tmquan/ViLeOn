@@ -222,7 +222,7 @@ def main(argv=None) -> int:
     # consistency with the KG track's dashboard.json (top 50, same definitions)
     dash = json.loads((a.site_data / "dashboard.json").read_text(encoding="utf-8"))
     check = {}
-    # citing sources of release v1 (court decisions join in v2)
+    # citing sources of release v2 (court decisions join in v3)
     for src in ("vbpl_citations", "qa"):
         ref = [(r["id"], r["citing"]) for r in dash["most_cited_documents"][src]]
         mine = [(ids[i], c) for i, c in top["documents"][src][:len(ref)]]

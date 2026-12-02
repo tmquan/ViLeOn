@@ -1,8 +1,8 @@
 """Scan every publishable output for links to resources that do not exist and for build-machine details
 -> reports/link_check.json.
 
-The release lives in the GitHub repository (https://github.com/tmquan/VLOnto) and on the website
-(https://tmquan.github.io/VLOnto/). There is no VLOnto dataset or Space on Hugging Face (one was created and then
+The release lives in the GitHub repository (https://github.com/tmquan/ViLeOn) and on the website
+(https://tmquan.github.io/ViLeOn/). There is no VLOnto dataset or Space on Hugging Face (one was created and then
 deleted on 2026-11-12), so no output may link to huggingface.co/datasets/tmquan/VLOnto or to a Space, and no text may
 call anything a VLOnto "dataset card". Links to the six source datasets (huggingface.co/datasets/tmquan/<source>) are
 expected; they are counted as information, together with links to the GitHub repository and the paper.
@@ -43,7 +43,7 @@ FORBIDDEN = {**FORBIDDEN_LINKS, **FORBIDDEN_PATHS}
 # information only
 EXPECTED = {
     "source_dataset_links": r"(?i)huggingface\.co/datasets/tmquan/(thuvienphapluat-vn-(vbpl|hdpl|tnpl|htpl)|anle-toaan-gov-vn|cbba-toaan-gov-vn)",
-    "github_repo_links": r"(?i)github\.com/tmquan/vlonto",
+    "github_repo_links": r"(?i)github\.com/tmquan/vileon",
     "paper_links": r"arxiv\.org/abs/2611\.11426",
 }
 ALL = {**FORBIDDEN, **EXPECTED}

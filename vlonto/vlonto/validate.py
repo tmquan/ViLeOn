@@ -8,7 +8,7 @@
 5. OWL-RL closure on a real sample (logical axioms of the ontology + sampled instances): no inconsistency.
 6. Spot checks: 10 random edges per edge type with the evidence that produced them (no person names,
    no Q&A/news text), written to spot_checks.md for manual judgement.
-7. Release scope: without court data (release v1) no court table exists and the dump has no court, decision or
+7. Release scope: without court data (release v2) no court table exists and the dump has no court, decision or
    precedent node and no statement about the court source datasets.
 Results: $V/build/reports/validation.json, spot_checks.md, spot_checks.json.
 """
@@ -263,7 +263,7 @@ def dangling_iris():
 
 
 def release_scope(rdf_counts_, dangling):
-    """Release v1: no court table in build/kg, no court node or court-source statement in the dump."""
+    """Release v2: no court table in build/kg, no court node or court-source statement in the dump."""
     if C.INCLUDE_COURTS:
         return {"courts_included": True, "pass": None, "note": "court data included; scope check not applicable"}
     present = [t for t in C.COURT_TABLES if os.path.exists(os.path.join(C.KG, t + ".parquet"))]

@@ -9,11 +9,11 @@ js/<name>.js          offline twins: window.VLONTO["<name>"] = <same JSON>; also
                       vlonto_ontology_ttl.js holding the Turtle files as strings (no fetch() under file://)
 manifest.json         files, sizes, sha256
 
-Release v1 has no court data, and its site bundles carry no court fields: stats.json, dashboard.json, ontology_graph.json
+Release v2 has no court data, and its site bundles carry no court fields: stats.json, dashboard.json, ontology_graph.json
 and manifest.json are written without the keys in COURT_STATS_KEYS / COURT_DASHBOARD_KEYS (court counts, court charts,
-the court citing source, courts_included, deferred_sources); the v1 site has no court sections. A build with court data
-(VLONTO_INCLUDE_COURTS=1, planned for v2) writes them as in 0.1.0, plus courts_included. stats.json lists the sources of
-the build. The ontology keeps its judiciary classes; in v1 they have no instances (their scope notes say so).
+the court citing source, courts_included, deferred_sources); the v2 site has no court sections. A build with court data
+(VLONTO_INCLUDE_COURTS=1, planned for v3) writes them as in 0.1.0, plus courts_included. stats.json lists the sources of
+the build. The ontology keeps its judiciary classes; in v2 they have no instances (their scope notes say so).
 
 `vlonto.cli site --only stats,dashboard,ontology_graph` rewrites only those bundles (and the manifest) and keeps the
 legal-network bundles as they are: those are not byte-stable between runs (citation-edge order, layout_seconds) and
@@ -40,7 +40,7 @@ def T(name, cols=None):
 
 
 def T_court(name, cols):
-    """A court table, or an empty frame with the given columns in a build without court data (release v1)."""
+    """A court table, or an empty frame with the given columns in a build without court data (release v2)."""
     if C.INCLUDE_COURTS:
         return T(name, list(cols))
     return pl.DataFrame({c: pl.Series(c, [], dtype=t) for c, t in cols.items()})
@@ -55,7 +55,7 @@ COURT_COLS = {
     "precedents": {"precedent_id": pl.Utf8, "precedent_number": pl.Utf8, "n_citing_decisions": pl.Int64},
 }
 
-# Keys that only a build with court data writes (release v1 drops them: its site data has no court fields).
+# Keys that only a build with court data writes (release v2 drops them: its site data has no court fields).
 COURT_STATS_KEYS = ("courts_included", "court_decisions", "court_decisions_by_source", "courts", "precedents",
                     "applied_provision_links", "case_links", "deferred_sources")
 COURT_DASHBOARD_KEYS = ("courts_included", "decisions_by_category_year", "decisions_by_court_level", "decisions_by_instance_level",
@@ -66,7 +66,7 @@ SITE_PARTS = ("stats", "dashboard", "ontology_graph", "legal_network", "sparql_e
 
 
 def drop_court_fields(stats, db):
-    """Release v1: remove the court keys from stats.json and dashboard.json (in place)."""
+    """Release v2: remove the court keys from stats.json and dashboard.json (in place)."""
     for k in COURT_STATS_KEYS:
         stats.pop(k, None)
     for k in COURT_DASHBOARD_KEYS:
@@ -142,7 +142,7 @@ def stats_and_dashboard(build, export, core, validation):
         "rdf_nt_gz_bytes": export.get("nt_gz_bytes"), "core_ttl_triples": core.get("triples"), "core_ttl_bytes": core.get("bytes"),
         "ontology": {"classes": None, "object_properties": None, "datatype_properties": None},
         "sources": {k: {"revision": v["revision"], "licence": v["licence"]} for k, v in C.SOURCES.items()},
-        "deferred_sources": {k: {"revision": v["revision"], "licence": v["licence"], "planned_release": "2.0.0"}
+        "deferred_sources": {k: {"revision": v["revision"], "licence": v["licence"], "planned_release": "3.0.0"}
                              for k, v in C.DEFERRED_SOURCES.items()},
     }
     # ---------------- dashboard
@@ -318,9 +318,9 @@ def ontology_graph():
                       "schemes": sum(1 for n in nodes.values() if n["kind"] == "scheme"), "object_properties": n_obj, "datatype_properties": n_dat,
                       "links": len(links)},
            "notes": "instances = number of knowledge-graph nodes of the class (including subclasses for LegalDocument, Provision, CourtDecision, JudicialDocument); examples are up to 5 instances."
-                    + ("" if C.INCLUDE_COURTS else " Release v1 has no court data: the judiciary classes (and vlo:Court) have no instances; they are populated from v2 (scope_note_en).")}
+                    + ("" if C.INCLUDE_COURTS else " Release v2 has no court data: the judiciary classes (and vlo:Court) have no instances; they are populated from v3 (scope_note_en).")}
     if not C.INCLUDE_COURTS:
-        out.pop("courts_included")          # release v1: no court fields in the site data
+        out.pop("courts_included")          # release v2: no court fields in the site data
     return out
 
 
@@ -394,51 +394,51 @@ def class_examples():
 
 
 SPARQL_EXAMPLES = [
-    ("What replaced the 2012 Labour Code?", "Văn bản nào thay thế Bộ luật Lao động 2012?", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("What replaced the 2012 Labour Code?", "Văn bản nào thay thế Bộ luật Lao động 2012?", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?new ?number ?date ?evidence WHERE {
   ?old vlo:documentNumber "10/2012/QH13" .
   ?change vlo:affectedDocument ?old ; vlo:changeKind vlo:change-replaced ; vlo:actingDocument ?new ; vlo:evidenceText ?evidence .
   OPTIONAL { ?change vlo:changeEffectiveDate ?date }
   ?new vlo:documentNumber ?number .
 }"""),
-    ("Laws in force by area", "Số luật còn hiệu lực theo lĩnh vực", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Laws in force by area", "Số luật còn hiệu lực theo lĩnh vực", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?area (COUNT(?d) AS ?laws) WHERE {
   ?d a vlo:Law ; vlo:isInForce true ; vlo:legalArea ?a .
   ?a skos:prefLabel ?area FILTER(lang(?area) = "en")
 } GROUP BY ?area ORDER BY DESC(?laws)"""),
-    ("Codes and their validity", "Các bộ luật và tình trạng hiệu lực", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Codes and their validity", "Các bộ luật và tình trạng hiệu lực", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?title ?number ?status WHERE {
   ?d a vlo:Code ; vlo:title ?title ; vlo:validityStatus ?v .
   OPTIONAL { ?d vlo:documentNumber ?number }
   ?v skos:prefLabel ?status FILTER(lang(?status) = "en")
 } ORDER BY ?title"""),
-    ("Most amended laws", "Các luật được sửa đổi nhiều nhất", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Most amended laws", "Các luật được sửa đổi nhiều nhất", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?title ?number (COUNT(?by) AS ?amendments) WHERE {
   ?by vlo:amends ?d . ?d vlo:title ?title . OPTIONAL { ?d vlo:documentNumber ?number }
 } GROUP BY ?title ?number ORDER BY DESC(?amendments) LIMIT 20"""),
-    ("Legal basis of the 2024 Land Law", "Căn cứ pháp lý của Luật Đất đai 2024", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Legal basis of the 2024 Land Law", "Căn cứ pháp lý của Luật Đất đai 2024", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?basis ?title WHERE {
   ?d vlo:documentNumber "31/2024/QH15" ; vlo:legalBasis ?basis . ?basis vlo:title ?title .
 }"""),
-    ("Laws that cite the Civil Code 2015", "Các văn bản trích dẫn Bộ luật Dân sự 2015", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Laws that cite the Civil Code 2015", "Các văn bản trích dẫn Bộ luật Dân sự 2015", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?citing ?title WHERE {
   ?code vlo:documentNumber "91/2015/QH13" .
   ?citing vlo:cites ?code ; vlo:title ?title .
 } LIMIT 50"""),
-    ("Change events by kind", "Số sự kiện thay đổi theo loại", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Change events by kind", "Số sự kiện thay đổi theo loại", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?kind (COUNT(?c) AS ?n) WHERE { ?c a vlo:LegalChange ; vlo:changeKind ?k . ?k skos:prefLabel ?kind FILTER(lang(?kind) = "en") }
 GROUP BY ?kind ORDER BY DESC(?n)"""),
-    ("Documents issued by the Standing Committee of the National Assembly", "Văn bản do Ủy ban Thường vụ Quốc hội ban hành", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Documents issued by the Standing Committee of the National Assembly", "Văn bản do Ủy ban Thường vụ Quốc hội ban hành", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?type (COUNT(?d) AS ?n) WHERE {
   ?d vlo:issuedBy ?b ; vlo:documentType ?t . ?b vlo:issuerCode "UBTVQH" . ?t <http://www.w3.org/2004/02/skos/core#notation> ?type
 } GROUP BY ?type"""),
-    ("Superclasses of a Law (ontology)", "Các lớp cha của Luật (bản thể)", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Superclasses of a Law (ontology)", "Các lớp cha của Luật (bản thể)", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?super WHERE { vlo:Law rdfs:subClassOf+ ?super }"""),
-    ("Source datasets and licences", "Bộ dữ liệu nguồn và giấy phép", """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    ("Source datasets and licences", "Bộ dữ liệu nguồn và giấy phép", """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?name ?revision ?licence WHERE { ?s a vlo:SourceDataset ; rdfs:label ?name ; vlo:datasetRevision ?revision ; vlo:licenceLabel ?licence }"""),
 ]
@@ -501,7 +501,7 @@ def build_site(only=None):
                 man.append({"file": os.path.relpath(p, C.SITE), "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest(), "within_20MB": len(b) <= MAX_BYTES})
     head = {"version": C.VERSION, "release": C.RELEASE, "build_date": C.BUILD_DATE}
     if C.INCLUDE_COURTS:
-        head["courts_included"] = True       # release v1 writes no court fields
+        head["courts_included"] = True       # release v2 writes no court fields
     with open(os.path.join(C.SITE, "manifest.json"), "w") as f:
         json.dump({**head, "files": man, "note": "js/<name>.js twins assign window.VLONTO[name] for file:// use; "
                    "js/manifest.js is written after this list"}, f, indent=1)

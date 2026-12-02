@@ -1,4 +1,4 @@
 """VLOnto: Vietnamese Legal Ontology and the build of its knowledge graph."""
 
-__version__ = "1.0.0"
-RELEASE = "v1"
+__version__ = "2.0.0"
+RELEASE = "v2"

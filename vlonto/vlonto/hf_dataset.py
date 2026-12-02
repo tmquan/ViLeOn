@@ -21,9 +21,9 @@ from . import config as C
 from .nfc import nfc, nfc_obj
 
 OUT = os.path.join(C.BUILD, "release", "hf_dataset")
-REPO_ID = "tmquan/VLOnto"
-SITE_URL = "https://tmquan.github.io/VLOnto/"
-GITHUB_URL = "https://github.com/tmquan/VLOnto"
+REPO_ID = "tmquan/VLOnto"   # the withdrawn Hugging Face dataset id (cli refuses hf-dataset), not the GitHub repository
+SITE_URL = "https://tmquan.github.io/ViLeOn/"
+GITHUB_URL = "https://github.com/tmquan/ViLeOn"
 PAPER_TITLE = "Vietnamese Legal Ontology: Every legal answer, traced to the article that grounds it"
 PAPER_AUTHORS = "Khac-Hoai Nam Bui, Quan Tran Minh"
 PAPER_ARXIV = "2611.11426"
@@ -84,7 +84,7 @@ def _dictionary(tables):
           "table of the build is not part of this dataset (licence policy).", "",
           "IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, "
           "points `.../diem-<p>`, decisions `id/decision/<source>/<doc_name>`, courts `id/court/<slug>`, Q&As `id/qa/<id>` "
-          "(answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/VLOnto/.", ""]
+          "(answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/ViLeOn/.", ""]
     for name, t in js.items():
         if name not in keep:
             continue
@@ -136,7 +136,7 @@ def _readme(tables, dd, n_rows, files, scan):
     w(f"- Paper: *{PAPER_TITLE}*, {PAPER_AUTHORS}, arXiv:{PAPER_ARXIV}, {PAPER_URL}")
     w(f"- Website and interactive explorer: {SITE_URL}")
     w(f"- Code, ontology sources and build pipeline: {GITHUB_URL}")
-    w("- Ontology namespace: `https://tmquan.github.io/VLOnto/ontology#` (prefix `vlo:`); instance IRIs under `https://tmquan.github.io/VLOnto/id/`")
+    w("- Ontology namespace: `https://tmquan.github.io/ViLeOn/ontology#` (prefix `vlo:`); instance IRIs under `https://tmquan.github.io/ViLeOn/id/`")
     w(f"- Version {C.VERSION}, built {C.BUILD_DATE}; validity of documents as of {C.VALIDITY_AS_OF}.")
     w("")
     w(f"The approach is described in the paper above; numbers here are computed from the VLOnto {C.VERSION} release and can differ "
@@ -223,7 +223,7 @@ def _readme(tables, dd, n_rows, files, scan):
     w("with gzip.open(path, \"rb\") as f:")
     w("    store.bulk_load(f, ox.RdfFormat.N_TRIPLES)")
     w("print(len(store), \"triples\")")
-    w("query = \"\"\"PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>")
+    w("query = \"\"\"PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>")
     w("SELECT ?number ?date WHERE {")
     w("  ?old vlo:documentNumber \"10/2012/QH13\" .        # Labour Code 2012")
     w("  ?change vlo:affectedDocument ?old ; vlo:changeKind vlo:change-replaced ; vlo:actingDocument ?new .")
@@ -274,7 +274,7 @@ def _readme(tables, dd, n_rows, files, scan):
     w("  year         = {2026},")
     w(f"  version      = {{{C.VERSION}}},")
     w("  howpublished = {\\url{https://huggingface.co/datasets/" + REPO_ID + "}},")
-    w("  note         = {Ontology namespace https://tmquan.github.io/VLOnto/ontology\\#; code " + GITHUB_URL + "}")
+    w("  note         = {Ontology namespace https://tmquan.github.io/ViLeOn/ontology\\#; code " + GITHUB_URL + "}")
     w("}")
     w("```")
     w("")

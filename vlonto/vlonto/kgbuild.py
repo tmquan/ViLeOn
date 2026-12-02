@@ -1,7 +1,7 @@
 """Step 3: build the typed node and edge tables of the VLOnto knowledge graph ($V/build/kg/*.parquet).
 
 Court tables (courts, decisions, precedents and their edges) are built only when config.INCLUDE_COURTS is on
-(VLONTO_INCLUDE_COURTS=1); release v1 is built without them (court data is planned for v2).
+(VLONTO_INCLUDE_COURTS=1); release v2 is built without them (court data is planned for v3).
 """
 import glob
 import hashlib
@@ -122,7 +122,7 @@ DESCRIPTIONS = {
         "year": "year", "n_numbers_found": "document numbers found", "n_documents_resolved": "documents linked"}),
     "edges_news_document": ("News article -> mentioned document.", {"news_id": "news", "dst_doc_id": "document", "number_found": "number", "method": "docnum-regex"}),
     "news_categories": ("News categories.", {}),
-    "sources": ("Source datasets of this build with revision, licence and policy (release v1: the four thuvienphapluat.vn datasets).", {}),
+    "sources": ("Source datasets of this build with revision, licence and policy (release v2: the four thuvienphapluat.vn datasets).", {}),
 }
 
 
@@ -180,7 +180,7 @@ def data_dictionary(rep):
         scope = "Sources: " + ", ".join(f"`{k}`" for k in C.SOURCES) + " (court data included)."
     else:
         scope = (f"Release {C.RELEASE} sources: " + ", ".join(f"`{k}`" for k in C.SOURCES) + ". Court data ("
-                 + ", ".join(f"`{k}`" for k in C.DEFERRED_SOURCES) + ") is planned for v2: the ontology keeps the judiciary "
+                 + ", ".join(f"`{k}`" for k in C.DEFERRED_SOURCES) + ") is planned for v3: the ontology keeps the judiciary "
                  "classes, but this build has no court, decision or precedent tables.")
     md = ["# VLOnto knowledge-graph data dictionary", "",
           f"Version {C.VERSION} (release {C.RELEASE}), built {C.BUILD_DATE}, document validity as of {C.VALIDITY_AS_OF}. "
@@ -189,7 +189,7 @@ def data_dictionary(rep):
           "Paths are relative to the VLOnto root.", "", scope, "",
           "IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, "
           "points `.../diem-<p>`, " + ("decisions `id/decision/<source>/<doc_name>`, courts `id/court/<slug>`, " if C.INCLUDE_COURTS else "")
-          + "Q&As `id/qa/<id>` (answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/VLOnto/.", ""]
+          + "Q&As `id/qa/<id>` (answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/ViLeOn/.", ""]
     js = {}
     for name, f in rep["files"].items():
         desc, cols = DESCRIPTIONS.get(name, ("", {}))
@@ -254,7 +254,7 @@ def build_all(with_text=True):
                         (case_edges, "edges_decision_case"), (prec_src, "edges_precedent_source")]
         law_edges = [law]
     else:
-        print("courts: not built (VLONTO_INCLUDE_COURTS=0; court data is planned for v2)", flush=True)
+        print("courts: not built (VLONTO_INCLUDE_COURTS=0; court data is planned for v3)", flush=True)
         court_tables, law_edges = [], []
         remove_stale_court_tables(rep)
     print("qa, terms, news ...", flush=True)

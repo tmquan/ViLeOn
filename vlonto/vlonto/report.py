@@ -2,7 +2,7 @@
 
 Spot-check verdicts are read from docs/spot_check_review.json (written by a person after reading spot_checks.md); the
 court edge types and court limitations (keys edge_types_courts, limitations_courts) are used only when court data is
-included (release v1 has none).
+included (release v2 has none).
 """
 import json
 import os
@@ -83,7 +83,7 @@ def make_checks(B, V, E, O, S, M, R):
     add(f"Ontology release metadata (owl:versionInfo {C.VERSION}, owl:versionIRI {C.ONTOLOGY_VERSION_IRI}, dcterms:modified = build date {C.BUILD_DATE})",
         g(rel, "pass") if rel else None,
         f"versionInfo {g(rel, 'versionInfo')}, versionIRI {g(rel, 'versionIRI')}, priorVersion {g(rel, 'priorVersion')}, modified {g(rel, 'modified')}; "
-        f"dcterms:source {g(rel, 'n_sources')} datasets (match: {g(rel, 'sources_match')}); judiciary terms with a v2 scope note {g(rel, 'scope_notes')}/{g(rel, 'court_terms')}"
+        f"dcterms:source {g(rel, 'n_sources')} datasets (match: {g(rel, 'sources_match')}); judiciary terms with a v3 scope note {g(rel, 'scope_notes')}/{g(rel, 'court_terms')}"
         if rel else "ontology_check.json has no release section")
     add("ELI terms used by VLOnto exist in the ELI ontology", (g(O, "eli", "missing_in_eli") == []) if g(O, "eli", "available") else None,
         f"{g(O, 'eli', 'eli_terms_defined')} ELI terms defined; missing {g(O, 'eli', 'missing_in_eli')}")
@@ -169,7 +169,7 @@ def make_checks(B, V, E, O, S, M, R):
             + (f" in {L.get('files_with_forbidden_links', L.get('files_with_forbidden'))}"
                if L.get("files_with_forbidden_links", L.get("files_with_forbidden")) else "")
             + f"; kept: {n(t.get('source_dataset_links'))} links to the tmquan source datasets on Hugging Face ({len(C.SOURCES)} sources of this build"
-            + (f", {len(C.DEFERRED_SOURCES)} planned for v2" if C.DEFERRED_SOURCES else "") + f"), {n(t.get('github_repo_links'))} to the GitHub "
+            + (f", {len(C.DEFERRED_SOURCES)} planned for v3" if C.DEFERRED_SOURCES else "") + f"), {n(t.get('github_repo_links'))} to the GitHub "
             f"repository, {n(t.get('paper_links'))} to the paper (arXiv:2611.11426)")
     else:
         add(name, None, "link_check.json missing")
@@ -198,12 +198,12 @@ def build_report(out_md=None):
     w("# VLOnto knowledge graph: build and validation report")
     w("")
     w(f"Version {C.VERSION} (release {C.RELEASE}) · build date {C.BUILD_DATE} · validity as of {C.VALIDITY_AS_OF} · ontology "
-      f"<https://tmquan.github.io/VLOnto/ontology> ({g(O, 'parse', 'version')}). Not an official legal source and not legal advice.")
+      f"<https://tmquan.github.io/ViLeOn/ontology> ({g(O, 'parse', 'version')}). Not an official legal source and not legal advice.")
     w("")
     if not C.INCLUDE_COURTS:
         w(f"Release {C.RELEASE} is built from the {len(C.SOURCES)} thuvienphapluat.vn datasets ("
           + ", ".join(f"`{k}`" for k in C.SOURCES) + "). The court datasets (" + ", ".join(f"`{k}`" for k in C.DEFERRED_SOURCES)
-          + ") are planned for v2: the ontology keeps its judiciary classes and properties (marked with a v2 scope note), "
+          + ") are planned for v3: the ontology keeps its judiciary classes and properties (marked with a v3 scope note), "
           "but this build has no court, decision or precedent data (switch `VLONTO_INCLUDE_COURTS`, default 0).")
         w("")
     w("## 1. Summary")
@@ -217,7 +217,7 @@ def build_report(out_md=None):
         w(f"- {n(g(B, 'decisions'))} court decisions, {n(g(files, 'courts', 'rows'))} canonical courts, {n(g(B, 'precedents'))} precedents, "
           f"{n(g(files, 'edges_decision_provision', 'rows'))} applied-provision links, {n(g(files, 'edges_decision_case', 'rows'))} case links.")
     else:
-        w("- No court decisions, courts or precedents: court data is planned for v2.")
+        w("- No court decisions, courts or precedents: court data is planned for v3.")
     w(f"- {n(g(files, 'qas', 'rows'))} legal Q&As (metadata only) with {n(g(files, 'edges_qa_article', 'rows'))} article links and "
       f"{n(g(files, 'edges_qa_document', 'rows'))} document links; {n(g(files, 'terms', 'rows'))} legal terms; {n(g(files, 'news', 'rows'))} news items.")
     w(f"- RDF: {n(g(E, 'triples_total'))} N-Triples lines ({n(g(V, 'oxigraph', 'triples_loaded'))} distinct triples in Oxigraph), "
@@ -240,7 +240,7 @@ def build_report(out_md=None):
         w(f"| tmquan/{ds} | `{info.get('revision', '')[:12]}` | {info.get('licence', '')} | {k[0]} | {k[1]} |")
     w("")
     if C.DEFERRED_SOURCES:
-        w("Planned for v2 (not read by this build): " + ", ".join(f"tmquan/{ds} (`{info['revision'][:12]}`, {info['licence']})"
+        w("Planned for v3 (not read by this build): " + ", ".join(f"tmquan/{ds} (`{info['revision'][:12]}`, {info['licence']})"
                                                                for ds, info in C.DEFERRED_SOURCES.items()) + ".")
         w("")
     w("Details and attribution: `docs/licence_policy.md`.")
@@ -303,7 +303,7 @@ def build_report(out_md=None):
     w("")
     if not C.INCLUDE_COURTS:
         w(f"Not part of release {C.RELEASE}: the court datasets (" + ", ".join(f"`{k}`" for k in C.DEFERRED_SOURCES)
-          + ") are planned for v2. The build code for them is kept (`vlonto/build_courts.py`, run with `VLONTO_INCLUDE_COURTS=1`).")
+          + ") are planned for v3. The build code for them is kept (`vlonto/build_courts.py`, run with `VLONTO_INCLUDE_COURTS=1`).")
         w("")
     tot = g(B, "court_pass1", "totals", default={})
     if C.INCLUDE_COURTS:
@@ -390,7 +390,7 @@ def build_report(out_md=None):
     w("cd $V/repo/vlonto && python -m vlonto.cli all     # build, nfc, export, core, validate, site, check-ontology, nfc-check, link-check, report")
     w("python -m vlonto.cli check-ontology                # ontology checks, pyLODE HTML, JSON-LD context")
     w("python -m vlonto.cli report                        # this report")
-    w("# court data (planned for v2): VLONTO_INCLUDE_COURTS=1 python -m vlonto.cli all   (or: python -m vlonto.cli all --with-courts)")
+    w("# court data (planned for v3): VLONTO_INCLUDE_COURTS=1 python -m vlonto.cli all   (or: python -m vlonto.cli all --with-courts)")
     w("```")
     md = "\n".join(L) + "\n"
     out_md = out_md or os.path.join(rp, "kg_report.md")

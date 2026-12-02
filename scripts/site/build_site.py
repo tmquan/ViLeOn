@@ -38,12 +38,12 @@ from pathlib import Path
 
 PLAYBOOK_FILES = {"data/playbook_html.js", "downloads/VLOnto-playbook.pdf", "downloads/playbook.md"}
 # The full graph is not published as a dataset: it is rebuilt from the source datasets with the code on GitHub.
-# Release v1 reads the four thuvienphapluat.vn datasets; the court datasets (anle-, cbba-toaan-gov-vn) join in v2.
+# Release v2 reads the four thuvienphapluat.vn datasets; the court datasets (anle-, cbba-toaan-gov-vn) join in v3.
 SOURCE_DATASETS = ["thuvienphapluat-vn-vbpl", "thuvienphapluat-vn-hdpl", "thuvienphapluat-vn-tnpl", "thuvienphapluat-vn-htpl"]
 NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 HF_SOURCE = "https://huggingface.co/datasets/tmquan/"
-REPO_URL = "https://github.com/tmquan/VLOnto"
-SITE_URL = "https://tmquan.github.io/VLOnto/"
+REPO_URL = "https://github.com/tmquan/ViLeOn"
+SITE_URL = "https://tmquan.github.io/ViLeOn/"
 # link previews on Facebook, LinkedIn and X (Open Graph + Twitter cards): crawlers read the static <head>, never run JS.
 # The image is the 3D legal network (network-3d.html), cropped to 1200 x 630 from the CI capture of the paper's Fig. 1
 # (teaser run 43336356396, teaser_class_pr3.png) with scripts/site/social_image.py.
@@ -101,7 +101,7 @@ def site_version(site: Path | None = None) -> str:
 
 
 def release_label(version: str | None = None) -> str:
-    """The release as the site names it: 'VLOnto v1' for every 1.x.y (the rule of VL.releaseLabel in common.js)."""
+    """The release as the site names it: 'VLOnto v2' for every 2.x.y (the rule of VL.releaseLabel in common.js)."""
     return "VLOnto v" + (version or site_version()).split(".")[0]
 
 
@@ -401,11 +401,11 @@ def downloads_html(files, kg_tables, rdf_dump, stats, n_total=None) -> str:
                 f'<p class="lead-sm" id="dl-full-text" data-n="{len(SOURCE_DATASETS)}" data-vl-text>The complete knowledge graph is too large for this website and is not published as a separate '
                 f'dataset. Rebuild it from the {NUMBER_WORDS.get(len(SOURCE_DATASETS), len(SOURCE_DATASETS))} public source datasets of this release with the code in the <a href="{REPO_URL}" target="_blank" '
                 f'rel="noopener">GitHub repository</a> (see its README for the requirements); this site keeps its own downloads above.</p>'
-                f'<pre class="code">git clone {REPO_URL}\ncd VLOnto\npython -m vlonto.cli all</pre>'
+                f'<pre class="code">git clone {REPO_URL}\ncd ViLeOn\npython -m vlonto.cli all</pre>'
                 f'<p class="lead-sm" style="margin-top:12px" data-i18n="dl.full.sources">Source datasets on Hugging Face, by TMQuan:</p><ul class="source-list">{srcs}</ul>'
                 f'<p class="lead-sm" id="dl-full-tables" data-n="{len(kg_tables)}" data-vl-text>A rebuild writes {len(kg_tables)} parquet tables with a data dictionary and the full RDF dump; '
                 f'rows and sizes below are those of this release (<span data-vl-release>{esc(release_label())}</span>); '
-                'court decisions join in v2.</p>'
+                'court decisions join in v3.</p>'
                 '<div class="table-wrap"><table class="data files"><thead><tr><th data-i18n="dl.th.table">Table</th><th class="num" data-i18n="dl.th.rows">Rows</th>'
                 '<th class="num" data-i18n="dl.th.size">Size</th><th class="col-desc" data-i18n="dl.th.description">Description</th></tr></thead><tbody>')
     for t in kg_tables:

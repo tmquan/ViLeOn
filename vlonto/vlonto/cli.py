@@ -18,8 +18,8 @@
 
 Environment: R (processed corpus + HF cache), V (VLOnto root). Defaults: V = the directory that contains repo/,
 R = <V>/../vnlegal (see config.py). NPROC = worker processes of the RDF export (default 12).
-Release v1 (1.0.0) is built from the four thuvienphapluat.vn datasets. Court data (anle-toaan-gov-vn,
-cbba-toaan-gov-vn) is planned for v2 and is read only with VLONTO_INCLUDE_COURTS=1 or --with-courts.
+Release v2 (2.0.0) is built from the four thuvienphapluat.vn datasets. Court data (anle-toaan-gov-vn,
+cbba-toaan-gov-vn) is planned for v3 and is read only with VLONTO_INCLUDE_COURTS=1 or --with-courts.
 """
 import argparse
 import json
@@ -37,7 +37,7 @@ def main(argv=None):
     ap.add_argument("--no-article-text", action="store_true", help="do not write the local-only article text table")
     ap.add_argument("--with-article-text", action="store_true", help="also copy article text into the publishable articles table (licence decision)")
     ap.add_argument("--workers", type=int, default=None, help="worker processes of the RDF export (default: $NPROC or 12)")
-    ap.add_argument("--with-courts", action="store_true", help="include the court datasets (anle, cbba; planned for v2); "
+    ap.add_argument("--with-courts", action="store_true", help="include the court datasets (anle, cbba; planned for v3); "
                                                                 "same as VLONTO_INCLUDE_COURTS=1")
     ap.add_argument("--core-max-rank", type=int, default=None)
     ap.add_argument("--only", default=None, help="site: comma-separated bundles to rewrite (stats, dashboard, ontology_graph, "
@@ -105,7 +105,7 @@ def main(argv=None):
         elif cmd == "hf-dataset":
             if not C.INCLUDE_COURTS:
                 raise SystemExit("hf-dataset: the Hugging Face dataset folder of 0.1.0 describes the court tables; there is no VLOnto "
-                                 "dataset on Hugging Face (decision of 2026-11-12) and release v1 has no court data, so it is not built.")
+                                 "dataset on Hugging Face (decision of 2026-11-12) and release v2 has no court data, so it is not built.")
             from .hf_dataset import build_hf_dataset
             r = build_hf_dataset()
             print(json.dumps(r, ensure_ascii=False, indent=1), flush=True)

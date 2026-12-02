@@ -21,7 +21,7 @@ import unicodedata
 
 FOLDER, SCRATCH, REPORT = sys.argv[1], sys.argv[2], sys.argv[3]
 REUSE = sys.argv[4] if len(sys.argv) > 4 else None
-REPO_ID = "tmquan/VLOnto"
+REPO_ID = "tmquan/VLOnto"   # the withdrawn Hugging Face dataset id, not the GitHub repository
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
@@ -61,7 +61,7 @@ def snip_pyoxigraph():
     with gzip.open(path, "rb") as f:
         store.bulk_load(f, ox.RdfFormat.N_TRIPLES)
     print(len(store), "triples")
-    query = """PREFIX vlo: <https://tmquan.github.io/VLOnto/ontology#>
+    query = """PREFIX vlo: <https://tmquan.github.io/ViLeOn/ontology#>
 SELECT ?number ?date WHERE {
   ?old vlo:documentNumber "10/2012/QH13" .        # Labour Code 2012
   ?change vlo:affectedDocument ?old ; vlo:changeKind vlo:change-replaced ; vlo:actingDocument ?new .

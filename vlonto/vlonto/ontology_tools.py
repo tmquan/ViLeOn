@@ -7,7 +7,7 @@ fixtures (expected inferences present, expected inconsistency detected), run SHA
 (positive conforms, negative reports the planted errors), write pyLODE HTML and a JSON-LD context.
 release_check(): the ontology header carries the release of the build (owl:versionInfo, owl:versionIRI,
 dcterms:modified = build date, dcterms:source = the source datasets of the build) and every term of the judiciary
-module (plus vlo:Court) has a scope note saying that it is populated from v2.
+module (plus vlo:Court) has a scope note saying that it is populated from v3.
 """
 import json
 import os
@@ -18,13 +18,13 @@ import traceback
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD, DCTERMS
 
-VLO = Namespace("https://tmquan.github.io/VLOnto/ontology#")
-VLID = Namespace("https://tmquan.github.io/VLOnto/id/")
-T = Namespace("https://tmquan.github.io/VLOnto/id/test/")
+VLO = Namespace("https://tmquan.github.io/ViLeOn/ontology#")
+VLID = Namespace("https://tmquan.github.io/ViLeOn/id/")
+T = Namespace("https://tmquan.github.io/ViLeOn/id/test/")
 ELI = Namespace("http://data.europa.eu/eli/ontology#")
 SCHEMA = Namespace("https://schema.org/")
 PROV = Namespace("http://www.w3.org/ns/prov#")
-ONTO_IRI = URIRef("https://tmquan.github.io/VLOnto/ontology")
+ONTO_IRI = URIRef("https://tmquan.github.io/ViLeOn/ontology")
 ERRNS = Namespace("http://www.daml.org/2002/03/agents/agent-ont#")
 
 
@@ -394,7 +394,7 @@ def release_check(g):
     srcs = sorted(str(o) for o in g.objects(ONTO_IRI, DCTERMS.source))
     want = sorted(f"https://huggingface.co/datasets/tmquan/{d}" for d in C.SOURCES)
     terms = court_terms(g)
-    noted = [t for t in terms if any(isinstance(o, Literal) and o.language == "en" and "2.0" in str(o) for o in g.objects(t, SKOS.scopeNote))
+    noted = [t for t in terms if any(isinstance(o, Literal) and o.language == "en" and "VLOnto 3.0" in str(o) for o in g.objects(t, SKOS.scopeNote))
              and any(isinstance(o, Literal) and o.language == "vi" for o in g.objects(t, SKOS.scopeNote))]
     out = {"available": True, "versionInfo": str(vi) if vi is not None else None, "versionIRI": str(viri) if viri is not None else None,
            "priorVersion": str(prior) if prior is not None else None, "modified": str(mod) if mod is not None else None,
