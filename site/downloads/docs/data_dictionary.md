@@ -1,6 +1,6 @@
-# VLOnto knowledge-graph data dictionary
+# ViLeOn knowledge-graph data dictionary
 
-Version 2.0.0 (release v2), built 2026-12-02, document validity as of 2026-11-08. Tables are parquet (zstd) files in `build/kg`; `build/kg_local` holds local-only tables that are not for publication (licence policy). Paths are relative to the VLOnto root.
+Version 2.0.0 (release v2), built 2026-12-02, document validity as of 2026-11-08. Tables are parquet (zstd) files in `build/kg`; `build/kg_local` holds local-only tables that are not for publication (licence policy). Paths are relative to the ViLeOn root.
 
 Release v2 sources: `thuvienphapluat-vn-vbpl`, `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl`, `thuvienphapluat-vn-htpl`. Court data (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) is planned for v3: the ontology keeps the judiciary classes, but this build has no court, decision or precedent tables.
 
@@ -13,9 +13,9 @@ Legal documents (40,816 in-scope normative documents from vbpl, after cleaning).
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `doc_id` | String | 40,816 | vbpl document id (primary key) |
-| `iri` | String | 40,816 | VLOnto IRI |
+| `iri` | String | 40,816 | ViLeOn IRI |
 | `doc_type_vi` | String | 40,816 | Vietnamese document type |
-| `doc_class` | String | 40,816 | VLOnto class local name (Law, Decree, ...) |
+| `doc_class` | String | 40,816 | ViLeOn class local name (Law, Decree, ...) |
 | `doc_type_code` | String | 40,816 | type notation (L, NĐ, TT, ...) |
 | `doc_number` | String | 40,215 | official number, e.g. 45/2019/QH14 (null for 601 documents) |
 | `doc_number_key` | String | 40,215 | normalised lookup key |
@@ -55,7 +55,7 @@ Articles (Điều): one node per main-body or appendix article; parts of split a
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `article_id` | String | 436,309 | <doc_id>::dieu-<n> or <doc_id>::att<s>-dieu-<n> (chunk unit id) |
-| `iri` | String | 436,309 | VLOnto IRI |
+| `iri` | String | 436,309 | ViLeOn IRI |
 | `doc_id` | String | 436,309 | document |
 | `article_no` | String | 436,309 | article number as printed (5, 5a) |
 | `segment` | String | 436,309 | main or att<s> (appendix s) |
@@ -82,7 +82,7 @@ Appendices, parts, chapters and sections of documents.
 | `parent_id` | String | 73,925 | parent node |
 | `parent_kind` | String | 73,925 | kind of parent |
 | `position` | Int64 | 73,925 | order among nodes of this kind in the document |
-| `iri` | String | 73,925 | VLOnto IRI |
+| `iri` | String | 73,925 | ViLeOn IRI |
 
 ## `provisions_ref` (48,031 rows)
 
@@ -91,7 +91,7 @@ Clauses (khoản) and points (điểm) created because an edge refers to them.
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `prov_id` | String | 48,031 | <article_id>::khoan-<k>[::diem-<p>] or <article_id>::diem-<p> |
-| `iri` | String | 48,031 | VLOnto IRI |
+| `iri` | String | 48,031 | ViLeOn IRI |
 | `kind` | String | 48,031 | Clause or Point |
 | `article_id` | String | 48,031 | article |
 | `doc_id` | String | 48,031 | document |
@@ -107,7 +107,7 @@ Issuing bodies identified by the symbol of the document number (curated table; u
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `issuer_id` | String | 57 | canonical ASCII code (BTC, TTG, QH, ...) |
-| `iri` | String | 57 | VLOnto IRI |
+| `iri` | String | 57 | ViLeOn IRI |
 | `label_vi` | String | 57 | Vietnamese name |
 | `label_en` | String | 57 | English name |
 | `kind` | String | 57 | ministry, government, national-assembly, ... |
@@ -122,10 +122,10 @@ Legal areas (SKOS concepts) from vbpl/hdpl (27) and tnpl.
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `area_id` | String | 51 | slug |
-| `iri` | String | 51 | VLOnto IRI |
+| `iri` | String | 51 | ViLeOn IRI |
 | `label_vi` | String | 51 | Vietnamese label |
 | `label_en` | String | 51 | English label |
-| `label_en_source` | String | 51 | vlonto (written for VLOnto) or tnpl-mt |
+| `label_en_source` | String | 51 | vlonto (written for ViLeOn) or tnpl-mt |
 | `schemes` | List(String) | 51 | LegalAreaScheme and/or TermAreaScheme |
 | `n_documents` | Int64 | 51 | documents |
 | `n_qas` | Int64 | 51 | Q&As |
@@ -163,7 +163,7 @@ Legal change events (validity relations v7), one per relation.
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `change_id` | String | 15,035 | <acting>-<kind>-<affected> |
-| `iri` | String | 15,035 | VLOnto IRI |
+| `iri` | String | 15,035 | ViLeOn IRI |
 | `acting_doc_id` | String | 15,035 | acting (newer) document |
 | `affected_doc_id` | String | 15,035 | affected document |
 | `kind` | String | 15,035 | replaced/amended/repealed/partially_repealed/partially_expired |
@@ -276,7 +276,7 @@ Legal terms from tnpl (names only, no definitions).
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `term_id` | Int64 | 16,701 | tnpl id |
-| `iri` | String | 16,701 | VLOnto IRI |
+| `iri` | String | 16,701 | ViLeOn IRI |
 | `label_vi` | String | 16,701 | Vietnamese term |
 | `label_en` | String | 16,599 | English label |
 | `label_en_source` | String | 16,599 | mt or site |
@@ -304,7 +304,7 @@ Legal news articles from htpl (no title or text).
 | Column | Type | Non-null | Description |
 |---|---|---|---|
 | `news_id` | String | 681 | htpl id |
-| `iri` | String | 681 | VLOnto IRI |
+| `iri` | String | 681 | ViLeOn IRI |
 | `url` | String | 681 | source URL |
 | `category` | String | 681 | category slug |
 | `published_date` | String | 87 | date |
