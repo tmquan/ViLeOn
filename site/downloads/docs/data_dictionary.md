@@ -1,10 +1,10 @@
 # VLOnto knowledge-graph data dictionary
 
-Version 1.0.0 (release v1), built 2026-11-12, document validity as of 2026-11-08. Tables are parquet (zstd) files in `build/kg`; `build/kg_local` holds local-only tables that are not for publication (licence policy). Paths are relative to the VLOnto root.
+Version 2.0.0 (release v2), built 2026-12-02, document validity as of 2026-11-08. Tables are parquet (zstd) files in `build/kg`; `build/kg_local` holds local-only tables that are not for publication (licence policy). Paths are relative to the VLOnto root.
 
-Release v1 sources: `thuvienphapluat-vn-vbpl`, `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl`, `thuvienphapluat-vn-htpl`. Court data (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) is planned for v2: the ontology keeps the judiciary classes, but this build has no court, decision or precedent tables.
+Release v2 sources: `thuvienphapluat-vn-vbpl`, `thuvienphapluat-vn-hdpl`, `thuvienphapluat-vn-tnpl`, `thuvienphapluat-vn-htpl`. Court data (`anle-toaan-gov-vn`, `cbba-toaan-gov-vn`) is planned for v3: the ontology keeps the judiciary classes, but this build has no court, decision or precedent tables.
 
-IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, points `.../diem-<p>`, Q&As `id/qa/<id>` (answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/VLOnto/.
+IRIs: documents `id/document/<doc_id>`, articles `id/document/<doc_id>/dieu-<n>`, clauses `.../khoan-<k>`, points `.../diem-<p>`, Q&As `id/qa/<id>` (answer `id/qa/<id>/answer`), terms `id/term/<id>`, news `id/news/<id>`, under https://tmquan.github.io/ViLeOn/.
 
 ## `documents` (40,816 rows)
 
@@ -337,7 +337,7 @@ News categories.
 
 ## `sources` (4 rows)
 
-Source datasets of this build with revision, licence and policy (release v1: the four thuvienphapluat.vn datasets).
+Source datasets of this build with revision, licence and policy (release v2: the four thuvienphapluat.vn datasets).
 
 | Column | Type | Non-null | Description |
 |---|---|---|---|

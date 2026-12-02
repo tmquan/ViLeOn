@@ -1,5 +1,5 @@
-# VLOnto core subset 1.0.0 (2026-11-12): ontology + documents of legal-force rank <= 2 (Constitution, codes, laws, National Assembly resolutions, ordinances and Standing Committee resolutions) with their change events, legal-basis links and citations among themselves (article-level citations projected to document level), issuers, legal areas, source datasets, edge sets and the build activity. Full graph: vlonto-kg.nt.gz.
-# Release v1: sources thuvienphapluat-vn-vbpl, thuvienphapluat-vn-hdpl, thuvienphapluat-vn-tnpl, thuvienphapluat-vn-htpl; court data (anle-toaan-gov-vn, cbba-toaan-gov-vn) is planned for v2.
+# VLOnto core subset 2.0.0 (2026-12-02): ontology + documents of legal-force rank <= 2 (Constitution, codes, laws, National Assembly resolutions, ordinances and Standing Committee resolutions) with their change events, legal-basis links and citations among themselves (article-level citations projected to document level), issuers, legal areas, source datasets, edge sets and the build activity. Full graph: vlonto-kg.nt.gz.
+# Release v2: sources thuvienphapluat-vn-vbpl, thuvienphapluat-vn-hdpl, thuvienphapluat-vn-tnpl, thuvienphapluat-vn-htpl; court data (anle-toaan-gov-vn, cbba-toaan-gov-vn) is planned for v3.
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix eli: <http://data.europa.eu/eli/ontology#> .
 @prefix org: <http://www.w3.org/ns/org#> .
@@ -10,14 +10,14 @@
 @prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
-@prefix vlarea: <https://tmquan.github.io/VLOnto/id/area/> .
-@prefix vlbuild: <https://tmquan.github.io/VLOnto/id/build/> .
-@prefix vlchange: <https://tmquan.github.io/VLOnto/id/change/> .
-@prefix vldocume: <https://tmquan.github.io/VLOnto/id/document/> .
-@prefix vledgese: <https://tmquan.github.io/VLOnto/id/edgeset/> .
-@prefix vlissuer: <https://tmquan.github.io/VLOnto/id/issuer/> .
-@prefix vlo: <https://tmquan.github.io/VLOnto/ontology#> .
-@prefix vlsource: <https://tmquan.github.io/VLOnto/id/source/> .
+@prefix vlarea: <https://tmquan.github.io/ViLeOn/id/area/> .
+@prefix vlbuild: <https://tmquan.github.io/ViLeOn/id/build/> .
+@prefix vlchange: <https://tmquan.github.io/ViLeOn/id/change/> .
+@prefix vldocume: <https://tmquan.github.io/ViLeOn/id/document/> .
+@prefix vledgese: <https://tmquan.github.io/ViLeOn/id/edgeset/> .
+@prefix vlissuer: <https://tmquan.github.io/ViLeOn/id/issuer/> .
+@prefix vlo: <https://tmquan.github.io/ViLeOn/ontology#> .
+@prefix vlsource: <https://tmquan.github.io/ViLeOn/id/source/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 dcterms:created a owl:AnnotationProperty .
@@ -24109,7 +24109,7 @@ vldocume:98477 a vlo:Resolution ;
 vledgese:edges_change a vlo:EdgeSet ;
     rdfs:label "edges_change"@en ;
     rdfs:comment "links by method: validity-rules-v7=15035"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 15035 ;
     vlo:edgeProperty vlo:changes ;
     vlo:extractionMethod vlo:method-validity-rules-v7 ;
@@ -24118,7 +24118,7 @@ vledgese:edges_change a vlo:EdgeSet ;
 vledgese:edges_citation a vlo:EdgeSet ;
     rdfs:label "edges_citation"@en ;
     rdfs:comment "links by method: docnum-key=191578, law-name-year=76985"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 268563 ;
     vlo:edgeProperty vlo:cites ;
     vlo:extractionMethod vlo:method-docnum-key,
@@ -24128,7 +24128,7 @@ vledgese:edges_citation a vlo:EdgeSet ;
 vledgese:edges_legal_basis a vlo:EdgeSet ;
     rdfs:label "edges_legal_basis"@en ;
     rdfs:comment "links by method: preamble-citation=96620, constitution-preamble=1468, parent-acts=950"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 99038 ;
     vlo:edgeProperty vlo:legalBasis ;
     vlo:extractionMethod vlo:method-constitution-preamble,
@@ -24139,7 +24139,7 @@ vledgese:edges_legal_basis a vlo:EdgeSet ;
 vledgese:edges_news_document a vlo:EdgeSet ;
     rdfs:label "edges_news_document"@en ;
     rdfs:comment "links by method: docnum-regex=1484"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 1484 ;
     vlo:edgeProperty vlo:mentionsDocument ;
     vlo:extractionMethod vlo:method-docnum-regex ;
@@ -24148,7 +24148,7 @@ vledgese:edges_news_document a vlo:EdgeSet ;
 vledgese:edges_qa_article a vlo:EdgeSet ;
     rdfs:label "edges_qa_article"@en ;
     rdfs:comment "links by method: answer-text-name=10502, unique-document-of-type=9924, answer-text-number=9580, citation-field-name=4863"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 34869 ;
     vlo:edgeProperty vlo:answerCitesProvision ;
     vlo:extractionMethod vlo:method-answer-text-name,
@@ -24160,7 +24160,7 @@ vledgese:edges_qa_article a vlo:EdgeSet ;
 vledgese:edges_qa_document a vlo:EdgeSet ;
     rdfs:label "edges_qa_document"@en ;
     rdfs:comment "links by method: docnum-key=119683"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 119683 ;
     vlo:edgeProperty vlo:answerCitesDocument ;
     vlo:extractionMethod vlo:method-docnum-key ;
@@ -24169,7 +24169,7 @@ vledgese:edges_qa_document a vlo:EdgeSet ;
 vledgese:edges_term_related a vlo:EdgeSet ;
     rdfs:label "edges_term_related"@en ;
     rdfs:comment "links by method: source-metadata=17615"@en ;
-    prov:wasGeneratedBy vlbuild:1.0.0-2026-11-12 ;
+    prov:wasGeneratedBy vlbuild:2.0.0-2026-12-02 ;
     vlo:edgeCount 17615 ;
     vlo:edgeProperty vlo:relatedTerm ;
     vlo:extractionMethod vlo:method-source-metadata ;
@@ -24444,13 +24444,13 @@ vlo:Judgment a owl:Class ;
     rdfs:label "Judgment"@en,
         "Bản án"@vi ;
     rdfs:comment "In the knowledge graph a decision is a Judgment when its number code does not start with QĐ."@en ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:CourtDecision ;
     owl:disjointWith vlo:CourtRuling ;
     skos:definition "A court decision that settles a case on its merits after a hearing (first instance, appeal, cassation or retrial)."@en,
         "Quyết định của Tòa án giải quyết nội dung vụ án sau phiên tòa (sơ thẩm, phúc thẩm, giám đốc thẩm hoặc tái thẩm)."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:LegalTermScheme a skos:ConceptScheme ;
@@ -24470,7 +24470,7 @@ vlo:actingDocument a owl:FunctionalProperty,
     rdfs:label "acting document"@en,
         "văn bản tác động"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "The legal document whose text makes the change (the newer act)."@en ;
     vlo:module vlo:module-validity-change .
@@ -24480,7 +24480,7 @@ vlo:affectedDocument a owl:FunctionalProperty,
     rdfs:label "affected document"@en,
         "văn bản bị tác động"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "The legal document that is replaced, amended, repealed or terminated by the change."@en ;
     vlo:module vlo:module-validity-change .
@@ -24489,43 +24489,43 @@ vlo:appliesDocument a owl:ObjectProperty ;
     rdfs:label "applies document"@en,
         "áp dụng văn bản"@vi ;
     rdfs:domain vlo:JudicialDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf vlo:refersTo ;
     skos:definition "A court decision cites a legal document as a whole, or a provision of it that is not available as an article node."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:appliesPrecedent a owl:ObjectProperty ;
     rdfs:label "applies precedent"@en,
         "áp dụng án lệ"@vi ;
     rdfs:domain vlo:JudicialDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Precedent ;
     rdfs:subPropertyOf vlo:citesCase ;
     skos:definition "A court decision cites a precedent by its number."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:appliesProvision a owl:ObjectProperty ;
     rdfs:label "applies provision"@en,
         "áp dụng điều khoản"@vi ;
     rdfs:domain vlo:JudicialDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Provision ;
     rdfs:subPropertyOf vlo:refersTo ;
     skos:definition "A court decision cites an article, clause or point of a legal document as applied or relied on."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:attributionText a owl:DatatypeProperty ;
     rdfs:label "attribution text"@en,
         "lời ghi nguồn"@vi ;
     rdfs:domain vlo:SourceDataset ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     skos:definition "The attribution that must accompany material derived from the dataset."@en ;
     vlo:module vlo:module-provenance .
@@ -24606,18 +24606,18 @@ vlo:caseCategory a owl:ObjectProperty ;
     rdfs:label "case category"@en,
         "loại vụ việc"@vi ;
     rdfs:domain vlo:JudicialDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:CaseCategory ;
     skos:definition "The legal domain of the case decided or of the precedent."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:changeEffectiveDate a owl:DatatypeProperty ;
     rdfs:label "change effective date"@en,
         "ngày thay đổi có hiệu lực"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     skos:definition "The date from which a legal change takes effect, normally the effective date of the acting document."@en ;
     vlo:module vlo:module-validity-change .
@@ -24627,7 +24627,7 @@ vlo:changeKind a owl:FunctionalProperty,
     rdfs:label "change kind"@en,
         "loại thay đổi"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:ChangeKind ;
     skos:definition "The kind of a legal change."@en ;
     vlo:module vlo:module-validity-change .
@@ -24636,7 +24636,7 @@ vlo:citesParentLaw a owl:ObjectProperty ;
     rdfs:label "cites parent law"@en,
         "trích dẫn luật gốc"@vi ;
     rdfs:domain eli:LegalResource ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range eli:LegalResource ;
     rdfs:subPropertyOf vlo:cites ;
     skos:definition "A citation that the source dataset marks as a reference to the parent law of the citing document, that is, the law the citing document details or implements."@en ;
@@ -24690,18 +24690,18 @@ vlo:court-level-supreme a owl:NamedIndividual,
 vlo:courtLevel a owl:ObjectProperty ;
     rdfs:label "court level"@en,
         "cấp Tòa án"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:CourtLevel ;
     skos:definition "The level of the court that issued a decision, or of a court."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:datasetRevision a owl:DatatypeProperty ;
     rdfs:label "dataset revision"@en,
         "phiên bản bộ dữ liệu"@vi ;
     rdfs:domain vlo:SourceDataset ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The commit hash of the dataset revision that was used."@en ;
     vlo:module vlo:module-provenance .
@@ -24710,54 +24710,54 @@ vlo:decidedBy a owl:ObjectProperty ;
     rdfs:label "decided by"@en,
         "Tòa án ban hành"@vi ;
     rdfs:domain vlo:CourtDecision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Court ;
     rdfs:subPropertyOf dcterms:creator ;
     skos:definition "The court that issued a court decision."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:decisionCode a owl:DatatypeProperty ;
     rdfs:label "decision code"@en,
         "ký hiệu bản án, quyết định"@vi ;
     rdfs:domain vlo:CourtDecision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The symbol part of a decision number that encodes case domain and stage, for example DS-PT (civil, appeal) or QĐST-HNGĐ (first-instance ruling, marriage and family)."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:decisionDate a owl:DatatypeProperty ;
     rdfs:label "decision date"@en,
         "ngày tuyên án, ra quyết định"@vi ;
     rdfs:domain vlo:CourtDecision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf dcterms:date ;
     skos:definition "The date on which a court decision was issued."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:decisionNumber a owl:DatatypeProperty ;
     rdfs:label "decision number"@en,
         "số bản án, quyết định"@vi ;
     rdfs:domain vlo:CourtDecision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dcterms:identifier ;
     skos:definition "The number of a court decision as issued, for example 38/2021/DS-PT. Numbers are unique only within one court."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:documentNumber a owl:DatatypeProperty ;
     rdfs:label "document number"@en,
         "số, ký hiệu văn bản"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf eli:id_local ;
     skos:definition "The official number and symbol of a legal document as printed in its header, for example 45/2019/QH14."@en ;
@@ -24767,7 +24767,7 @@ vlo:documentNumberKey a owl:DatatypeProperty ;
     rdfs:label "document number key"@en,
         "khóa số văn bản"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "A normalised lookup key of the document number (ASCII, upper case, unified separators, Đ written as D), used to match citations to documents."@en ;
     vlo:module vlo:module-documents .
@@ -24777,7 +24777,7 @@ vlo:documentType a owl:FunctionalProperty,
     rdfs:label "document type"@en,
         "loại văn bản"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:DocumentType ;
     rdfs:subPropertyOf eli:type_document ;
     skos:definition "The type of a legal document as a concept of the DocumentType scheme."@en ;
@@ -24787,7 +24787,7 @@ vlo:edgeCount a owl:DatatypeProperty ;
     rdfs:label "edge count"@en,
         "số liên kết"@vi ;
     rdfs:domain vlo:EdgeSet ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:integer ;
     skos:definition "The number of links in an edge set."@en ;
     vlo:module vlo:module-provenance .
@@ -24796,7 +24796,7 @@ vlo:edgeProperty a owl:ObjectProperty ;
     rdfs:label "edge property"@en,
         "thuộc tính liên kết"@vi ;
     rdfs:domain vlo:EdgeSet ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     skos:definition "The property used by all links of an edge set."@en ;
     vlo:module vlo:module-provenance .
 
@@ -24804,7 +24804,7 @@ vlo:effectiveDate a owl:DatatypeProperty ;
     rdfs:label "effective date"@en,
         "ngày có hiệu lực"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf eli:first_date_entry_in_force ;
     skos:definition "The date on which a legal document enters into force (source metadata first, then the commencement article)."@en ;
@@ -24814,7 +24814,7 @@ vlo:englishLabelSource a owl:DatatypeProperty ;
     rdfs:label "English label source"@en,
         "nguồn nhãn tiếng Anh"@vi ;
     rdfs:domain vlo:LegalTerm ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "Provenance of the English label of a term: 'mt' for machine translation, 'site' for an English name given by the source site."@en ;
     vlo:module vlo:module-terminology .
@@ -24823,7 +24823,7 @@ vlo:evidenceText a owl:DatatypeProperty ;
     rdfs:label "evidence text"@en,
         "câu chứng cứ"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     skos:definition "The operative sentence of the acting document from which the change was extracted, quoted in Vietnamese and cut at 300 characters."@en ;
     vlo:module vlo:module-validity-change .
@@ -24832,7 +24832,7 @@ vlo:expiryDate a owl:DatatypeProperty ;
     rdfs:label "expiry date"@en,
         "ngày hết hiệu lực"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf eli:date_no_longer_in_force ;
     skos:definition "The date from which a legal document is no longer in force, from the source status or from the effective date of the replacing or repealing act."@en ;
@@ -24841,7 +24841,7 @@ vlo:expiryDate a owl:DatatypeProperty ;
 vlo:extractionMethod a owl:ObjectProperty ;
     rdfs:label "extraction method"@en,
         "phương pháp trích xuất"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:ExtractionMethod ;
     skos:definition "The extraction method that produced a legal change or the links of an edge set."@en ;
     vlo:module vlo:module-provenance .
@@ -24851,7 +24851,7 @@ vlo:hasAnswer a owl:FunctionalProperty,
     rdfs:label "has answer"@en,
         "có câu trả lời"@vi ;
     rdfs:domain vlo:LegalQuestion ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalAnswer ;
     rdfs:subPropertyOf schema:acceptedAnswer ;
     skos:definition "Links a legal question to its published answer."@en ;
@@ -24861,7 +24861,7 @@ vlo:heading a owl:DatatypeProperty ;
     rdfs:label "heading"@en,
         "tên điều khoản"@vi ;
     rdfs:domain vlo:Provision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     rdfs:subPropertyOf dcterms:title ;
     skos:definition "The heading of a provision as printed, cut at 200 characters (for example the article title or the chapter heading)."@en ;
@@ -24872,7 +24872,7 @@ vlo:inDocument a owl:FunctionalProperty,
     rdfs:label "in document"@en,
         "thuộc văn bản"@vi ;
     rdfs:domain vlo:Provision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:is_part_of ;
     skos:definition "Links a provision at any depth directly to the legal document that contains it."@en ;
@@ -24882,7 +24882,7 @@ vlo:inclusionPolicy a owl:DatatypeProperty ;
     rdfs:label "inclusion policy"@en,
         "chính sách sử dụng"@vi ;
     rdfs:domain vlo:SourceDataset ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     skos:definition "What VLOnto takes from the dataset and what it leaves out, following the dataset licence."@en ;
     vlo:module vlo:module-provenance .
@@ -24927,17 +24927,17 @@ vlo:instanceLevel a owl:ObjectProperty ;
     rdfs:label "instance level"@en,
         "cấp xét xử"@vi ;
     rdfs:domain vlo:CourtDecision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:InstanceLevel ;
     skos:definition "The procedural stage at which a court decision was made."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:isInForce a owl:DatatypeProperty ;
     rdfs:label "is in force"@en,
         "còn hiệu lực"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:boolean ;
     skos:definition "True if the document or term is known to be in force, false if known not to be in force; absent when unknown."@en ;
     vlo:module vlo:module-validity-change .
@@ -24946,7 +24946,7 @@ vlo:isPartOf a owl:ObjectProperty ;
     rdfs:label "is part of"@en,
         "thuộc"@vi ;
     rdfs:domain vlo:Provision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range eli:LegalResource ;
     rdfs:subPropertyOf eli:is_part_of ;
     owl:inverseOf vlo:hasPart ;
@@ -24957,7 +24957,7 @@ vlo:issueDate a owl:DatatypeProperty ;
     rdfs:label "issue date"@en,
         "ngày ban hành"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf eli:date_document ;
     skos:definition "The date on which a legal document was adopted or signed."@en ;
@@ -24967,7 +24967,7 @@ vlo:issuedBy a owl:ObjectProperty ;
     rdfs:label "issued by"@en,
         "cơ quan ban hành"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:IssuingBody ;
     rdfs:subPropertyOf eli:passed_by ;
     skos:definition "A body that issued a legal document; joint documents have several issuing bodies."@en ;
@@ -24977,7 +24977,7 @@ vlo:issuerCode a owl:DatatypeProperty ;
     rdfs:label "issuer code"@en,
         "ký hiệu cơ quan ban hành"@vi ;
     rdfs:domain vlo:IssuingBody ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The abbreviation that identifies an issuing body in document numbers, written in ASCII upper case (for example BTC, BLDTBXH, TTG)."@en ;
     vlo:module vlo:module-agents .
@@ -24985,7 +24985,7 @@ vlo:issuerCode a owl:DatatypeProperty ;
 vlo:legalArea a owl:ObjectProperty ;
     rdfs:label "legal area"@en,
         "lĩnh vực"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalArea ;
     rdfs:subPropertyOf dcterms:subject ;
     skos:definition "The legal area under which a document, question or term is classified by its source."@en ;
@@ -24996,7 +24996,7 @@ vlo:legalForceRank a owl:FunctionalProperty,
     rdfs:label "legal-force rank"@en,
         "thứ bậc hiệu lực"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalForceRank ;
     skos:definition "The level of a legal document in the hierarchy of legal force, derived from its type and issuer (rule 5 of the validity rules v7)."@en ;
     vlo:module vlo:module-classification .
@@ -25005,7 +25005,7 @@ vlo:licenceLabel a owl:DatatypeProperty ;
     rdfs:label "licence label"@en,
         "nhãn giấy phép"@vi ;
     rdfs:domain vlo:SourceDataset ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The licence identifier given in the card of the source dataset, for example cc-by-4.0 or other."@en ;
     vlo:module vlo:module-provenance .
@@ -25014,7 +25014,7 @@ vlo:mentionedDate a owl:DatatypeProperty ;
     rdfs:label "mentioned date"@en,
         "ngày được nêu"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     skos:definition "The issue date of the affected document as stated in the evidence sentence, when given; used to disambiguate numbers without a year."@en ;
     vlo:module vlo:module-validity-change .
@@ -25070,7 +25070,7 @@ vlo:method-precedent-number a owl:NamedIndividual,
 vlo:module a owl:AnnotationProperty ;
     rdfs:label "module"@en,
         "mô-đun"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Module ;
     skos:definition "The thematic module of VLOnto to which a class, property or concept scheme belongs; used to group and colour terms in documentation and in the 3D ontology playground."@en ;
     vlo:module vlo:module-provenance .
@@ -25079,7 +25079,7 @@ vlo:newsCategory a owl:ObjectProperty ;
     rdfs:label "news category"@en,
         "chuyên mục"@vi ;
     rdfs:domain vlo:LegalNewsArticle ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:NewsCategory ;
     skos:definition "The section of the portal in which a news article was published."@en ;
     vlo:module vlo:module-news .
@@ -25088,7 +25088,7 @@ vlo:position a owl:DatatypeProperty ;
     rdfs:label "position"@en,
         "thứ tự"@vi ;
     rdfs:domain vlo:Provision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:integer ;
     skos:definition "The 1-based order of a provision among the provisions of the same kind in its document, following the text."@en ;
     vlo:module vlo:module-provisions .
@@ -25097,19 +25097,19 @@ vlo:precedentNumber a owl:DatatypeProperty ;
     rdfs:label "precedent number"@en,
         "số án lệ"@vi ;
     rdfs:domain vlo:Precedent ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dcterms:identifier ;
     skos:definition "The national number of a precedent, for example 04/2016/AL."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:provisionNumber a owl:DatatypeProperty ;
     rdfs:label "provision number"@en,
         "số hiệu điều khoản"@vi ;
     rdfs:domain vlo:Provision ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dcterms:identifier ;
     skos:definition "The number or letter of a provision within its parent: 35 or 5a for an article, 2 for a clause, a or đ for a point, III for a chapter, 1 for an appendix."@en ;
@@ -25118,7 +25118,7 @@ vlo:provisionNumber a owl:DatatypeProperty ;
 vlo:publishedDate a owl:DatatypeProperty ;
     rdfs:label "published date"@en,
         "ngày đăng"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf dcterms:issued ;
     skos:definition "The date on which a question, answer or news article was published by its source."@en ;
@@ -25158,7 +25158,7 @@ vlo:rankLevel a owl:DatatypeProperty ;
     rdfs:label "rank level"@en,
         "bậc"@vi ;
     rdfs:domain vlo:LegalForceRank ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:integer ;
     skos:definition "The numeric level of a legal-force rank: 0 is the highest (Constitution), 5 the lowest."@en ;
     vlo:module vlo:module-classification .
@@ -25167,7 +25167,7 @@ vlo:ruleVersion a owl:DatatypeProperty ;
     rdfs:label "rule version"@en,
         "phiên bản quy tắc trích xuất"@vi ;
     rdfs:domain vlo:LegalChange ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The version of the extraction rules that produced a legal change, for example v7."@en ;
     vlo:module vlo:module-validity-change .
@@ -25176,18 +25176,18 @@ vlo:selectedFrom a owl:ObjectProperty ;
     rdfs:label "selected from"@en,
         "được lựa chọn từ"@vi ;
     rdfs:domain vlo:Precedent ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:CourtDecision ;
     rdfs:subPropertyOf prov:wasDerivedFrom ;
     skos:definition "The court decision whose reasoning or ruling was selected as the precedent."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:shortcutProperty a owl:AnnotationProperty ;
     rdfs:label "shortcut property"@en,
         "thuộc tính rút gọn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     skos:definition "Links a change kind to the direct document-to-document property that represents the same change."@en ;
     vlo:module vlo:module-validity-change .
 
@@ -25195,7 +25195,7 @@ vlo:softwareVersion a owl:DatatypeProperty ;
     rdfs:label "software version"@en,
         "phiên bản phần mềm"@vi ;
     rdfs:domain vlo:BuildActivity ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "The version of the VLOnto build code used by a build activity."@en ;
     vlo:module vlo:module-provenance .
@@ -25203,7 +25203,7 @@ vlo:softwareVersion a owl:DatatypeProperty ;
 vlo:sourceDataset a owl:ObjectProperty ;
     rdfs:label "source dataset"@en,
         "bộ dữ liệu nguồn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:SourceDataset ;
     rdfs:subPropertyOf dcterms:source ;
     skos:definition "The source dataset from which a knowledge-graph record was derived."@en ;
@@ -25212,7 +25212,7 @@ vlo:sourceDataset a owl:ObjectProperty ;
 vlo:sourceId a owl:DatatypeProperty ;
     rdfs:label "source identifier"@en,
         "mã trong nguồn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dcterms:identifier ;
     skos:definition "The identifier of the record in its source dataset (for example the vbpl document id 333670 or the cbba doc_name)."@en ;
@@ -25221,7 +25221,7 @@ vlo:sourceId a owl:DatatypeProperty ;
 vlo:sourceStatus a owl:DatatypeProperty ;
     rdfs:label "source status"@en,
         "tình trạng theo nguồn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     skos:definition "The validity status string as published by the source, in Vietnamese (for example 'Hết hiệu lực: 01/07/2025')."@en ;
     vlo:module vlo:module-validity-change .
@@ -25229,7 +25229,7 @@ vlo:sourceStatus a owl:DatatypeProperty ;
 vlo:sourceUrl a owl:DatatypeProperty ;
     rdfs:label "source URL"@en,
         "đường dẫn nguồn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:anyURI ;
     rdfs:subPropertyOf schema:url ;
     skos:definition "The web address of the record at its original publisher, where its full text can be read."@en ;
@@ -25239,7 +25239,7 @@ vlo:statusTextConflict a owl:DatatypeProperty ;
     rdfs:label "status-text conflict"@en,
         "mâu thuẫn trạng thái và văn bản"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:boolean ;
     skos:definition "True when the source status says in force but an extracted relation says the document was replaced or repealed; such documents must be verified."@en ;
     vlo:module vlo:module-validity-change .
@@ -25247,7 +25247,7 @@ vlo:statusTextConflict a owl:DatatypeProperty ;
 vlo:title a owl:DatatypeProperty ;
     rdfs:label "title"@en,
         "tên văn bản"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range rdfs:Literal ;
     rdfs:subPropertyOf dcterms:title ;
     skos:definition "The Vietnamese title of a legal document, including its type and, for sub-statutory acts, its number."@en ;
@@ -25257,7 +25257,7 @@ vlo:translationModel a owl:DatatypeProperty ;
     rdfs:label "translation model"@en,
         "mô hình dịch"@vi ;
     rdfs:domain vlo:LegalTerm ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "Identifier of the model that machine-translated the English label, as recorded by the source dataset."@en ;
     vlo:module vlo:module-terminology .
@@ -25265,7 +25265,7 @@ vlo:translationModel a owl:DatatypeProperty ;
 vlo:typeConcept a owl:AnnotationProperty ;
     rdfs:label "type concept"@en,
         "khái niệm loại văn bản"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     skos:definition "Links a VLOnto document class to the concept of the DocumentType scheme that represents the same document type, so that class membership and the eli:type_document value can be kept in step."@en ;
     vlo:module vlo:module-classification .
 
@@ -25273,7 +25273,7 @@ vlo:validityAsOf a owl:DatatypeProperty ;
     rdfs:label "validity as of"@en,
         "hiệu lực tính đến ngày"@vi ;
     rdfs:domain vlo:BuildActivity ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:date ;
     skos:definition "The reference date at which document validity was computed."@en ;
     vlo:module vlo:module-provenance .
@@ -25282,7 +25282,7 @@ vlo:validityEvidenceSource a owl:DatatypeProperty ;
     rdfs:label "validity evidence source"@en,
         "nguồn căn cứ hiệu lực"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range xsd:string ;
     skos:definition "Which evidence determined the validity status: status, text, status+text or none."@en ;
     vlo:module vlo:module-validity-change .
@@ -25292,7 +25292,7 @@ vlo:validityStatus a owl:FunctionalProperty,
     rdfs:label "validity status"@en,
         "tình trạng hiệu lực"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:ValidityStatus ;
     rdfs:subPropertyOf eli:in_force ;
     skos:definition "The validity of a legal document as of the build date of the knowledge graph."@en ;
@@ -28715,7 +28715,7 @@ vlissuer:ubnd a vlo:IssuingBody ;
 vlo:Appendix a owl:Class ;
     rdfs:label "Appendix"@en,
         "Phụ lục"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "An attachment issued with a legal document, such as a regulation, charter or list promulgated by the document; it may contain its own articles."@en,
         "Văn bản kèm theo (quy định, quy chế, điều lệ, danh mục) được ban hành kèm theo văn bản; có thể có các điều riêng."@vi ;
@@ -28724,7 +28724,7 @@ vlo:Appendix a owl:Class ;
 vlo:Article a owl:Class ;
     rdfs:label "Article"@en,
         "Điều"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "The basic numbered unit of a legal document (Điều N), usually with a heading, divided into clauses."@en,
         "Đơn vị cơ bản được đánh số của văn bản (Điều N), thường có tên điều và gồm các khoản."@vi ;
@@ -28733,7 +28733,7 @@ vlo:Article a owl:Class ;
 vlo:Chapter a owl:Class ;
     rdfs:label "Chapter"@en,
         "Chương"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "A division of a legal document grouping sections or articles under a heading (Chương I, Chương II, ...)."@en,
         "Đơn vị của văn bản gồm các mục hoặc điều có cùng đề mục."@vi ;
@@ -28742,7 +28742,7 @@ vlo:Chapter a owl:Class ;
 vlo:Circular a owl:Class ;
     rdfs:label "Circular"@en,
         "Thông tư"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A normative document issued by a minister or the head of a ministerial-level agency, the Chief Justice of the Supreme People's Court, the Prosecutor General or the State Auditor General."@en,
         "Văn bản quy phạm pháp luật do Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Chánh án Tòa án nhân dân tối cao, Viện trưởng Viện kiểm sát nhân dân tối cao hoặc Tổng Kiểm toán nhà nước ban hành."@vi ;
@@ -28753,7 +28753,7 @@ vlo:Clause a owl:Class ;
     rdfs:label "Clause"@en,
         "Khoản"@vi ;
     rdfs:comment "In the knowledge graph clauses are created only when a citation, applied-provision or answer edge refers to them."@en ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "A numbered subdivision of an article (khoản 1, khoản 2, ...)."@en,
         "Đơn vị được đánh số trong một điều (khoản 1, khoản 2, ...)."@vi ;
@@ -28762,30 +28762,30 @@ vlo:Clause a owl:Class ;
 vlo:Court a owl:Class ;
     rdfs:label "Court"@en,
         "Tòa án"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:PublicAuthority ;
     skos:definition "A people's court or military court that decides cases; identified by its official name, for example Tòa án nhân dân tỉnh Cà Mau."@en,
         "Tòa án nhân dân hoặc Tòa án quân sự xét xử các vụ việc; được xác định bằng tên chính thức."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-agents .
 
 vlo:CourtRuling a owl:Class ;
     rdfs:label "Court ruling"@en,
         "Quyết định của Tòa án"@vi ;
     rdfs:comment "In the knowledge graph a decision is a CourtRuling when its number code starts with QĐ (quyết định)."@en ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:CourtDecision ;
     skos:definition "A decision of a court other than a judgment, for example recognising the parties' agreement or suspending a case."@en,
         "Quyết định của Tòa án không phải bản án, ví dụ quyết định công nhận sự thỏa thuận của các đương sự hoặc đình chỉ giải quyết vụ án."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:Decision a owl:Class ;
     rdfs:label "Decision"@en,
         "Quyết định"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A normative decision issued by the Prime Minister, a minister or another competent head of a central body; only decisions numbered in the normative form N/YYYY/CODE are in scope."@en,
         "Quyết định quy phạm pháp luật của Thủ tướng Chính phủ, Bộ trưởng hoặc người đứng đầu cơ quan trung ương có thẩm quyền; chỉ các quyết định có số dạng N/YYYY/KÝ-HIỆU thuộc phạm vi."@vi ;
@@ -28795,7 +28795,7 @@ vlo:Decision a owl:Class ;
 vlo:Decree a owl:Class ;
     rdfs:label "Decree"@en,
         "Nghị định"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A normative document issued by the Government, usually detailing or implementing laws."@en,
         "Văn bản quy phạm pháp luật do Chính phủ ban hành, thường quy định chi tiết hoặc hướng dẫn thi hành luật."@vi ;
@@ -28805,7 +28805,7 @@ vlo:Decree a owl:Class ;
 vlo:JointCircular a owl:Class ;
     rdfs:label "Joint circular"@en,
         "Thông tư liên tịch"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A circular issued jointly by two or more ministers, heads of ministerial-level agencies or judicial bodies."@en,
         "Thông tư do hai hay nhiều Bộ trưởng, Thủ trưởng cơ quan ngang bộ hoặc cơ quan tư pháp cùng ban hành."@vi ;
@@ -28815,7 +28815,7 @@ vlo:JointCircular a owl:Class ;
 vlo:JointResolution a owl:Class ;
     rdfs:label "Joint resolution"@en,
         "Nghị quyết liên tịch"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A resolution issued jointly by a state body and the central body of a socio-political organisation, for example the Standing Committee of the National Assembly or the Government together with the Presidium of the Viet Nam Fatherland Front."@en,
         "Nghị quyết do cơ quan nhà nước và cơ quan trung ương của tổ chức chính trị - xã hội cùng ban hành."@vi ;
@@ -28825,7 +28825,7 @@ vlo:JointResolution a owl:Class ;
 vlo:LegalQuestion a owl:Class ;
     rdfs:label "Legal question"@en,
         "Câu hỏi pháp luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf schema:Question ;
     owl:disjointWith vlo:LegalAnswer ;
     skos:definition "A published legal question from a legal Q&A service. The knowledge graph keeps its identifier, link, date and legal area, not its text."@en,
@@ -28835,7 +28835,7 @@ vlo:LegalQuestion a owl:Class ;
 vlo:NewsCategory a owl:Class ;
     rdfs:label "News category"@en,
         "Chuyên mục tin tức"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A section of a legal news portal, such as new policies or real estate."@en,
         "Chuyên mục của cổng tin tức pháp luật, như chính sách mới hay bất động sản."@vi ;
@@ -28844,7 +28844,7 @@ vlo:NewsCategory a owl:Class ;
 vlo:Part a owl:Class ;
     rdfs:label "Part"@en,
         "Phần"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "A top-level division of a long legal document, grouping chapters (Phần thứ nhất, Phần thứ hai, ...)."@en,
         "Đơn vị lớn nhất trong văn bản dài, gồm nhiều chương."@vi ;
@@ -28854,7 +28854,7 @@ vlo:Point a owl:Class ;
     rdfs:label "Point"@en,
         "Điểm"@vi ;
     rdfs:comment "In the knowledge graph points are created only when a citation, applied-provision or answer edge refers to them."@en ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "A lettered subdivision of a clause (điểm a, điểm b, ...)."@en,
         "Đơn vị được đánh chữ cái trong một khoản (điểm a, điểm b, ...)."@vi ;
@@ -28863,7 +28863,7 @@ vlo:Point a owl:Class ;
 vlo:Section a owl:Class ;
     rdfs:label "Section"@en,
         "Mục"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:Provision ;
     skos:definition "A division of a chapter grouping articles (Mục 1, Mục 2, ...)."@en,
         "Đơn vị của chương, gồm các điều."@vi ;
@@ -28873,7 +28873,7 @@ vlo:amendedBy a owl:ObjectProperty ;
     rdfs:label "amended by"@en,
         "được sửa đổi, bổ sung bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:amends. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -28882,7 +28882,7 @@ vlo:amends a owl:ObjectProperty ;
     rdfs:label "amends"@en,
         "sửa đổi, bổ sung"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:amends,
         vlo:changes ;
@@ -28894,7 +28894,7 @@ vlo:answerCitesDocument a owl:ObjectProperty ;
     rdfs:label "answer cites document"@en,
         "câu trả lời trích dẫn văn bản"@vi ;
     rdfs:domain vlo:LegalAnswer ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf schema:citation,
         vlo:refersTo ;
@@ -28905,7 +28905,7 @@ vlo:answerCitesProvision a owl:ObjectProperty ;
     rdfs:label "answer cites provision"@en,
         "câu trả lời trích dẫn điều khoản"@vi ;
     rdfs:domain vlo:LegalAnswer ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Provision ;
     rdfs:subPropertyOf schema:citation,
         vlo:refersTo ;
@@ -28916,7 +28916,7 @@ vlo:changedBy a owl:ObjectProperty ;
     rdfs:label "changed by"@en,
         "bị thay đổi bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:changes. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -28925,12 +28925,12 @@ vlo:citesCase a owl:ObjectProperty ;
     rdfs:label "cites case"@en,
         "viện dẫn bản án"@vi ;
     rdfs:domain vlo:JudicialDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:JudicialDocument ;
     rdfs:subPropertyOf vlo:refersTo ;
     skos:definition "A court decision refers to another court decision (for example the first-instance judgment under appeal) or to a precedent."@en ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:doctype-circular a owl:NamedIndividual,
@@ -28982,7 +28982,7 @@ vlo:hasPart a owl:ObjectProperty ;
     rdfs:label "has part"@en,
         "gồm"@vi ;
     rdfs:domain eli:LegalResource ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:Provision ;
     rdfs:subPropertyOf eli:has_part ;
     skos:definition "Inverse of vlo:isPartOf: links a document or provision to a provision it immediately contains. Not materialised in the RDF dumps."@en ;
@@ -28992,7 +28992,7 @@ vlo:isLegalBasisOf a owl:ObjectProperty ;
     rdfs:label "is legal basis of"@en,
         "là căn cứ của"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:legalBasis. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-citation-basis .
@@ -29001,7 +29001,7 @@ vlo:legalBasis a owl:ObjectProperty ;
     rdfs:label "legal basis"@en,
         "căn cứ pháp lý"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:based_on,
         vlo:refersTo ;
@@ -29013,7 +29013,7 @@ vlo:mentionsDocument a owl:ObjectProperty ;
     rdfs:label "mentions document"@en,
         "nhắc đến văn bản"@vi ;
     rdfs:domain vlo:LegalNewsArticle ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf schema:mentions,
         vlo:refersTo ;
@@ -29104,7 +29104,7 @@ vlo:partiallyRepealedBy a owl:ObjectProperty ;
     rdfs:label "partially repealed by"@en,
         "bị bãi bỏ một phần bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:partiallyRepeals. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -29113,7 +29113,7 @@ vlo:partiallyRepeals a owl:ObjectProperty ;
     rdfs:label "partially repeals"@en,
         "bãi bỏ một phần"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf vlo:changes ;
     owl:inverseOf vlo:partiallyRepealedBy ;
@@ -29124,7 +29124,7 @@ vlo:partiallyTerminatedBy a owl:ObjectProperty ;
     rdfs:label "partially terminated by"@en,
         "bị làm hết hiệu lực một phần bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:partiallyTerminates. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -29133,7 +29133,7 @@ vlo:partiallyTerminates a owl:ObjectProperty ;
     rdfs:label "partially terminates"@en,
         "làm hết hiệu lực một phần"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf vlo:changes ;
     owl:inverseOf vlo:partiallyTerminatedBy ;
@@ -29145,7 +29145,7 @@ vlo:relatedTerm a owl:ObjectProperty,
     rdfs:label "related term"@en,
         "thuật ngữ liên quan"@vi ;
     rdfs:domain vlo:LegalTerm ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalTerm ;
     rdfs:subPropertyOf skos:related ;
     skos:definition "A legal term listed by the source as related to another term."@en ;
@@ -29155,7 +29155,7 @@ vlo:repealedBy a owl:ObjectProperty ;
     rdfs:label "repealed by"@en,
         "bị bãi bỏ bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:repeals. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -29164,7 +29164,7 @@ vlo:repeals a owl:ObjectProperty ;
     rdfs:label "repeals"@en,
         "bãi bỏ"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:repeals,
         vlo:changes ;
@@ -29176,7 +29176,7 @@ vlo:replacedBy a owl:ObjectProperty ;
     rdfs:label "replaced by"@en,
         "được thay thế bởi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     skos:definition "Inverse of vlo:replaces. Not materialised in the RDF dumps."@en ;
     vlo:module vlo:module-validity-change .
@@ -29185,7 +29185,7 @@ vlo:replaces a owl:ObjectProperty ;
     rdfs:label "replaces"@en,
         "thay thế"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:repeals,
         vlo:changes ;
@@ -34017,7 +34017,7 @@ vlsource:thuvienphapluat-vn-tnpl a vlo:SourceDataset ;
 vlo:LegalNewsArticle a owl:Class ;
     rdfs:label "Legal news article"@en,
         "Bài viết tin tức pháp luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf schema:NewsArticle ;
     skos:definition "A news, policy or advice article about law published by a legal information portal; the knowledge graph keeps its identifier, link, date, category and the legal documents it mentions."@en,
         "Bài viết tin tức, chính sách hoặc tư vấn về pháp luật trên cổng thông tin pháp luật; đồ thị lưu mã, liên kết, ngày, chuyên mục và các văn bản được nhắc đến."@vi ;
@@ -34026,7 +34026,7 @@ vlo:LegalNewsArticle a owl:Class ;
 vlo:PublicAuthority a owl:Class ;
     rdfs:label "Public authority"@en,
         "Cơ quan nhà nước"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf org:Organization ;
     skos:definition "A state organisation or office holder acting for the State, such as the National Assembly, the Government, a ministry, the Prime Minister or a court."@en,
         "Tổ chức hoặc chức danh nhà nước, như Quốc hội, Chính phủ, bộ, Thủ tướng Chính phủ hoặc Tòa án."@vi ;
@@ -34036,7 +34036,7 @@ vlo:cites a owl:ObjectProperty ;
     rdfs:label "cites"@en,
         "trích dẫn"@vi ;
     rdfs:domain eli:LegalResource ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range eli:LegalResource ;
     rdfs:subPropertyOf eli:cites,
         vlo:refersTo ;
@@ -36129,7 +36129,7 @@ vlsource:thuvienphapluat-vn-hdpl a vlo:SourceDataset ;
 vlo:BuildActivity a owl:Class ;
     rdfs:label "Build activity"@en,
         "Lần xây dựng đồ thị"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf prov:Activity ;
     skos:definition "One run of the VLOnto build pipeline that generated the knowledge-graph tables and RDF dumps."@en,
         "Một lần chạy quy trình xây dựng VLOnto tạo ra các bảng và tệp RDF của đồ thị."@vi ;
@@ -39022,7 +39022,7 @@ vldocume:98743 a vlo:Law ;
 vlo:LegalAnswer a owl:Class ;
     rdfs:label "Legal answer"@en,
         "Câu trả lời pháp luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf schema:Answer ;
     skos:definition "The published answer to a legal question; in the knowledge graph it carries the citations of legal documents and provisions found in the answer, not its text."@en,
         "Câu trả lời đã đăng cho một câu hỏi pháp luật; trong đồ thị chỉ mang các trích dẫn văn bản và điều khoản, không lưu nội dung."@vi ;
@@ -39031,7 +39031,7 @@ vlo:LegalAnswer a owl:Class ;
 vlo:LegalTerm a owl:Class ;
     rdfs:label "Legal term"@en,
         "Thuật ngữ pháp lý"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A term of Vietnamese legal language, organised as a SKOS concept with a Vietnamese preferred label, an English label (machine translation unless marked otherwise), a legal area, a status and related terms."@en,
         "Thuật ngữ trong ngôn ngữ pháp lý Việt Nam, được tổ chức thành khái niệm SKOS với nhãn tiếng Việt, nhãn tiếng Anh (bản dịch máy trừ khi ghi khác), lĩnh vực, tình trạng và các thuật ngữ liên quan."@vi ;
@@ -39040,12 +39040,12 @@ vlo:LegalTerm a owl:Class ;
 vlo:Precedent a owl:Class ;
     rdfs:label "Precedent"@en,
         "Án lệ"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:JudicialDocument ;
     skos:definition "Reasoning or a ruling in a court decision that the Council of Judges of the Supreme People's Court has selected and the Chief Justice has published as a precedent for courts to follow; identified by its number, for example 04/2016/AL."@en,
         "Lập luận, phán quyết trong bản án, quyết định của Tòa án được Hội đồng Thẩm phán Tòa án nhân dân tối cao lựa chọn và được Chánh án công bố là án lệ để các Tòa án nghiên cứu, áp dụng; xác định bằng số, ví dụ 04/2016/AL."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:change-repealed a owl:NamedIndividual,
@@ -40518,12 +40518,12 @@ vldocume:98748 a vlo:Law ;
 vlo:InstanceLevel a owl:Class ;
     rdfs:label "Instance level"@en,
         "Cấp xét xử"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "The procedural stage at which a decision is made: first instance, appeal, cassation review or retrial review."@en,
         "Giai đoạn tố tụng ra quyết định: sơ thẩm, phúc thẩm, giám đốc thẩm hoặc tái thẩm."@vi ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:rank-0 a owl:NamedIndividual,
@@ -41840,7 +41840,7 @@ vldocume:82130 a vlo:Resolution ;
 vlo:ChangeKind a owl:Class ;
     rdfs:label "Change kind"@en,
         "Loại thay đổi"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A kind of legal change: replaced, amended, repealed, partially repealed or partially terminated."@en,
         "Loại thay đổi: thay thế, sửa đổi bổ sung, bãi bỏ, bãi bỏ một phần, hết hiệu lực một phần."@vi ;
@@ -41849,7 +41849,7 @@ vlo:ChangeKind a owl:Class ;
 vlo:Constitution a owl:Class ;
     rdfs:label "Constitution"@en,
         "Hiến pháp"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "The fundamental law of the State, adopted by the National Assembly; it has the highest legal force."@en,
         "Đạo luật cơ bản của Nhà nước do Quốc hội thông qua, có hiệu lực pháp lý cao nhất."@vi ;
@@ -41859,19 +41859,19 @@ vlo:Constitution a owl:Class ;
 vlo:CourtLevel a owl:Class ;
     rdfs:label "Court level"@en,
         "Cấp Tòa án"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "The level of a court in the court system: supreme, high, provincial, district or military."@en,
         "Cấp của Tòa án trong hệ thống: tối cao, cấp cao, cấp tỉnh, cấp huyện hoặc quân sự."@vi ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:changes a owl:ObjectProperty ;
     rdfs:label "changes"@en,
         "thay đổi"@vi ;
     rdfs:domain vlo:LegalDocument ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:range vlo:LegalDocument ;
     rdfs:subPropertyOf eli:changes ;
     owl:inverseOf vlo:changedBy ;
@@ -41927,15 +41927,15 @@ eli:LegalResource a owl:Class ;
     rdfs:label "Legal resource (ELI)"@en ;
     rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
 
-vlbuild:1.0.0-2026-11-12 a vlo:BuildActivity ;
-    rdfs:label "VLOnto build 1.0.0 (2026-11-12)"@en ;
-    rdfs:comment "Release v1 (1.0.0) built from the 4 thuvienphapluat.vn datasets (thuvienphapluat-vn-vbpl, thuvienphapluat-vn-hdpl, thuvienphapluat-vn-tnpl, thuvienphapluat-vn-htpl); court decisions and precedents (anle-toaan-gov-vn, cbba-toaan-gov-vn) are planned for v2."@en ;
-    prov:startedAtTime "2026-11-12T00:00:00+00:00"^^xsd:dateTime ;
+vlbuild:2.0.0-2026-12-02 a vlo:BuildActivity ;
+    rdfs:label "VLOnto build 2.0.0 (2026-12-02)"@en ;
+    rdfs:comment "Release v2 (2.0.0) built from the 4 thuvienphapluat.vn datasets (thuvienphapluat-vn-vbpl, thuvienphapluat-vn-hdpl, thuvienphapluat-vn-tnpl, thuvienphapluat-vn-htpl); court decisions and precedents (anle-toaan-gov-vn, cbba-toaan-gov-vn) are planned for v3. Content as release 1.0.0 (built 2026-11-12); identifiers moved from https://tmquan.github.io/VLOnto/ to https://tmquan.github.io/ViLeOn/."@en ;
+    prov:startedAtTime "2026-12-02T00:00:00+00:00"^^xsd:dateTime ;
     prov:used vlsource:thuvienphapluat-vn-hdpl,
         vlsource:thuvienphapluat-vn-htpl,
         vlsource:thuvienphapluat-vn-tnpl,
         vlsource:thuvienphapluat-vn-vbpl ;
-    vlo:softwareVersion "1.0.0" ;
+    vlo:softwareVersion "2.0.0" ;
     vlo:validityAsOf "2026-11-08"^^xsd:date .
 
 vldocume:108081 a vlo:Law ;
@@ -43854,39 +43854,39 @@ vldocume:98819 a vlo:Resolution ;
 vlo:CourtDecision a owl:Class ;
     rdfs:label "Court decision"@en,
         "Bản án, quyết định của Tòa án"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:JudicialDocument ;
     owl:disjointWith vlo:Precedent ;
     skos:definition "A judgment or ruling issued by a court in a specific case, identified by its decision number (for example 38/2021/DS-PT), court and date."@en,
         "Bản án hoặc quyết định do Tòa án ban hành trong một vụ việc cụ thể, xác định bằng số (ví dụ 38/2021/DS-PT), Tòa án và ngày."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:InstanceLevelScheme a skos:ConceptScheme ;
     rdfs:label "Instance levels"@en,
         "Cấp xét xử"@vi ;
     skos:definition "Procedural stages at which court decisions are made."@en ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:JudicialDocument a owl:Class ;
     rdfs:label "Judicial document"@en,
         "Văn bản của Tòa án"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf schema:CreativeWork ;
     owl:disjointWith vlo:LegalDocument ;
     skos:definition "A document produced in the judicial system: a court decision in a case or a published case-law precedent."@en,
         "Văn bản trong hoạt động xét xử: bản án, quyết định của Tòa án hoặc án lệ đã công bố."@vi ;
-    skos:scopeNote "Populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no data for this term."@en,
-        "Có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
+    skos:scopeNote "Populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no data for this term."@en,
+        "Có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu cho khái niệm này."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:LegalForceRank a owl:Class ;
     rdfs:label "Legal-force rank"@en,
         "Thứ bậc hiệu lực pháp lý"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A level in the hierarchy of legal force of Vietnamese normative documents, from the Constitution (level 0, highest) to circulars and ministerial decisions (level 5, lowest). An act cannot replace, repeal or amend an act of a higher level."@en,
         "Một bậc trong thứ bậc hiệu lực pháp lý của văn bản quy phạm pháp luật, từ Hiến pháp (bậc 0, cao nhất) đến thông tư và quyết định của bộ trưởng (bậc 5, thấp nhất)."@vi ;
@@ -43895,7 +43895,7 @@ vlo:LegalForceRank a owl:Class ;
 vlo:refersTo a owl:ObjectProperty ;
     rdfs:label "refers to"@en,
         "dẫn chiếu"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subPropertyOf dcterms:references ;
     skos:definition "The most general VLOnto reference link: a work (legal document, provision, court decision, answer or news article) refers to a legal resource or judicial document. Specialised by the citation, basis, application and mention properties."@en ;
     vlo:module vlo:module-citation-basis .
@@ -44538,18 +44538,18 @@ vldocume:98672 a vlo:Law ;
 vlo:CaseCategory a owl:Class ;
     rdfs:label "Case category"@en,
         "Loại vụ việc"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "The legal domain of a case: civil, criminal, administrative, commercial, labour, marriage and family, bankruptcy or economic."@en,
         "Lĩnh vực của vụ việc: dân sự, hình sự, hành chính, kinh doanh thương mại, lao động, hôn nhân và gia đình, phá sản hoặc kinh tế."@vi ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:EdgeSet a owl:Class ;
     rdfs:label "Edge set"@en,
         "Tập liên kết"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf prov:Entity ;
     skos:definition "The set of all knowledge-graph links of one property produced from one source, described with its size, the extraction methods used and the build that generated it. Per-link methods are kept in the parquet edge tables."@en,
         "Tập tất cả liên kết của một thuộc tính được tạo từ một nguồn, mô tả bằng số lượng, phương pháp trích xuất và lần xây dựng tạo ra nó."@vi ;
@@ -44558,7 +44558,7 @@ vlo:EdgeSet a owl:Class ;
 vlo:SourceDataset a owl:Class ;
     rdfs:label "Source dataset"@en,
         "Bộ dữ liệu nguồn"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf prov:Entity ;
     skos:definition "A published dataset, pinned to a revision, from which knowledge-graph records were derived; carries its licence and attribution text."@en,
         "Bộ dữ liệu đã công bố, cố định theo phiên bản, là nguồn của các bản ghi trong đồ thị; kèm giấy phép và lời ghi nguồn."@vi ;
@@ -44567,7 +44567,7 @@ vlo:SourceDataset a owl:Class ;
 vlo:ValidityStatus a owl:Class ;
     rdfs:label "Validity status"@en,
         "Tình trạng hiệu lực"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf eli:InForce,
         skos:Concept ;
     skos:definition "The validity of a legal document as of the knowledge-graph date, combining the curated source status with text-extracted change relations (validity rules v7). It refines the ELI in-force concept with eight values."@en,
@@ -45246,14 +45246,14 @@ vlo:CourtLevelScheme a skos:ConceptScheme ;
     rdfs:label "Court levels"@en,
         "Cấp Tòa án"@vi ;
     skos:definition "Levels of the Vietnamese court system as recorded by the court-decision datasets."@en ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:NormativeLegalDocument a owl:Class ;
     rdfs:label "Normative legal document"@en,
         "Văn bản quy phạm pháp luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:LegalDocument ;
     skos:definition "A legal document containing generally binding rules of conduct, issued in the form, order and procedure set out by the Law on Promulgation of Legal Normative Documents."@en,
         "Văn bản có chứa quy phạm pháp luật, được ban hành theo đúng thẩm quyền, hình thức, trình tự, thủ tục do Luật Ban hành văn bản quy phạm pháp luật quy định."@vi ;
@@ -45761,7 +45761,7 @@ vldocume:82201 a vlo:Law ;
 vlo:DocumentType a owl:Class ;
     rdfs:label "Document type"@en,
         "Loại văn bản"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf eli:ResourceType,
         skos:Concept ;
     skos:definition "A type of legal document, such as law, decree or circular; used as the value of eli:type_document."@en,
@@ -46352,7 +46352,7 @@ vlo:LegalForceRankScheme a skos:ConceptScheme ;
 vlo:Module a owl:Class ;
     rdfs:label "Module"@en,
         "Mô-đun bản thể"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A thematic group of VLOnto terms, such as documents, provisions or judiciary."@en,
         "Một nhóm chủ đề của các khái niệm VLOnto, ví dụ văn bản, điều khoản hay tư pháp."@vi ;
@@ -47487,14 +47487,14 @@ vlo:CaseCategoryScheme a skos:ConceptScheme ;
     rdfs:label "Case categories"@en,
         "Loại vụ việc"@vi ;
     skos:definition "Legal domains of cases as recorded by the court-decision datasets."@en ;
-    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 1.0.0 has no court decisions."@en,
-        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 1.0.0 chưa có bản án, quyết định."@vi ;
+    skos:scopeNote "Its concepts are defined in the ontology; they classify court decisions, which are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn). VLOnto 2.0.0 has no court decisions."@en,
+        "Các khái niệm được định nghĩa trong bản thể; chúng phân loại bản án, quyết định của Tòa án, có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn). VLOnto 2.0.0 chưa có bản án, quyết định."@vi ;
     vlo:module vlo:module-judiciary .
 
 vlo:Provision a owl:Class ;
     rdfs:label "Provision"@en,
         "Đơn vị cấu trúc của văn bản"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf eli:LegalResourceSubdivision ;
     skos:definition "A structural unit of a legal document, such as a part, chapter, section, article, clause, point or appendix."@en,
         "Một đơn vị cấu trúc của văn bản pháp luật như phần, chương, mục, điều, khoản, điểm hoặc phụ lục."@vi ;
@@ -48271,7 +48271,7 @@ vldocume:621347 a vlo:Law ;
 vlo:ExtractionMethod a owl:Class ;
     rdfs:label "Extraction method"@en,
         "Phương pháp trích xuất"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept,
         prov:Plan ;
     skos:definition "A documented procedure that produced records or links of the knowledge graph, for example a rule set or a resolver strategy."@en,
@@ -49433,8 +49433,8 @@ vlo:module-judiciary a owl:NamedIndividual,
     skos:notation "judiciary" ;
     skos:prefLabel "judiciary"@en,
         "tư pháp"@vi ;
-    skos:scopeNote "The terms of this module are populated from VLOnto 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 1.0.0 knowledge graph has no court data."@en,
-        "Các khái niệm của mô-đun này có dữ liệu từ VLOnto 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 1.0.0 chưa có dữ liệu tòa án."@vi ;
+    skos:scopeNote "The terms of this module are populated from VLOnto 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn); the VLOnto 2.0.0 knowledge graph has no court data."@en,
+        "Các khái niệm của mô-đun này có dữ liệu từ VLOnto 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn); đồ thị tri thức VLOnto 2.0.0 chưa có dữ liệu tòa án."@vi ;
     skos:topConceptOf vlo:ModuleScheme .
 
 vldocume:215838 a vlo:Law ;
@@ -50470,7 +50470,7 @@ vldocume:662379 a vlo:Law ;
 vlo:Code a owl:Class ;
     rdfs:label "Code"@en,
         "Bộ luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A comprehensive law adopted by the National Assembly that systematically regulates a whole field, such as the Civil Code or the Labour Code."@en,
         "Văn bản luật do Quốc hội thông qua, điều chỉnh một cách có hệ thống một lĩnh vực, ví dụ Bộ luật Dân sự, Bộ luật Lao động."@vi ;
@@ -51262,7 +51262,7 @@ vlo:LegalDocument a owl:Class ;
     rdfs:label "Legal document"@en,
         "Văn bản pháp luật"@vi ;
     rdfs:comment "In the VLOnto knowledge graph every legal document comes from the thuvienphapluat-vn-vbpl dataset and is one of the 40,816 in-scope normative documents of the processed corpus."@en ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf eli:LegalResource,
         schema:Legislation ;
     owl:disjointWith vlo:Provision ;
@@ -51392,7 +51392,7 @@ vldocume:296884 a vlo:Code ;
 vlo:LegalArea a owl:Class ;
     rdfs:label "Legal area"@en,
         "Lĩnh vực pháp luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A subject area of law used to classify documents, questions and terms, such as labour and wages or real estate."@en,
         "Lĩnh vực pháp luật dùng để phân loại văn bản, câu hỏi và thuật ngữ, ví dụ lao động - tiền lương hay bất động sản."@vi ;
@@ -51541,7 +51541,7 @@ vlarea:tai-nguyen-moi-truong a vlo:LegalArea ;
 vlo:IssuingBody a owl:Class ;
     rdfs:label "Issuing body"@en,
         "Cơ quan ban hành"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:PublicAuthority ;
     skos:definition "A public authority that issues legal documents, identified in the knowledge graph by the issuer code used in document numbers (for example BTC for the Ministry of Finance)."@en,
         "Cơ quan nhà nước ban hành văn bản pháp luật, được xác định bằng ký hiệu cơ quan trong số văn bản (ví dụ BTC là Bộ Tài chính)."@vi ;
@@ -52236,15 +52236,15 @@ vldocume:298366 a vlo:Law ;
     vlo:validityEvidenceSource "status+text" ;
     vlo:validityStatus vlo:validity-expired .
 
-<https://tmquan.github.io/VLOnto/ontology> a owl:Ontology ;
+<https://tmquan.github.io/ViLeOn/ontology> a owl:Ontology ;
     dcterms:created "2026-11-11"^^xsd:date ;
     dcterms:creator [ a schema:Person ;
             schema:name "tmquan" ;
             schema:url "https://github.com/tmquan"^^xsd:anyURI ] ;
-    dcterms:description "VLOnto describes Vietnamese legal documents and their provisions, the bodies that issue them, their validity and the dated events that replace, amend or repeal them, legal-basis and citation links, court decisions and case-law precedents, legal questions and answers, legal terminology, legal news and the classification schemes used to organise them. Terms are aligned with ELI (European Legislation Identifier), SKOS, DCTERMS, PROV-O, schema.org and the W3C Organization ontology by sub-class and sub-property axioms. The VLOnto knowledge graph instantiates the ontology from public datasets of Vietnamese legal material: release 1.0.0 uses the four thuvienphapluat.vn datasets (legal documents, legal Q&As, legal terminology and legal news); court decisions, courts and precedents are modelled by the judiciary module and are populated from release 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn)."@en,
-        "VLOnto mô tả văn bản pháp luật Việt Nam và các điều, khoản của chúng, cơ quan ban hành, tình trạng hiệu lực và các sự kiện thay thế, sửa đổi, bãi bỏ văn bản, quan hệ căn cứ pháp lý và trích dẫn, bản án, quyết định của Tòa án và án lệ, hỏi đáp pháp luật, thuật ngữ pháp lý, tin tức pháp luật và các hệ thống phân loại. Các khái niệm được liên kết với ELI, SKOS, DCTERMS, PROV-O, schema.org và W3C Organization bằng tiên đề lớp con và thuộc tính con. Đồ thị tri thức VLOnto được xây dựng từ các bộ dữ liệu công khai về pháp luật Việt Nam: phiên bản 1.0.0 dùng bốn bộ dữ liệu của thuvienphapluat.vn (văn bản pháp luật, hỏi đáp pháp luật, thuật ngữ pháp lý và tin tức pháp luật); bản án, quyết định, tòa án và án lệ được mô tả trong mô-đun tư pháp và có dữ liệu từ phiên bản 2.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn)."@vi ;
+    dcterms:description "VLOnto describes Vietnamese legal documents and their provisions, the bodies that issue them, their validity and the dated events that replace, amend or repeal them, legal-basis and citation links, court decisions and case-law precedents, legal questions and answers, legal terminology, legal news and the classification schemes used to organise them. Terms are aligned with ELI (European Legislation Identifier), SKOS, DCTERMS, PROV-O, schema.org and the W3C Organization ontology by sub-class and sub-property axioms. The VLOnto knowledge graph instantiates the ontology from public datasets of Vietnamese legal material: release 2.0.0 uses the four thuvienphapluat.vn datasets (legal documents, legal Q&As, legal terminology and legal news); court decisions, courts and precedents are modelled by the judiciary module and are populated from release 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn)."@en,
+        "VLOnto mô tả văn bản pháp luật Việt Nam và các điều, khoản của chúng, cơ quan ban hành, tình trạng hiệu lực và các sự kiện thay thế, sửa đổi, bãi bỏ văn bản, quan hệ căn cứ pháp lý và trích dẫn, bản án, quyết định của Tòa án và án lệ, hỏi đáp pháp luật, thuật ngữ pháp lý, tin tức pháp luật và các hệ thống phân loại. Các khái niệm được liên kết với ELI, SKOS, DCTERMS, PROV-O, schema.org và W3C Organization bằng tiên đề lớp con và thuộc tính con. Đồ thị tri thức VLOnto được xây dựng từ các bộ dữ liệu công khai về pháp luật Việt Nam: phiên bản 2.0.0 dùng bốn bộ dữ liệu của thuvienphapluat.vn (văn bản pháp luật, hỏi đáp pháp luật, thuật ngữ pháp lý và tin tức pháp luật); bản án, quyết định, tòa án và án lệ được mô tả trong mô-đun tư pháp và có dữ liệu từ phiên bản 3.0 (các bộ dữ liệu tòa án anle-toaan-gov-vn và cbba-toaan-gov-vn)."@vi ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-12"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
     dcterms:rights "CC BY 4.0. Not an official legal text and not legal advice."@en ;
     dcterms:source <https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-hdpl>,
         <https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-htpl>,
@@ -52253,15 +52253,15 @@ vldocume:298366 a vlo:Law ;
     dcterms:title "VLOnto: Vietnamese Legal Ontology"@en,
         "VLOnto: Bản thể học pháp luật Việt Nam"@vi ;
     vann:preferredNamespacePrefix "vlo" ;
-    vann:preferredNamespaceUri "https://tmquan.github.io/VLOnto/ontology#" ;
+    vann:preferredNamespaceUri "https://tmquan.github.io/ViLeOn/ontology#" ;
     rdfs:seeAlso <https://arxiv.org/abs/2611.11426>,
-        <https://github.com/tmquan/VLOnto>,
-        <https://tmquan.github.io/VLOnto/> ;
-    owl:priorVersion <https://tmquan.github.io/VLOnto/ontology/0.1.0> ;
-    owl:versionIRI <https://tmquan.github.io/VLOnto/ontology/1.0.0> ;
-    owl:versionInfo "1.0.0" ;
-    skos:editorialNote "Release 1.0.0 (v1): the knowledge graph is built from the four thuvienphapluat.vn datasets tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl and -htpl. The court datasets tmquan/anle-toaan-gov-vn and tmquan/cbba-toaan-gov-vn are planned for release 2.0; the judiciary classes and properties are kept in the ontology and marked with a scope note."@en,
-        "Phiên bản 1.0.0 (v1): đồ thị tri thức được xây dựng từ bốn bộ dữ liệu của thuvienphapluat.vn: tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl và -htpl. Các bộ dữ liệu tòa án tmquan/anle-toaan-gov-vn và tmquan/cbba-toaan-gov-vn được dự kiến đưa vào phiên bản 2.0; các lớp và thuộc tính của mô-đun tư pháp vẫn được giữ trong bản thể và có ghi chú phạm vi."@vi .
+        <https://github.com/tmquan/ViLeOn>,
+        <https://tmquan.github.io/ViLeOn/> ;
+    owl:priorVersion <https://tmquan.github.io/VLOnto/ontology/1.0.0> ;
+    owl:versionIRI <https://tmquan.github.io/ViLeOn/ontology/2.0.0> ;
+    owl:versionInfo "2.0.0" ;
+    skos:editorialNote "Release 2.0.0 (v2): the knowledge graph is built from the four thuvienphapluat.vn datasets tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl and -htpl; its content is that of release 1.0.0, and the ontology namespace and the instance identifiers moved from https://tmquan.github.io/VLOnto/ to https://tmquan.github.io/ViLeOn/. The court datasets tmquan/anle-toaan-gov-vn and tmquan/cbba-toaan-gov-vn are planned for release 3.0; the judiciary classes and properties are kept in the ontology and marked with a scope note."@en,
+        "Phiên bản 2.0.0 (v2): đồ thị tri thức được xây dựng từ bốn bộ dữ liệu của thuvienphapluat.vn: tmquan/thuvienphapluat-vn-vbpl, -hdpl, -tnpl và -htpl; nội dung giống phiên bản 1.0.0, không gian tên của bản thể và các định danh thực thể được chuyển từ https://tmquan.github.io/VLOnto/ sang https://tmquan.github.io/ViLeOn/. Các bộ dữ liệu tòa án tmquan/anle-toaan-gov-vn và tmquan/cbba-toaan-gov-vn được dự kiến đưa vào phiên bản 3.0; các lớp và thuộc tính của mô-đun tư pháp vẫn được giữ trong bản thể và có ghi chú phạm vi."@vi .
 
 vldocume:643744 a vlo:Law ;
     rdfs:label "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Quốc hội (62/2025/QH15)"@vi ;
@@ -52334,7 +52334,7 @@ vldocume:281762 a vlo:Law ;
 vlo:Ordinance a owl:Class ;
     rdfs:label "Ordinance"@en,
         "Pháp lệnh"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A normative document adopted by the Standing Committee of the National Assembly on matters assigned by the National Assembly."@en,
         "Văn bản quy phạm pháp luật do Ủy ban Thường vụ Quốc hội ban hành về những vấn đề được Quốc hội giao."@vi ;
@@ -52498,7 +52498,7 @@ vlo:method-validity-rules-v7 a owl:NamedIndividual,
 vlo:LegalChange a owl:Class ;
     rdfs:label "Legal change"@en,
         "Sự kiện thay đổi hiệu lực văn bản"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf prov:Activity ;
     skos:definition "A dated event in which an acting legal document replaces, amends, repeals, partially repeals or partially terminates an affected legal document. The event is reified so that its kind, effective date, the evidence sentence and the extraction method can be recorded; the direct shortcut properties (vlo:replaces, vlo:amends, ...) carry the same information without the details."@en,
         "Sự kiện có ngày hiệu lực, trong đó một văn bản thay thế, sửa đổi bổ sung, bãi bỏ, bãi bỏ một phần hoặc làm hết hiệu lực một phần văn bản khác; được biểu diễn thành nút để ghi loại thay đổi, ngày hiệu lực, câu chứng cứ và phương pháp trích xuất."@vi ;
@@ -52507,7 +52507,7 @@ vlo:LegalChange a owl:Class ;
 vlo:Law a owl:Class ;
     rdfs:label "Law"@en,
         "Luật"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A statute adopted by the National Assembly."@en,
         "Văn bản luật do Quốc hội thông qua."@vi ;
@@ -52534,7 +52534,7 @@ vlarea:bo-may-hanh-chinh a vlo:LegalArea ;
 vlo:Resolution a owl:Class ;
     rdfs:label "Resolution"@en,
         "Nghị quyết"@vi ;
-    rdfs:isDefinedBy <https://tmquan.github.io/VLOnto/ontology> ;
+    rdfs:isDefinedBy <https://tmquan.github.io/ViLeOn/ontology> ;
     rdfs:subClassOf vlo:NormativeLegalDocument ;
     skos:definition "A normative resolution issued by a collegial body such as the National Assembly, its Standing Committee, the Government or the Council of Judges of the Supreme People's Court."@en,
         "Nghị quyết quy phạm pháp luật do cơ quan tập thể ban hành, như Quốc hội, Ủy ban Thường vụ Quốc hội, Chính phủ hoặc Hội đồng Thẩm phán Tòa án nhân dân tối cao."@vi ;

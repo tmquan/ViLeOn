@@ -1,4 +1,4 @@
-# VLOnto SHACL shapes, version 1.0.0 (release v1; CC BY 4.0, tmquan).
+# VLOnto SHACL shapes, version 2.0.0 (release v2; CC BY 4.0, tmquan).
 # Validate instance data together with the class hierarchy and the concept individuals of vlonto.ttl, so that
 # targetClass shapes also apply to instances of subclasses (for example vlo:Law under vlo:LegalDocument) and
 # sh:class can be checked for concept values (for example vlo:doctype-law a vlo:DocumentType).
@@ -6,9 +6,9 @@
 # ont_graph option gives the same semantics but did not finish within 60 s per shape on this ontology
 # (pyshacl 0.40.2).
 
-@prefix vlo:     <https://tmquan.github.io/VLOnto/ontology#> .
-@prefix vlsh:    <https://tmquan.github.io/VLOnto/shapes#> .
-@prefix vlid:    <https://tmquan.github.io/VLOnto/id/> .
+@prefix vlo:     <https://tmquan.github.io/ViLeOn/ontology#> .
+@prefix vlsh:    <https://tmquan.github.io/ViLeOn/shapes#> .
+@prefix vlid:    <https://tmquan.github.io/ViLeOn/id/> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -18,13 +18,13 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 
-<https://tmquan.github.io/VLOnto/shapes>
+<https://tmquan.github.io/ViLeOn/shapes>
     a owl:Ontology ;
     rdfs:label "VLOnto SHACL shapes"@en , "Ràng buộc SHACL của VLOnto"@vi ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionInfo "2.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator "tmquan" ;
-    owl:imports <https://tmquan.github.io/VLOnto/ontology> .
+    owl:imports <https://tmquan.github.io/ViLeOn/ontology> .
 
 # ------------------------------------------------------------------------------------------ documents
 vlsh:LegalDocumentShape a sh:NodeShape ;
@@ -103,7 +103,7 @@ vlsh:LegalChangeShape a sh:NodeShape ;
     sh:property [ sh:path vlo:sourceDataset ; sh:minCount 1 ] .
 
 # ------------------------------------------------------------------------------------------ judiciary
-# Court decisions and precedents are populated from release 2.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn);
+# Court decisions and precedents are populated from release 3.0 (court datasets anle-toaan-gov-vn and cbba-toaan-gov-vn);
 # the shapes below are kept so that a build with VLONTO_INCLUDE_COURTS=1 is validated the same way.
 vlsh:CourtDecisionShape a sh:NodeShape ;
     sh:targetClass vlo:CourtDecision ;
