@@ -81,7 +81,7 @@ PD=$W/pandoc
 mkdir -p "$OUT/typst/pandoc"
 cp "$HERE/typst/common.typ" "$OUT/typst/pandoc/"
 "$PD" "$HERE/typst/pandoc_sample.md" -f markdown -s -t typst --template "$HERE/typst/pandoc_template.typ" \
-  -M title="VLOnto — thử chuỗi Markdown → Typst" -o "$OUT/typst/pandoc/pandoc_doc.typ"; expect pandoc_md_to_typst 0 $?
+  -M title="ViLeOn — thử chuỗi Markdown → Typst" -o "$OUT/typst/pandoc/pandoc_doc.typ"; expect pandoc_md_to_typst 0 $?
 "$TY" compile --root "$OUT/typst/pandoc" --font-path "$REPO/typst/fonts" --ignore-system-fonts --ignore-embedded-fonts \
   --creation-timestamp "$SOURCE_DATE_EPOCH_DEFAULT" "$OUT/typst/pandoc/pandoc_doc.typ" "$OUT/typst/pandoc_sample.pdf" 2> "$OUT/typst/pandoc.typst.log"
 expect typst_compile_pandoc 0 $?

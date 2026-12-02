@@ -1,5 +1,5 @@
-# Synthetic test fixture (not real data): every node should conform to vlonto-shapes.ttl and the
-# OWL-RL closure of vlonto.ttl + this file must contain the inferences listed in check_ontology.py.
+# Synthetic test fixture (not real data): every node should conform to vileon-shapes.ttl and the
+# OWL-RL closure of vileon.ttl + this file must contain the inferences listed in check_ontology.py.
 @prefix vlo:  <https://tmquan.github.io/ViLeOn/ontology#> .
 @prefix t:    <https://tmquan.github.io/ViLeOn/id/test/> .
 @prefix vlid: <https://tmquan.github.io/ViLeOn/id/> .

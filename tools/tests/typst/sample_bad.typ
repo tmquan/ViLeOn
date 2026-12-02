@@ -1,6 +1,6 @@
 // pdf_check proof: the same document plus deliberate defects (expected: FAIL on glyphs + bounds)
 #import "common.typ": template, content, mono
-#show: template.with(title: "VLOnto — tài liệu mẫu có lỗi cố ý")
+#show: template.with(title: "ViLeOn — tài liệu mẫu có lỗi cố ý")
 #content
 
 = Lỗi cố ý (để kiểm tra pdf_check.py)

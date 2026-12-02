@@ -1,4 +1,4 @@
-# Sổ tay VLOnto: thử chuỗi Markdown → Typst
+# Sổ tay ViLeOn: thử chuỗi Markdown → Typst
 
 Chuỗi xử lý: **Markdown** → `pandoc -t typst` → *Typst* → PDF. Văn bản tiếng Việt có đủ dấu: huyền, sắc, hỏi, ngã, nặng; các chữ ă, â, ê, ô, ơ, ư, đ.[^1]
 

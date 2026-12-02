@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""interaction_tests.py - Playwright interaction checks for the VLOnto site, over http:// and file://, desktop and mobile.
+"""interaction_tests.py - Playwright interaction checks for the ViLeOn site, over http:// and file://, desktop and mobile.
 
     $W/python scripts/site/interaction_tests.py --root site --out $V/build/site_tests [--modes http,file] [--viewports 1440x900,390x844]
 
@@ -524,7 +524,7 @@ def t_ontology(c: Ctx):
                 "plane_names": r["planeNames"], "colour": k, "toggle": t, "shot": c.shot(pg, "ontology3d_planes")}
     check("hierarchy planes (every term on the plane of its depth), curved links by kind, plane names, colour by module / kind, LINKS toggles", planes_and_controls)
 
-    # release v2 (js/common.js VL.releaseScope): the terms whose scope note says they are populated from VLOnto 3.0 are
+    # release v2 (js/common.js VL.releaseScope): the terms whose scope note says they are populated from ViLeOn 3.0 are
     # left out of the playground (the ontology page and its pyLODE reference keep them)
     V2_TERMS = {"vlo:Court", "vlo:JudicialDocument", "vlo:CourtDecision", "vlo:Judgment", "vlo:CourtRuling", "vlo:Precedent", "vlo:CourtLevel",
                 "vlo:InstanceLevel", "vlo:CaseCategory", "vlo:CourtLevelScheme", "vlo:InstanceLevelScheme", "vlo:CaseCategoryScheme"}
@@ -989,11 +989,11 @@ def t_dashboard(c: Ctx, stats):
         bad = [x for x in d["charts"] if x.startswith("c-dec")] + [x for x in d["tabs"] if "court" in x] + [k for k in d["kpis"] if "court" in k.lower()]
         words = [w for w in ("anle", "cbba", "toaan", "precedent", "court level", "applied provision") if w in d["text"]]
         # the v3 note follows the language mode: English, Vietnamese, or the pair "Vietnamese · English" (EN–VI, the default)
-        if bad or words or not any(s in d["note"] for s in V2_NOTE) or len(d["charts"]) != 10 or set(d["release"]) != {"VLOnto v2"}:
+        if bad or words or not any(s in d["note"] for s in V2_NOTE) or len(d["charts"]) != 10 or set(d["release"]) != {"ViLeOn v2"}:
             raise RuntimeError(f"court content or release label: bad {bad}, words {words}, note {d['note']!r}, charts {len(d['charts'])}, "
                                f"release {d['release']}")
         return {"charts": len(d["charts"]), "tabs": d["tabs"], "kpis": d["kpis"], "note": d["note"], "release": d["release"]}
-    check("release v2: no court chart, KPI or citing source; the v3 note; the release named VLOnto v2", no_courts)
+    check("release v2: no court chart, KPI or citing source; the v3 note; the release named ViLeOn v2", no_courts)
 
     def year_note():
         # a year range leaves undated records out and says so; reset brings the undated buckets back
@@ -1114,10 +1114,10 @@ def t_simple(c: Ctx, root: Path):
         {"name": "about.html renders the paper card with BibTeX and Copy; the logo links to index.html",
          "pass": card["title"].startswith("Vietnamese Legal Ontology") and card["copy"] and card["bib"].startswith("@misc{bui2026vietnamese") and card["brand"] == "index.html",
          "details": card},
-        {"name": "release v2: named VLOnto v2 (version 2.0.0), four source datasets, no court KPI, the v3 note",
-         "pass": set(rel["release"]) == {"VLOnto v2"} and set(rel["version"]) == {"2.0.0"}
-                 and rel["note"].startswith(("VLOnto v2 (this release)", "VLOnto v2 (bản phát hành này)"))
-                 and "VLOnto v2" in rel["footer"] and rel["sources"] == four and not [k for k in rel["kpis"] if "court" in k.lower()]
+        {"name": "release v2: named ViLeOn v2 (version 2.0.0), four source datasets, no court KPI, the v3 note",
+         "pass": set(rel["release"]) == {"ViLeOn v2"} and set(rel["version"]) == {"2.0.0"}
+                 and rel["note"].startswith(("ViLeOn v2 (this release)", "ViLeOn v2 (bản phát hành này)"))
+                 and "ViLeOn v2" in rel["footer"] and rel["sources"] == four and not [k for k in rel["kpis"] if "court" in k.lower()]
                  and any(s in rel["v2"] for s in V2_NOTE) and "version = {2.0.0}" in rel["bib"],
          "details": rel}], "log": log})
     ctx.close()
@@ -1337,7 +1337,7 @@ def nav_to(c, pg, href):
 
 def doc_frame(pg):
     for f in pg.frames:
-        if "ontology/vlonto.html" in f.url:
+        if "ontology/vileon.html" in f.url:
             return f
     raise RuntimeError("pyLODE iframe not found")
 
@@ -1544,7 +1544,7 @@ def t_theme(c: Ctx):
     check("pyLODE iframe follows the page, and its own toggle switches the page", iframe)
 
     def doc_standalone():
-        ctx, pg, log = c.open("ontology/vlonto.html", scheme="dark", ready=False)
+        ctx, pg, log = c.open("ontology/vileon.html", scheme="dark", ready=False)
         try:
             pg.wait_for_function("!!window.__VLONTO_DOC_THEME", timeout=T_(30000))
             a = pg.evaluate("document.documentElement.getAttribute('data-theme')")
@@ -1589,7 +1589,7 @@ def t_paper(c: Ctx):
 
     def links():
         found, prob = {}, []
-        for page in SITE_PAGES + ["ontology/vlonto.html"]:
+        for page in SITE_PAGES + ["ontology/vileon.html"]:
             ctx, pg, log = c.open(loop_page(page), ready=not page.startswith("ontology/"), ready_timeout=T_(240000))
             try:
                 if page.startswith("ontology/"):
@@ -3457,7 +3457,7 @@ def t_traces(c: Ctx):
 
 
 GALLERY = ["index.html", "about.html", "network-3d.html", "sparql.html", "dashboard.html", "ontology.html",
-           "playbook.html", "downloads.html", "traces.html", "ontology/vlonto.html"]
+           "playbook.html", "downloads.html", "traces.html", "ontology/vileon.html"]
 
 
 def t_gallery(c: Ctx):

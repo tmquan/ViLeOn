@@ -9,13 +9,13 @@
 #let mono = ("JetBrains Mono NL", "Noto Sans Symbols 2", "Noto Sans Math")
 
 #let template(title: "", body) = {
-  set document(title: title, author: "VLOnto toolchain")
+  set document(title: title, author: "ViLeOn toolchain")
   set page(
     paper: "a4",
     margin: (top: 22mm, right: 20mm, bottom: 24mm, left: 20mm),
     header: context {
       set text(font: sans, size: 8.5pt, fill: luma(90))
-      [VLOnto · Sổ tay kiểm thử #h(1fr) Tài liệu mẫu]
+      [ViLeOn · Sổ tay kiểm thử #h(1fr) Tài liệu mẫu]
     },
     footer: context {
       set text(font: sans, size: 8.5pt, fill: luma(90))
@@ -34,7 +34,7 @@
 }
 
 #let content = [
-  #align(center, text(font: sans, size: 19pt, weight: "bold")[Sổ tay VLOnto — tài liệu mẫu])
+  #align(center, text(font: sans, size: 19pt, weight: "bold")[Sổ tay ViLeOn — tài liệu mẫu])
   #align(center, text(font: sans, size: 10.5pt, fill: luma(80))[Kiểm thử bộ công cụ: phông chữ tiếng Việt, lề trang, mã nguồn, bảng, công thức])
 
   = Mục đích

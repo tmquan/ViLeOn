@@ -1,6 +1,6 @@
 """Release v2 (2.0.0) tests: version stamps, the court-data switch (off by default), the ontology header, the SHACL
 shapes, the pinned download manifest and the spot-check review split. No data is needed; the build-output test at the
-end runs only when a built VLOnto root is found (set V, or VLONTO_BUILD, or build in the default layout).
+end runs only when a built ViLeOn root is found (set V, or VLONTO_BUILD, or build in the default layout).
 
     python -m pytest vlonto/tests/test_release_v2.py      # from the repository root
     python vlonto/tests/test_release_v2.py                # without pytest
@@ -71,7 +71,7 @@ def test_ontology_release_header_and_judiciary_kept():
     from rdflib.namespace import OWL, RDF, SKOS
     from vlonto import config as C
     from vlonto.ontology_tools import ONTO_IRI, VLO, court_terms, release_check
-    g = Graph().parse(os.path.join(REPO, "ontology", "vlonto.ttl"))
+    g = Graph().parse(os.path.join(REPO, "ontology", "vileon.ttl"))
     rel = release_check(g)
     assert rel["pass"], rel
     assert rel["versionInfo"] == "2.0.0" and rel["priorVersion"] == "https://tmquan.github.io/VLOnto/ontology/1.0.0"
@@ -90,7 +90,7 @@ def test_ontology_release_header_and_judiciary_kept():
 
 def test_shapes_keep_court_shapes():
     from rdflib import Graph, Literal, URIRef
-    g = Graph().parse(os.path.join(REPO, "ontology", "vlonto-shapes.ttl"))
+    g = Graph().parse(os.path.join(REPO, "ontology", "vileon-shapes.ttl"))
     shapes = URIRef("https://tmquan.github.io/ViLeOn/shapes")
     assert str(g.value(shapes, URIRef("http://www.w3.org/2002/07/owl#versionInfo"))) == "2.0.0"
     assert (URIRef("https://tmquan.github.io/ViLeOn/shapes#CourtDecisionShape"), None, None) in g
