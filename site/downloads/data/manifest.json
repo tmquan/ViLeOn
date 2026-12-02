@@ -1,96 +1,96 @@
 {
- "version": "1.0.0",
- "release": "v1",
- "build_date": "2026-11-12",
+ "version": "2.0.0",
+ "release": "v2",
+ "build_date": "2026-12-02",
  "files": [
   {
    "file": "dashboard.json",
    "bytes": 117167,
-   "sha256": "717fce1459c470f6e49d18484a06bca914073b3bec83837b8b3ad8fe192c416c",
+   "sha256": "7e07359791bcd6696c4250d6d63616d5b24394086412817a45673d060e5b6f23",
    "within_20MB": true
   },
   {
    "file": "legal_network.json",
    "bytes": 9889490,
-   "sha256": "91d797ef11ae193ab80afd86e46dce553e6bce04a6b1f203dafccfbb26c7a7e8",
+   "sha256": "108cfd28bb3e898aea96493ea639452f635b69bf037176a4ba77b1e435e4a145",
    "within_20MB": true
   },
   {
    "file": "legal_network_lite.json",
    "bytes": 1875595,
-   "sha256": "d44bfdae8b41f4a256213e3ada1d9d7b51f64b2107c503d4676589fa5e6f6e6d",
+   "sha256": "2ba1c412daf27ae85753874e0550315d2fe9294cab436c804f107ddc67d3d5b0",
    "within_20MB": true
   },
   {
    "file": "ontology_graph.json",
    "bytes": 117740,
-   "sha256": "2023dd9e873fc897f2e219d284583c86940fa5c7334c0e8a93b57616a320873c",
+   "sha256": "f5dbdb729bc6cf22d91a6e6f50f131e01c62740b35424d660d17bfa7cc9f668d",
    "within_20MB": true
   },
   {
    "file": "sparql_examples.json",
-   "bytes": 6596,
-   "sha256": "cd5a24805c04ec3ae59108c6dd03cb03efe81c85ede5431b104915c467df2a9c",
+   "bytes": 6606,
+   "sha256": "6041f055024e541d4e5553ee156de169ca64a2850e632aca4217151c22ecd803",
    "within_20MB": true
   },
   {
    "file": "stats.json",
    "bytes": 1856,
-   "sha256": "5ef64500e5f10af59c0730f59abc78be4ab7b9bc168af8796ea2d9310a6e8e52",
+   "sha256": "0a1b3c660683439f69f6c62d4ff9ebd0aea4294815e61ac440e1e4a8695bf88c",
    "within_20MB": true
   },
   {
    "file": "js/dashboard.js",
    "bytes": 117235,
-   "sha256": "19e36444724ba26ff35b3a4cb7ab18237e91a7fb0dbfa8688a0cfe7f43728373",
+   "sha256": "fac6d412db4e5d72e8356e08951481ecf9039f24a43359f690dd4690539f48bc",
    "within_20MB": true
   },
   {
    "file": "js/legal_network.js",
    "bytes": 9889562,
-   "sha256": "00db76e6cc0f355c32ccecd926e90914c5eef6a7959cbbc206336a08753dad05",
+   "sha256": "0fe2598e59477b21ff444b6b3afb3e8c33d2bbb3b8cd24541dec72f89a9c7abb",
    "within_20MB": true
   },
   {
    "file": "js/legal_network_lite.js",
    "bytes": 1875672,
-   "sha256": "4b09658c61d39dfc95cb7a9ab6a6fd691d77a8f137c588d1722838d422632285",
+   "sha256": "c94feb3215909c6fe8d353520981876260170548da87aebb3f3eb44f11994a0c",
    "within_20MB": true
   },
   {
    "file": "js/manifest.js",
-   "bytes": 2785,
-   "sha256": "9be87f9ea65daf1f62a3ec7b161028a0576f152decf286d9fcb9b8fcf0850b01",
+   "bytes": 2758,
+   "sha256": "260dcbf99cbf813ff295f5a092b0eafa4ff9998ce8888f8851527a5f4a4791cc",
    "within_20MB": true
   },
   {
    "file": "js/ontology_graph.js",
    "bytes": 117813,
-   "sha256": "351588a06c6fd1d00ec2eee1b91c12316fffb28f2881947581001e7a183eb7bb",
+   "sha256": "7126c977e353125164a971a90ccc91d026c9871a0234deb07c9a55d356aecc3c",
    "within_20MB": true
   },
   {
    "file": "js/sparql_examples.js",
-   "bytes": 6670,
-   "sha256": "78c4b2ed656d30a117d9967afae41de66e2c14f3b9ed04a9dd6a323690bb85fa",
+   "bytes": 6680,
+   "sha256": "5b5706913d87431f185774d1b94bce6e5eba73a888dc6cf8b163e20b1bf54986",
    "within_20MB": true
   },
   {
    "file": "js/stats.js",
    "bytes": 1920,
-   "sha256": "0315b8d42ff78145d4cc1bff5f7a37cd6e6bcf92d186860821e6efe19a9769e4",
+   "sha256": "06c511588b85453828d2494b9bc474ca6aa5d87861610ef8e75443700acdbe94",
    "within_20MB": true
   },
   {
    "file": "js/vlonto_core_ttl.js",
-   "bytes": 2715424,
-   "sha256": "0e8a4483d2333e6da4103aad5bfe411cebd94eda1c51980ca308807a95910e74",
+   "bytes": 2715941,
+   "sha256": "a4e449d0003b7b15d08c513f75162044ad2f57a65ff0fa073e6af8445b4a572e",
    "within_20MB": true
   },
   {
    "file": "js/vlonto_ontology_ttl.js",
-   "bytes": 124873,
-   "sha256": "795945bd0634e1166975617c3f28fc732f8c409188325f19c7b8a41234b7c682",
+   "bytes": 125252,
+   "sha256": "13cc4003f6aeac64141e66cf8453b65acb498ccef9e4a69851be0559b99fe726",
    "within_20MB": true
   }
  ],
